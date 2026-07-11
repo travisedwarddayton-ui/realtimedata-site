@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Apostles — Faithful AI for the Whole Church</title>
-<meta name="description" content="Apostles is the AI platform for Christian higher education — a study companion grounded in each student's own coursework, confession, and Scripture. Built for every seminary, every tradition, on every continent." />
+<meta name="description" content="Apostles is the student learning accelerator for Christian higher education — an interactive study companion grounded in each student's own coursework, confession, and Scripture, backed by a theological research library of 600,000+ indexed passages spanning twenty centuries. Populi-native: courses, readings, and files sync in one click. Built for every seminary, every tradition, on every continent." />
 <meta name="keywords" content="Apostles, Christian higher education, seminary AI, Bible college, theological education, ordination exam prep, Bible Content Exam, grounded AI, confessional, patristics, Populi" />
 <meta name="author" content="Realtime Data Solutions — Travis Dayton" />
 <meta name="robots" content="index, follow" />
@@ -12,12 +12,12 @@
 
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Apostles — Faithful AI for the Whole Church" />
-<meta property="og:description" content="A study companion that meets every student in their own tradition — grounded, cited, never invented. Built for every seminary, every confession, on every continent." />
+<meta property="og:description" content="The student learning accelerator for Populi campuses — students learn faster, retain more, and can check every answer, in their own tradition. One sign-in, one sync." />
 <meta property="og:url" content="https://realtimedata.ai/" />
 <meta property="og:site_name" content="Apostles" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Apostles — Faithful AI for the Whole Church" />
-<meta name="twitter:description" content="Grounded, confession-faithful AI for Christian higher education." />
+<meta name="twitter:description" content="The grounded, confession-faithful learning accelerator for Christian higher education." />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b141c'/%3E%3Cg fill='none' stroke='%23e3c06a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 30 C42 24 30 24 24 28 L24 70 C30 66 42 66 50 72'/%3E%3Cpath d='M50 30 C58 24 70 24 76 28 L76 70 C70 66 58 66 50 72'/%3E%3Cpath d='M50 32 L50 72'/%3E%3C/g%3E%3C/svg%3E" />
 
@@ -212,6 +212,74 @@
   .verse.in blockquote .w{opacity:1;transform:none}
   .verse cite{display:block;margin-top:22px;font-style:normal;font-family:var(--sans);font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
 
+  /* ======= library ======= */
+  .lib-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .lib-panel{margin-top:20px;background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);
+    padding:34px 32px;backdrop-filter:blur(10px)}
+  .lib-panel h3{font-family:var(--serif);font-size:21px;color:var(--cream);font-weight:600;margin-bottom:6px}
+  .lib-panel .sub{font-size:13.5px;color:var(--cream-faint);margin-bottom:26px}
+  .libbar{display:grid;grid-template-columns:minmax(150px,220px) 1fr 92px;gap:14px;align-items:center;padding:9px 0}
+  .libbar .lbl{font-size:14px;color:var(--cream);font-weight:500}
+  .libbar .lbl small{display:block;font-weight:400;font-size:12px;color:var(--cream-faint)}
+  .libbar .rail2{height:10px;border-radius:5px;background:rgba(243,236,221,.06);overflow:hidden}
+  .libbar .fill{height:100%;width:0;border-radius:5px 4px 4px 5px;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+    transition:width 1.2s var(--ease)}
+  .libbar .val{font-size:13px;color:var(--cream-dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lib-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-size:12.5px;color:var(--cream-dim);border:1px solid var(--glass-line);background:rgba(243,236,221,.03);
+    padding:7px 14px;border-radius:999px}
+  .chip b{color:var(--gold-bright);font-weight:600}
+  .lib-note{margin-top:22px;font-size:13px;color:var(--cream-faint);font-style:italic}
+  @media(max-width:960px){
+    .lib-stats{grid-template-columns:repeat(2,1fr);gap:14px}
+    .libbar{grid-template-columns:1fr;gap:6px}
+    .libbar .val{text-align:left}
+  }
+
+  /* ======= flow diagram (Populi ⇄ Apostles ⇄ Students) ======= */
+  .flow{display:grid;grid-template-columns:1fr minmax(120px,.55fr) 1.3fr minmax(120px,.55fr) 1fr;align-items:stretch;margin-top:56px}
+  .fnode{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:28px 26px;
+    backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease);display:flex;flex-direction:column}
+  .fnode:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
+  .fnode .who{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:10px}
+  .fnode h3{font-family:var(--serif);font-size:23px;letter-spacing:-.015em;color:var(--cream);font-weight:600;margin-bottom:6px}
+  .fnode .sub{font-size:13px;color:var(--cream-dim);margin-bottom:14px}
+  .fnode ul{list-style:none;margin-top:auto}
+  .fnode li{font-size:13.4px;color:var(--cream-dim);padding:7px 0;border-top:1px dashed rgba(227,192,106,.15)}
+  .fnode li::before{content:"— ";color:var(--gold-bright)}
+  .fnode.center{border-color:var(--glass-line-2);background:linear-gradient(180deg,rgba(227,192,106,.10),var(--glass) 46%);
+    box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .fnode.center .who{color:var(--gold-bright)}
+  .flink{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 16px}
+  .flink .rel{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .flink .lab{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);text-align:center;line-height:1.5}
+  .flink .lab small{display:block;font-weight:400;letter-spacing:.04em;text-transform:none;font-size:11.5px;color:var(--cream-faint)}
+  .flink .ln{position:relative;width:100%;height:2px;background:rgba(227,192,106,.18)}
+  .flink .ln::after{content:"";position:absolute;top:50%;right:-2px;transform:translateY(-50%);
+    border:5px solid transparent;border-left:8px solid var(--gold-bright);border-right:0}
+  .flink .ln.rev::after{right:auto;left:-2px;border-left:0;border-right:8px solid var(--gold-bright)}
+  .flink .ln i{position:absolute;top:50%;left:0;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+    background:var(--gold-bright);box-shadow:0 0 10px var(--gold-glow);animation:flowdot 3.2s linear infinite}
+  .flink .ln.rev i{animation-name:flowdotrev}
+  @keyframes flowdot{to{left:calc(100% - 8px)}}
+  @keyframes flowdotrev{from{left:calc(100% - 8px)}to{left:0}}
+  .flow-note{margin-top:22px;font-size:13px;color:var(--cream-faint);font-style:italic;text-align:center}
+  @media(max-width:960px){
+    .flow{grid-template-columns:1fr}
+    .flink{padding:22px 0;flex-direction:row;justify-content:center;gap:34px}
+    .flink .rel{flex-direction:row;gap:14px;max-width:100%}
+    .flink .lab{text-align:left}
+    .flink .ln{width:2px;height:56px;flex:0 0 auto}
+    .flink .ln::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%);
+      border:5px solid transparent;border-top:8px solid var(--gold-bright);border-bottom:0}
+    .flink .ln.rev::after{bottom:auto;top:-2px;border-top:0;border-bottom:8px solid var(--gold-bright)}
+    .flink .ln i{left:50%;top:0;margin:0 0 0 -3px;animation-name:flowdotv}
+    .flink .ln.rev i{animation-name:flowdotvrev}
+    @keyframes flowdotv{to{top:calc(100% - 8px)}}
+    @keyframes flowdotvrev{from{top:calc(100% - 8px)}to{top:0}}
+  }
+
   /* ======= steps ======= */
   .step{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:28px;position:relative;backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease)}
   .step:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
@@ -302,6 +370,9 @@
       </a>
       <div class="nav-links" id="navlinks">
         <a href="#works">Platform</a>
+        <a href="#library">The library</a>
+        <a href="#socratic">Socratic coach</a>
+        <a href="#populi">Populi</a>
         <a href="#fidelity">Fidelity</a>
         <a href="#roadmap">Vision</a>
         <a href="#institutions">For institutions</a>
@@ -319,13 +390,13 @@
   <div class="hero">
     <div class="halo" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span> Faithful AI for Christian higher education</span>
-      <h1 class="serif" aria-label="Every seminary. Every tradition. One faithful companion.">
-        <span class="line" aria-hidden="true"><span>Every seminary.</span></span>
+      <span class="eyebrow"><span class="dot"></span> The student learning accelerator for Populi campuses</span>
+      <h1 class="serif" aria-label="Every Populi campus. Every tradition. One faithful companion.">
+        <span class="line" aria-hidden="true"><span>Every Populi campus.</span></span>
         <span class="line" aria-hidden="true"><span>Every tradition.</span></span>
         <span class="line" aria-hidden="true"><span><em>One faithful companion.</em></span></span>
       </h1>
-      <p class="lead">Apostles is building the AI platform for the whole of Christian higher education — a study companion that grounds every answer in a student's <b>own coursework</b>, their <b>own confession</b>, and <b>Scripture itself</b>. Cited, verified, never invented. From Bible colleges in Texas to seminaries in Lagos.</p>
+      <p class="lead">Apostles is the student learning accelerator for Christian higher education, built first for the hundreds of colleges and seminaries that run on <b>Populi</b>. One sign-in, one sync with the system your campus already has — and students learn <b>faster</b>, retain <b>more</b>, and can <b>check every answer</b>: grounded in their own coursework, their own confession, and Scripture itself. Cited, verified, never invented. From Bible colleges in Texas to seminaries in Lagos.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the live demo →</a>
         <a class="btn btn-ghost" href="#roadmap">See the vision</a>
@@ -338,10 +409,10 @@
   <div class="stats">
     <div class="wrap">
       <div class="stats-inner" aria-label="Platform figures">
-        <div class="stat" data-reveal><div class="v"><span class="count" data-to="680">0</span><span>+</span></div><div class="k">US Bible colleges &amp; seminaries in our launch market</div></div>
+        <div class="stat" data-reveal><div class="v"><span class="count" data-to="680">0</span><span>+</span></div><div class="k">Populi-powered colleges &amp; seminaries in our launch market</div></div>
         <div class="stat" data-reveal style="transition-delay:.08s"><div class="v"><span class="count" data-to="513">0</span></div><div class="k">institutions already provisioned with isolated tenants</div></div>
         <div class="stat" data-reveal style="transition-delay:.16s"><div class="v"><span class="count" data-to="20">0</span><span>+</span></div><div class="k">Christian traditions mapped, each kept distinct</div></div>
-        <div class="stat" data-reveal style="transition-delay:.24s"><div class="v"><span class="count" data-to="7600" data-comma="1">0</span><span>+</span></div><div class="k">passages of patristic writing grounding answers today</div></div>
+        <div class="stat" data-reveal style="transition-delay:.24s"><div class="v"><span class="count" data-to="611789" data-comma="1">0</span></div><div class="k">passages of primary text in our theological research library</div></div>
       </div>
     </div>
   </div>
@@ -367,11 +438,12 @@
           <span class="badge">Live now</span>
           <div class="num">I.</div>
           <h3>The Study Companion</h3>
-          <p>Barnabas walks with each student through their actual courses — explaining readings, planning study, drafting with integrity — grounded in their institution's materials and their tradition's own texts.</p>
+          <p>Barnabas walks with each student through their actual courses — explaining readings, planning study, coaching their writing Socratically — grounded in their institution's materials and their tradition's own texts.</p>
           <ul>
             <li>Answers cited to the student's own sources</li>
+            <li>Socratic writing coach — questions, never a ghostwriter</li>
+            <li>Adaptive drills that learn each student's weak spots</li>
             <li>Faithfulness gate blocks anything ungrounded</li>
-            <li>Formation kept private, per-institution tenancy</li>
           </ul>
           <a class="go" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the demo <span>→</span></a>
         </div>
@@ -413,6 +485,67 @@
     </div>
   </div>
 
+  <!-- LIBRARY -->
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The library</span>
+        <h2 class="serif">Twenty centuries of the Church, <em>one living index</em></h2>
+        <p>Behind every answer stands a theological research library we have been assembling text by text — the Fathers, the councils' circle, the scholastics — indexed at the level of the individual passage. These figures are a live snapshot: the library is still being enriched, and it grows every week.</p>
+      </div>
+
+      <div class="lib-stats" aria-label="Library figures">
+        <div class="stat" data-reveal><div class="v"><span class="count" data-to="611789" data-comma="1">0</span></div><div class="k">passages of primary text, individually indexed and citable</div></div>
+        <div class="stat" data-reveal style="transition-delay:.08s"><div class="v"><span class="count" data-to="1224" data-comma="1">0</span></div><div class="k">distinct works — homilies, treatises, letters, commentaries</div></div>
+        <div class="stat" data-reveal style="transition-delay:.16s"><div class="v"><span class="count" data-to="300">0</span><span>+</span></div><div class="k">authors, from the Apostolic Fathers to the modern era</div></div>
+        <div class="stat" data-reveal style="transition-delay:.24s"><div class="v"><span class="count" data-to="100">0</span><span>M+</span></div><div class="k">words of source text — searchable by meaning, down to the passage</div></div>
+      </div>
+
+      <div class="lib-panel" data-reveal>
+        <h3>What the shelves hold</h3>
+        <div class="sub">Share of indexed passages by tradition of origin</div>
+        <div class="libbar"><div class="lbl">The Latin West<small>Augustine, Ambrose, Jerome, Aquinas</small></div><div class="rail2"><div class="fill" data-w="100"></div></div><div class="val">360,330 · 59%</div></div>
+        <div class="libbar"><div class="lbl">The Greek East<small>Chrysostom, the Cappadocians, the Philokalia</small></div><div class="rail2"><div class="fill" data-w="62"></div></div><div class="val">223,781 · 37%</div></div>
+        <div class="libbar"><div class="lbl">The Syriac tradition<small>Ephrem, Isaac of Nineveh</small></div><div class="rail2"><div class="fill" data-w="1.8"></div></div><div class="val">6,389 · 1%</div></div>
+        <div class="libbar"><div class="lbl">Comparative &amp; contextual<small>Second-Temple, Hellenistic &amp; other sources</small></div><div class="rail2"><div class="fill" data-w="1"></div></div><div class="val">3,708 · &lt;1%</div></div>
+        <div class="libbar"><div class="lbl">Being catalogued<small>Newly ingested; attribution in progress</small></div><div class="rail2"><div class="fill" data-w="4.9"></div></div><div class="val">17,581 · 3%</div></div>
+        <div class="lib-chips">
+          <span class="chip"><b>16</b> source languages — Greek, Latin, Syriac, Coptic, Armenian, Hebrew &amp; more</span>
+          <span class="chip"><b>2,000+</b> years of composition, Second Temple to the modern era</span>
+          <span class="chip"><b>13</b> classical theological loci, Triadology to Eschatology</span>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card tilt" data-reveal>
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></div>
+          <h3>One library, every confession honored</h3>
+          <p>The library serves every tradition without blending them: each institution's confession selects <em>which shelves carry authority</em>. For an Orthodox school the Greek Fathers govern the answer; for a Catholic one, the Latin West — and the rest of the library informs as context, never as authority.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></div>
+          <h3>Searchable by meaning</h3>
+          <p>The whole library is indexed by <em>what a passage means</em>, not just the words it uses — so a student asking about "becoming like God" finds the Fathers on <em>theosis</em>, whether or not the words match.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.2 7.2l7.2 0M7.3 8.3l3.4 7.3M16.8 9.3l-3.5 6.4"/></svg></div>
+          <h3>A theological knowledge graph</h3>
+          <p>On top of the texts we've derived <em>6,732 theological concepts</em>, pinned to the exact passages that teach them — 13,824 grounded mentions and 8,291 relationships between ideas, organized under the classical loci.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.16s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12.5l2.3 2.3 4.7-4.7"/></svg></div>
+          <h3>Enriched under audit</h3>
+          <p>Every concept in the graph is <em>double-checked against the passage it came from</em> before it is admitted — anything that can't be verified is set aside for review, never published. Enrichment of the full library is ongoing.</p>
+        </div>
+      </div>
+      <p class="lib-note" data-reveal>Most-taught concepts in the corpus so far: theosis · spiritual warfare · divine providence · asceticism · humility · repentance · dispassion · divine grace · the Incarnation.</p>
+    </div>
+  </section>
+
   <!-- FIDELITY -->
   <section id="fidelity">
     <div class="wrap">
@@ -425,14 +558,14 @@
         <div class="card tilt" data-reveal>
           <div class="glow"></div>
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4v13"/><path d="M8 9h6M8 12h4"/></svg></div>
-          <h3>Grounded, never invented</h3>
-          <p>Every answer is drawn from the student's own coursework, their tradition's texts, and Scripture quoted verbatim — each with a citation. A <em>faithfulness gate</em> checks the answer against its sources and stops the model before it can fabricate one.</p>
+          <h3>Grounded — and steerable</h3>
+          <p>Every answer is drawn from the student's own coursework, their tradition's texts, and Scripture quoted verbatim — each with a citation, checked by a <em>faithfulness gate</em> before it's shown. And <em>the student steers the information space</em>: an answer can draw on one reading, one course, or the whole library — even bringing East and West onto the table together with a single checkbox. The scope of every answer is chosen, never left to a model's whim.</p>
         </div>
         <div class="card tilt" data-reveal style="transition-delay:.08s">
           <div class="glow"></div>
           <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Faithful to your confession</h3>
-          <p>An Orthodox student is grounded in the Church Fathers; a Reformed student in the Reformed tradition; a Catholic in the scholastics. <em>The institution sets the tradition</em> — and students are only ever taught from within it, never a blend.</p>
+          <p><em>The institution sets the tradition</em> — an Orthodox school's students learn with the Greek Fathers as authority, a Catholic school's with the scholastics, and further confessional corpora are on the way. What carries authority never blends; other shelves enter only when a student deliberately invites them, as context — never as authority.</p>
         </div>
         <div class="card tilt" data-reveal style="transition-delay:.08s">
           <div class="glow"></div>
@@ -450,6 +583,37 @@
     </div>
   </section>
 
+  <!-- SOCRATIC COACH -->
+  <section id="socratic">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The Socratic coach</span>
+        <h2 class="serif">It never writes the paper. <em>It asks the questions that do.</em></h2>
+        <p>Most AI "helps" students by writing for them — and every dean knows it. Apostles took the other road: a writing coach in the old Socratic tradition, built so the thinking, and every word, stays the student's.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card tilt" data-reveal>
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 0-8-8c0 1.8.6 3.4 1.6 4.8L4 21l3.4-1.4A8 8 0 0 0 12 21z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.2v.5"/><circle cx="12" cy="17" r=".5"/></svg></div>
+          <h3>Questions from their own material</h3>
+          <p>For each section of a paper, the coach reads the assignment's actual requirements and the week's actual readings — then asks the sharp, stimulating questions that pull the student's argument out of them. Every question names the source it grew from, and answering them <em>is</em> writing the paper.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>The next level, earned</h3>
+          <p>Students probe any requirement or question in a live coaching conversation, and can challenge their own sentences — <em>"probe this claim"</em>, <em>"which sources bear on this?"</em> — getting pushback that sharpens the argument. The coach explains, questions, and points to readings. It will not draft a sentence, even when asked.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.16s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Integrity a dean can inspect</h3>
+          <p>Every section is mapped to the assignment's graded requirements, so students always know <em>why</em> they're being asked what they're asked — and faculty can trace every step. What leaves the workshop is a paper the student can defend line by line, because they wrote every line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section id="how">
     <div class="wrap">
@@ -458,11 +622,105 @@
         <h2 class="serif">From their materials to an answer <em>they can trust</em></h2>
         <p>Apostles doesn't answer from a model's memory. It retrieves, grounds, verifies, and only then speaks.</p>
       </div>
+
+      <!-- Populi ⇄ Apostles ⇄ Students at a glance -->
+      <div class="flow" data-reveal>
+        <div class="fnode">
+          <div class="who">The campus already runs it</div>
+          <h3 class="serif">Populi</h3>
+          <div class="sub">Your system of record — untouched.</div>
+          <ul>
+            <li>Courses &amp; rosters</li>
+            <li>Readings, files &amp; syllabi</li>
+            <li>The campus login students already have</li>
+          </ul>
+        </div>
+        <div class="flink" aria-hidden="false">
+          <div class="rel">
+            <span class="lab">One-click sync<small>read-only — nothing installed, nothing rewritten</small></span>
+            <span class="ln"><i></i></span>
+          </div>
+        </div>
+        <div class="fnode center tilt">
+          <div class="who">The student learning accelerator</div>
+          <h3 class="serif">Apostles</h3>
+          <div class="sub">Turns what the campus already teaches into help a student can check.</div>
+          <ul>
+            <li>Grounds every answer in the student's own coursework</li>
+            <li>Cites the exact passage it drew from</li>
+            <li>Checks itself before it speaks — and says so when the material is silent</li>
+            <li>Builds practice around what each student finds hardest</li>
+          </ul>
+        </div>
+        <div class="flink" aria-hidden="false">
+          <div class="rel">
+            <span class="lab">Cited answers &amp; adaptive practice</span>
+            <span class="ln"><i></i></span>
+          </div>
+          <div class="rel">
+            <span class="lab">Questions — even at 11pm</span>
+            <span class="ln rev"><i></i></span>
+          </div>
+        </div>
+        <div class="fnode">
+          <div class="who">Why it matters</div>
+          <h3 class="serif">Students</h3>
+          <div class="sub">Learn faster — and trust what they learn.</div>
+          <ul>
+            <li>Help that already knows their semester</li>
+            <li>Every claim checkable against the source</li>
+            <li>Drills that grow with their mastery</li>
+          </ul>
+        </div>
+      </div>
+      <p class="flow-note" data-reveal>One sign-in, one sync — the campus keeps its system of record, the student gets a companion inside it.</p>
+
       <div class="grid g4">
-        <div class="step" data-reveal><div class="n serif">01</div><h3>Connect</h3><p>Apostles works alongside your student information system, so each student's own courses and readings become the ground truth.</p></div>
+        <div class="step" data-reveal><div class="n serif">01</div><h3>Connect</h3><p>Apostles connects natively to Populi — a student signs in and their own courses, readings, and files sync in one click and become the ground truth.</p></div>
         <div class="step" data-reveal style="transition-delay:.08s"><div class="n serif">02</div><h3>Ground</h3><p>Each question is answered from the student's materials, their tradition's sources, and Scripture — retrieved first, then cited.</p></div>
         <div class="step" data-reveal style="transition-delay:.16s"><div class="n serif">03</div><h3>Verify</h3><p>A faithfulness check compares the answer to its sources. Anything ungrounded is caught before the student ever sees it.</p></div>
-        <div class="step" data-reveal style="transition-delay:.24s"><div class="n serif">04</div><h3>Encourage</h3><p>Barnabas helps the student understand the material, plan their study, and steward their time — in their own voice.</p></div>
+        <div class="step" data-reveal style="transition-delay:.24s"><div class="n serif">04</div><h3>Encourage</h3><p>Barnabas helps the student understand the material, drills the concepts they're weakest in, and stewards their time — adapting as mastery grows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULI -->
+  <section id="populi">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">For Populi campuses</span>
+        <h2 class="serif">Made for campuses that <em>run on Populi</em></h2>
+        <p>Populi is the system of record for hundreds of Christian colleges — so that's where Apostles begins. It's a learning accelerator that sits on the Populi you already run: a student signs in with their campus account, presses sync once, and their real courses, readings, and files become the ground truth behind an interactive companion — so they learn faster, connect more, and can check every claim. No new LMS, no content migration, no IT project.</p>
+      </div>
+      <div class="grid g2">
+        <div class="work tilt" data-reveal>
+          <div class="glow"></div>
+          <span class="badge">Why students open it</span>
+          <h3>Their courses, already understood</h3>
+          <p>Generic AI knows nothing about their semester and invents what it doesn't know. Apostles starts from the student's actual Populi courses — so help arrives grounded in what they were assigned, in a form they can verify.</p>
+          <ul>
+            <li>Sign in, sync, done — courses, files, and readings appear by themselves</li>
+            <li>Chat with any course document — answers cited to the passage, never invented</li>
+            <li>They steer what's on the table — an answer can draw from a single reading, one course, or the whole library, and sources can be added or removed at will</li>
+            <li>A personal concept map connects tonight's reading to last month's lecture — and to twenty centuries of the Church's library</li>
+            <li>Practice that adapts — drills are generated from their own readings, aimed at the concepts each student is weakest in, and grow harder as mastery grows</li>
+            <li>When the material doesn't cover something, it says so — so no one studies a hallucination the night before an exam</li>
+          </ul>
+          <a class="go" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Try it with your Populi login <span>→</span></a>
+        </div>
+        <div class="work tilt" data-reveal style="transition-delay:.1s">
+          <div class="glow"></div>
+          <span class="badge soon">Why institutions keep it</span>
+          <h3>Retention is won week to week</h3>
+          <p>Students rarely announce they're struggling — they drift, then withdraw. A companion that lives inside their coursework answers confusion the night it starts, not after midterms — and at a tuition-dependent college, every student it keeps engaged matters.</p>
+          <ul>
+            <li>Confusion answered early is a student still enrolled — help at 11pm, when faculty can't be</li>
+            <li>Office-hours explanations, scaled — drawn from your own course materials, cited back to them</li>
+            <li>The sanctioned answer to the AI students already use — grounded in your curriculum and faithful to your confession, not a shortcut machine</li>
+            <li>Zero lift for your registrar — it plugs straight into the Populi you already run, in an isolated tenant your institution controls</li>
+          </ul>
+          <a class="go" href="#contact">Pilot it at your college <span>→</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -480,7 +738,7 @@
         <div class="mile" data-reveal>
           <div class="when">Now — 2026</div>
           <h3>Prove it with US Bible colleges</h3>
-          <p>The companion is live, with isolated tenants already provisioned for 513 institutions and two confessional corpora — patristic and scholastic — in production. First pilots convert this year.</p>
+          <p>The companion is live, with isolated tenants already provisioned for 513 institutions and a theological research library of over 600,000 indexed passages — patristic and scholastic — behind it. First pilots convert this year.</p>
         </div>
         <div class="mile" data-reveal>
           <div class="when">Late 2026</div>
@@ -510,7 +768,7 @@
         <p>Apostles is made for confessional institutions that care about what their students are formed by. Your tradition, your data, and your students — kept distinctly yours.</p>
       </div>
       <div class="inst-cards">
-        <div class="inst-card" data-reveal><div class="k">Your tradition, enforced</div><p>Set your confession once. Every answer your students receive is grounded within it — never another tradition's sources, by design, not by a filter that can slip.</p></div>
+        <div class="inst-card" data-reveal><div class="k">Your tradition, enforced</div><p>Set your confession once. Every answer your students receive is grounded within it — no other tradition's voice carries authority unless a student knowingly invites it as context. By design, not by a filter that can slip.</p></div>
         <div class="inst-card" data-reveal style="transition-delay:.08s"><div class="k">Your data, isolated</div><p>Each institution is a separate tenant with its own store. No student, and no other school, can reach across it.</p></div>
         <div class="inst-card" data-reveal style="transition-delay:.16s"><div class="k">Your students, encouraged</div><p>A companion that lightens the load of study without ever replacing the classroom, the chapel, or campus ministry.</p></div>
       </div>
@@ -616,6 +874,19 @@
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
   },{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+
+  /* ---------- library composition bars ---------- */
+  var bio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.fill').forEach(function(f,i){
+          setTimeout(function(){f.style.width=f.dataset.w+'%';},reduce?0:i*120);
+        });
+        bio.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('.lib-panel').forEach(function(el){bio.observe(el);});
   var verse=document.getElementById('verse');
   new IntersectionObserver(function(es,obs){
     es.forEach(function(e){if(e.isIntersecting){verse.classList.add('in');obs.disconnect();}});
