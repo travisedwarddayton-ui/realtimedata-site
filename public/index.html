@@ -460,6 +460,38 @@
   .method-grid{grid-template-columns:1fr;gap:32px}
   .spec{position:static}
 }
+
+/* ---------- build gallery ---------- */
+.gallery{padding:74px 0 82px;background:var(--tint)}
+.gallery .head{max-width:70ch;margin-bottom:34px}
+.gallery .head p{color:var(--text);font-size:17px;line-height:1.6;margin-top:12px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.gal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px 24px 22px;display:flex;flex-direction:column;
+  transition:box-shadow .16s ease,transform .16s ease}
+.gal-card:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.gal-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.gal-pill{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill-live{background:#dff6e5;color:#0b6a2f}
+.pill-client{background:var(--chip-bg);color:var(--chip-line)}
+.pill-dev{background:var(--gray);color:var(--muted)}
+.gal-card h3{font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);
+  margin:0 0 8px;letter-spacing:-.015em;line-height:1.28}
+.gal-use{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 14px}
+.gal-arch{font-size:14px;color:var(--text);line-height:1.58;margin:0;padding-top:13px;
+  border-top:1px solid var(--line)}
+.gal-arch b{color:var(--ink);font-weight:600;display:block;font-size:10.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--blue-link);margin-bottom:5px}
+.gal-card .link{margin-top:14px;font-size:14px}
+.gal-foot{margin-top:26px;font-size:14px;color:var(--muted);line-height:1.6;max-width:76ch}
+@media (max-width:900px){
+  .gallery{padding:52px 0 58px}
+  .gal-grid{grid-template-columns:1fr;gap:14px}
+  .gal-card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.gal-card{transition:none}.gal-card:hover{transform:none}}
+.pill-internal{background:#efe7fb;color:#4a2a86}
 </style>
 </head>
 <body>
@@ -536,6 +568,7 @@
             <a href="#studio">The studio</a>
             <a href="#about">About Travis</a>
             <a href="#method">How I build it</a>
+            <a href="#builds">What I have built</a>
             <a href="#principles">How we build</a>
             <a href="/partners">Partner program</a>
             <a href="mailto:travis.dayton@realtimedata.ai">Talk to us</a>
@@ -977,6 +1010,135 @@
     </div>
   </section>
 
+
+  <!-- ======================= build gallery ======================= -->
+  <section class="gallery" id="builds">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-band">What has been built, and what makes each one different</h2>
+        <p>Every system below solves a named problem for a named kind of user. What is listed under each is the architectural decision that makes it work where a general purpose assistant would not.</p>
+      </div>
+      <div class="gal-grid">
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>Apostles</h3>
+          <p class="gal-use">A study companion for Christian higher education, pulling coursework, deadlines, email and calendar into one agentic interface.</p>
+          <p class="gal-arch"><b>The architecture</b>Canon access is isolated per confession and fails closed, so a college only ever reaches the corpus its own tradition entitles it to. The coach is Socratic by construction and cannot write a student's prose for them.</p>
+          <a class="link" href="https://apostles.realtimedata.ai">Open it <span class="arw">&rarr;</span></a>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>University Study Companion</h3>
+          <p class="gal-use">The same engine aimed at a large secular university, planning a student's week around the deadlines they actually have.</p>
+          <p class="gal-arch"><b>The architecture</b>Priority and urgency are reasoned by a model over the student's own graph, never by hardcoded date arithmetic, so the plan bends to the person instead of the calendar.</p>
+          <a class="link" href="https://nyu.realtimedata.ai">Open it <span class="arw">&rarr;</span></a>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>Requirements assistant</h3>
+          <p class="gal-use">The question box at the top of this page. Describe what you want to build and leave with a requirements brief.</p>
+          <p class="gal-arch"><b>The architecture</b>A ReAct interview whose full reasoning trace is a hard requirement rather than a debug view. It records what you stated separately from what it inferred, and hands you to a person rather than inventing an answer.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>Agentic operations platform</h3>
+          <p class="gal-use">An operator owner running several lines of business, where deposits have to be reconciled and posted against a ledger every single day.</p>
+          <p class="gal-arch"><b>The architecture</b>Every node that can move money sits behind gates that fail closed, and the robot driving the vendor console is grounded in a stored atlas of that interface rather than guessing at the screen in front of it.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>AI governance platform</h3>
+          <p class="gal-use">A group that has to show an auditor why its AI answered the way it did.</p>
+          <p class="gal-arch"><b>The architecture</b>One container carries the graph, the warehouse and the evidence trail together, so any answer can be walked back to the record it came from without leaving the perimeter.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Factory graph</h3>
+          <p class="gal-use">Turn a market segment and its public reviews into a complete, sellable engagement package.</p>
+          <p class="gal-arch"><b>The architecture</b>A graph that manufactures other graphs. Quality is enforced by gates rather than by a reviewer, and a run that cannot pass escalates with the exact failure instead of shipping something plausible.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Discovery to specification</h3>
+          <p class="gal-use">Turn the recording of a discovery call into engineering knowledge a team can build from.</p>
+          <p class="gal-arch"><b>The architecture</b>The pipeline reconstructs the information value chain out of speech, emits a structured dossier, then leaves the requirements themselves conversational so you can interrogate them afterwards.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Faithfulness gate</h3>
+          <p class="gal-use">Catch the grounded looking answer that the retrieved sources do not actually support.</p>
+          <p class="gal-arch"><b>The architecture</b>A scorer held resident on the card and shared by every application on the box. It is an independent second opinion, and by design it can only ever make a decision stricter, never looser.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Quote engine</h3>
+          <p class="gal-use">Turn a walkthrough video of a company's floor into a priced engagement quote.</p>
+          <p class="gal-arch"><b>The architecture</b>A local vision model describes what is genuinely happening in the frames, and every line of the quote must cite the observed activity it rests on, so a number cannot be invented.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Clinic front desk</h3>
+          <p class="gal-use">Patient intake for clinics: booking, messaging in the patient's language, reminders and billing questions.</p>
+          <p class="gal-arch"><b>The architecture</b>Built once and configured per clinic. Each node answers a specific complaint quoted from real reviews, so the architecture diagram doubles as the demonstration script.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>Real estate intelligence</h3>
+          <p class="gal-use">A private investor buying individual tenanted residential stock in Barcelona.</p>
+          <p class="gal-arch"><b>The architecture</b>One physical property is resolved across several portals that never quite agree, then joined to the public administrative record, so an asking price can be tested against what is actually registered.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Tax and accounting canon</h3>
+          <p class="gal-use">Self employed workers, immigrants and their accountants trying to know what the law actually allows.</p>
+          <p class="gal-arch"><b>The architecture</b>A bitemporal, citation aware corpus of the law sits beside a catalogue of legal levers, and the euro impact of each one is computed arithmetically rather than described by a model.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Market edge engine</h3>
+          <p class="gal-use">Price a probabilistic edge against a sportsbook and stake it under hard risk limits.</p>
+          <p class="gal-arch"><b>The architecture</b>A closed build, measure and learn loop. The system scores its own calibration and its closing line value, then recalibrates and promotes its own models on that evidence rather than on a hunch.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Cross session memory</h3>
+          <p class="gal-use">Let an assistant remember work done in sessions that have already closed.</p>
+          <p class="gal-arch"><b>The architecture</b>Every turn is chunked, embedded and written into a tenant of one lakehouse, so reasoning from months ago stays semantically searchable from any later session.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Live call transcription</h3>
+          <p class="gal-use">Transcribe a call while you are still in it, then summarise it and file it.</p>
+          <p class="gal-arch"><b>The architecture</b>The recorder only ever adds read streams to the audio server. It never creates a sink, moves a stream or changes a default, so capturing a call cannot disturb the call it is capturing.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Determinism overlay</h3>
+          <p class="gal-use">Explain, on stage and on camera, why an agent can be trusted with real work.</p>
+          <p class="gal-arch"><b>The architecture</b>A live illustration of the single idea beneath every build here: the model is a stochastic function, and the graph wrapped around it is the deterministic harness that makes its output checkable.</p>
+        </article>
+
+      </div>
+      <p class="gal-foot">Most of this work sits under client confidentiality, so each system is described by what it does and how it is built rather than by who it was built for. Where something is public, there is a link.</p>
+    </div>
+  </section>
+
   <!-- ======================= principles band ======================= -->
   <div class="band" id="principles">
     <div class="wrap">
@@ -1101,6 +1263,7 @@
         <a href="#studio">The studio</a>
         <a href="#about">About Travis</a>
         <a href="#method">How I build it</a>
+        <a href="#builds">What I have built</a>
         <a href="#principles">How we build</a>
         <a href="https://www.linkedin.com/in/travisdayton" target="_blank" rel="noopener">LinkedIn</a>
         <a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a>
