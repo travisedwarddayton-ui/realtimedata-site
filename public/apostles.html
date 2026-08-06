@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Apostles — Faithful AI for the Whole Church</title>
+<meta name="description" content="Apostles is the student learning accelerator for Christian higher education — an interactive study companion grounded in each student's own coursework, confession, and Scripture, backed by a theological research library of 600,000+ indexed passages spanning twenty centuries. Populi-native: courses, readings, and files sync in one click. Built for every seminary, every tradition, on every continent." />
+<meta name="keywords" content="Apostles, Christian higher education, seminary AI, Bible college, theological education, ordination exam prep, Bible Content Exam, grounded AI, confessional, patristics, Populi" />
+<meta name="author" content="Realtime Data Solutions — Travis Dayton" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://realtimedata.ai/apostles" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Apostles — Faithful AI for the Whole Church" />
+<meta property="og:description" content="The student learning accelerator for Populi campuses — students learn faster, retain more, and can check every answer, in their own tradition. One sign-in, one sync." />
+<meta property="og:url" content="https://realtimedata.ai/apostles" />
+<meta property="og:site_name" content="Apostles" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Apostles — Faithful AI for the Whole Church" />
+<meta name="twitter:description" content="The grounded, confession-faithful learning accelerator for Christian higher education." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b141c'/%3E%3Cg fill='none' stroke='%23e3c06a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M50 30 C42 24 30 24 24 28 L24 70 C30 66 42 66 50 72'/%3E%3Cpath d='M50 30 C58 24 70 24 76 28 L76 70 C70 66 58 66 50 72'/%3E%3Cpath d='M50 32 L50 72'/%3E%3C/g%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --bg:#0b141c; --bg-2:#0e1922; --bg-3:#12202b;
+    --glass:rgba(243,236,221,.045); --glass-2:rgba(243,236,221,.07);
+    --glass-line:rgba(227,192,106,.16); --glass-line-2:rgba(227,192,106,.34);
+    --cream:#f3ecdd; --cream-dim:#b9ac93; --cream-faint:#7d7361;
+    --gold:#c2a04a; --gold-deep:#8f6a1c; --gold-bright:#e3c06a; --gold-glow:rgba(227,192,106,.55);
+    --burgundy:#8e3346; --burgundy-glow:rgba(142,51,70,.4);
+    --radius:20px; --maxw:1200px;
+    --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  ::selection{background:rgba(227,192,106,.28);color:var(--cream)}
+  body{
+    background:var(--bg);color:var(--cream);font-family:var(--sans);line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative}
+  .serif{font-family:var(--serif)}
+
+  /* ======= ambient background (fixed, whole page) ======= */
+  .ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+    radial-gradient(1200px 800px at 85% -12%, rgba(194,160,74,.13), transparent 60%),
+    radial-gradient(900px 700px at -10% 30%, rgba(142,51,70,.10), transparent 58%),
+    radial-gradient(1000px 900px at 60% 115%, rgba(194,160,74,.08), transparent 60%),
+    linear-gradient(180deg,#0b141c,#0d1720 55%,#0b141c)}
+  #dust{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+
+  /* ======= scroll progress ======= */
+  #progress{position:fixed;top:0;left:0;height:2px;width:0%;z-index:100;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+    box-shadow:0 0 12px var(--gold-glow)}
+
+  /* ======= nav ======= */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:transform .45s var(--ease),background .3s}
+  header.scrolled{background:rgba(11,20,28,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-line)}
+  header.hide{transform:translateY(-100%)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand .mark{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(227,192,106,.35))}
+  .brand .name{font-family:var(--serif);font-weight:700;font-size:23px;letter-spacing:-.01em;color:var(--cream)}
+  .brand small{display:block;font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--cream-faint);letter-spacing:.16em;text-transform:uppercase;margin-top:-3px}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a:not(.btn){color:var(--cream-dim);font-size:14px;font-weight:500;position:relative;transition:color .25s}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--gold-bright);transition:width .3s var(--ease)}
+  .nav-links a:not(.btn):hover{color:var(--cream)}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .menu-btn{display:none;background:none;border:1px solid var(--glass-line-2);border-radius:10px;padding:8px 12px;color:var(--cream);cursor:pointer;font-size:16px}
+
+  /* ======= buttons ======= */
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
+    padding:14px 26px;border-radius:13px;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;
+    transition:transform .2s var(--ease),box-shadow .3s,border-color .3s,color .3s}
+  .btn-primary{background:linear-gradient(135deg,var(--gold-bright),var(--gold) 55%,var(--gold-deep));color:#141005;
+    box-shadow:0 10px 34px rgba(194,160,74,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-primary::before{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .55s var(--ease)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(227,192,106,.45)}
+  .btn-primary:hover::before{left:130%}
+  .btn-ghost{border-color:var(--glass-line-2);color:var(--cream);background:var(--glass)}
+  .btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+
+  /* ======= hero ======= */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:130px 0 40px}
+  .halo{position:absolute;top:-30%;left:50%;width:1400px;height:1400px;transform:translateX(-50%);pointer-events:none;opacity:.55;
+    background:conic-gradient(from 0deg,transparent 0 40%,rgba(227,192,106,.10) 47%,rgba(227,192,106,.16) 50%,rgba(227,192,106,.10) 53%,transparent 60% 100%);
+    animation:halo 42s linear infinite;filter:blur(2px)}
+  @keyframes halo{to{transform:translateX(-50%) rotate(360deg)}}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-bright);border:1px solid var(--glass-line-2);background:rgba(227,192,106,.06);padding:9px 18px;border-radius:999px;font-weight:600;
+    backdrop-filter:blur(6px)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 0 4px rgba(227,192,106,.16);animation:pulse 2.6s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(227,192,106,.05)}}
+  .hero h1{font-family:var(--serif);font-size:clamp(46px,7.6vw,104px);line-height:.98;letter-spacing:-.028em;font-weight:600;margin:34px 0 0;max-width:15ch}
+  .hero h1 .line{display:block;overflow:hidden}
+  .hero h1 .line span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+  .hero h1 .line:nth-child(2) span{animation-delay:.12s}
+  .hero h1 .line:nth-child(3) span{animation-delay:.24s}
+  @keyframes rise{to{transform:translateY(0)}}
+  .hero h1 em{font-style:italic;font-weight:600;
+    background:linear-gradient(100deg,var(--gold-deep),var(--gold-bright) 30%,#f6e3ae 50%,var(--gold-bright) 70%,var(--gold-deep));
+    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:shimmer 5.5s ease-in-out infinite}
+  @keyframes shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+  .hero p.lead{margin-top:30px;font-size:clamp(17px,1.9vw,21px);color:var(--cream-dim);max-width:60ch;
+    opacity:0;transform:translateY(24px);animation:fadeUp 1s var(--ease) .5s forwards}
+  .hero p.lead b{color:var(--cream);font-weight:600}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+  .hero-cta{display:flex;gap:16px;margin-top:42px;flex-wrap:wrap;opacity:0;transform:translateY(24px);animation:fadeUp 1s var(--ease) .7s forwards}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--cream-faint);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s var(--ease) 1.4s forwards}
+  .scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(180deg,var(--gold-bright),transparent);animation:drip 2.2s var(--ease) infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ======= stats ======= */
+  .stats{padding:40px 0 10px}
+  .stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:30px 26px;
+    backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
+  .stat:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
+  .stat::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(227,192,106,.5),transparent)}
+  .stat .v{font-family:var(--serif);font-size:clamp(34px,3.4vw,52px);font-weight:600;letter-spacing:-.02em;color:var(--cream)}
+  .stat .v span{color:var(--gold-bright)}
+  .stat .k{font-size:13px;color:var(--cream-dim);margin-top:6px}
+
+  /* ======= marquee ======= */
+  .marquee{margin:70px 0 0;padding:22px 0;border-top:1px solid var(--glass-line);border-bottom:1px solid var(--glass-line);
+    overflow:hidden;position:relative;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .marquee .track{display:flex;gap:0;width:max-content;animation:scroll 46s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee .item{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--cream-dim);white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:26px}
+  .marquee .item::after{content:"✦";font-style:normal;font-size:11px;color:var(--gold)}
+  .marquee.colleges .item{font-size:14.5px;padding:0 20px;gap:20px}
+  .marquee.colleges .track{animation-duration:200s}
+  .marquee.colleges .track+.track{margin-top:13px}
+  .marquee.colleges .track.rev{animation-direction:reverse}
+  .m-cap{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-faint);margin:0 18px 18px}
+  .m-cap b{color:var(--gold-bright);font-weight:600}
+
+  /* ======= sections ======= */
+  section{padding:110px 0;position:relative}
+  .sec-head{max-width:70ch}
+  .sec-tag{font-size:12px;color:var(--gold-bright);letter-spacing:.24em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:14px}
+  .sec-tag::before{content:"";width:34px;height:1px;background:var(--gold)}
+  .sec-head h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,58px);letter-spacing:-.025em;font-weight:600;margin:16px 0 16px;line-height:1.05;color:var(--cream)}
+  .sec-head h2 em{font-style:italic;color:var(--gold-bright)}
+  .sec-head p{color:var(--cream-dim);font-size:17px}
+
+  /* reveal-on-scroll */
+  [data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  [data-reveal].in{opacity:1;transform:none}
+
+  .grid{display:grid;gap:20px;margin-top:56px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+
+  /* ======= glass cards + tilt ======= */
+  .card{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:32px;
+    backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+  .card .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(320px 220px at var(--mx,50%) var(--my,50%),rgba(227,192,106,.13),transparent 65%)}
+  .card:hover{border-color:var(--glass-line-2);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .card:hover .glow{opacity:1}
+  .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:18px;
+    background:rgba(227,192,106,.08);border:1px solid var(--glass-line-2)}
+  .ic svg{width:22px;height:22px;stroke:var(--gold-bright);fill:none;stroke-width:1.7}
+  .card h3{font-family:var(--serif);font-size:21px;letter-spacing:-.01em;margin-bottom:9px;color:var(--cream);font-weight:600}
+  .card p{color:var(--cream-dim);font-size:14.8px}
+  .card p em{color:var(--gold-bright);font-style:normal;font-weight:600}
+
+  /* ======= three works ======= */
+  .work{background:var(--glass);border:1px solid var(--glass-line);border-radius:24px;padding:38px 32px;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;backdrop-filter:blur(10px);
+    transition:border-color .35s,box-shadow .35s;transform-style:preserve-3d;will-change:transform}
+  .work .glow{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(380px 280px at var(--mx,50%) var(--my,50%),rgba(227,192,106,.14),transparent 65%)}
+  .work:hover .glow{opacity:1}
+  .work:hover{border-color:var(--glass-line-2);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .work.flag{border-color:var(--glass-line-2);background:linear-gradient(180deg,rgba(227,192,106,.09),var(--glass) 42%)}
+  .badge{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+    background:linear-gradient(135deg,var(--gold-bright),var(--gold-deep));color:#141005;box-shadow:0 6px 18px rgba(194,160,74,.35)}
+  .badge.soon{background:none;color:var(--gold-bright);border:1px solid var(--glass-line-2);box-shadow:none}
+  .badge.horizon{background:linear-gradient(135deg,#a54257,var(--burgundy));color:var(--cream);box-shadow:0 6px 18px var(--burgundy-glow)}
+  .work .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:15px;margin-bottom:10px}
+  .work h3{font-family:var(--serif);font-size:26px;letter-spacing:-.015em;color:var(--cream);font-weight:600;margin-bottom:12px}
+  .work>p{color:var(--cream-dim);font-size:15px;flex:1}
+  .work ul{list-style:none;margin:18px 0 0}
+  .work li{font-size:13.8px;color:var(--cream-dim);padding:8px 0;border-top:1px dashed rgba(227,192,106,.15)}
+  .work li::before{content:"— ";color:var(--gold-bright)}
+  .work .go{margin-top:24px;font-weight:600;font-size:14.5px;color:var(--gold-bright);display:inline-flex;align-items:center;gap:7px;transition:gap .25s var(--ease)}
+  .work .go:hover{gap:13px}
+
+  /* ======= verse ======= */
+  .verse{padding:130px 0;text-align:center;position:relative;overflow:hidden}
+  .verse::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:820px;height:820px;pointer-events:none;
+    background:radial-gradient(circle,rgba(227,192,106,.10),transparent 62%)}
+  .verse blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,40px);color:var(--cream);max-width:32ch;margin:0 auto;line-height:1.35;position:relative}
+  .verse blockquote .w{display:inline-block;opacity:.14;transform:translateY(8px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .verse.in blockquote .w{opacity:1;transform:none}
+  .verse cite{display:block;margin-top:22px;font-style:normal;font-family:var(--sans);font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-bright);font-weight:600}
+
+  /* ======= library ======= */
+  .lib-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+  .lib-panel{margin-top:20px;background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);
+    padding:34px 32px;backdrop-filter:blur(10px)}
+  .lib-panel h3{font-family:var(--serif);font-size:21px;color:var(--cream);font-weight:600;margin-bottom:6px}
+  .lib-panel .sub{font-size:13.5px;color:var(--cream-faint);margin-bottom:26px}
+  .libbar{display:grid;grid-template-columns:minmax(150px,220px) 1fr 92px;gap:14px;align-items:center;padding:9px 0}
+  .libbar .lbl{font-size:14px;color:var(--cream);font-weight:500}
+  .libbar .lbl small{display:block;font-weight:400;font-size:12px;color:var(--cream-faint)}
+  .libbar .rail2{height:10px;border-radius:5px;background:rgba(243,236,221,.06);overflow:hidden}
+  .libbar .fill{height:100%;width:0;border-radius:5px 4px 4px 5px;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-bright));
+    transition:width 1.2s var(--ease)}
+  .libbar .val{font-size:13px;color:var(--cream-dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lib-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-size:12.5px;color:var(--cream-dim);border:1px solid var(--glass-line);background:rgba(243,236,221,.03);
+    padding:7px 14px;border-radius:999px}
+  .chip b{color:var(--gold-bright);font-weight:600}
+  .lib-note{margin-top:22px;font-size:13px;color:var(--cream-faint);font-style:italic}
+  @media(max-width:960px){
+    .lib-stats{grid-template-columns:repeat(2,1fr);gap:14px}
+    .libbar{grid-template-columns:1fr;gap:6px}
+    .libbar .val{text-align:left}
+  }
+
+  /* ======= flow diagram (Populi ⇄ Apostles ⇄ Students) ======= */
+  .flow{display:grid;grid-template-columns:1fr minmax(120px,.55fr) 1.3fr minmax(120px,.55fr) 1fr;align-items:stretch;margin-top:56px}
+  .fnode{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:28px 26px;
+    backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease);display:flex;flex-direction:column}
+  .fnode:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
+  .fnode .who{font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-faint);margin-bottom:10px}
+  .fnode h3{font-family:var(--serif);font-size:23px;letter-spacing:-.015em;color:var(--cream);font-weight:600;margin-bottom:6px}
+  .fnode .sub{font-size:13px;color:var(--cream-dim);margin-bottom:14px}
+  .fnode ul{list-style:none;margin-top:auto}
+  .fnode li{font-size:13.4px;color:var(--cream-dim);padding:7px 0;border-top:1px dashed rgba(227,192,106,.15)}
+  .fnode li::before{content:"— ";color:var(--gold-bright)}
+  .fnode.center{border-color:var(--glass-line-2);background:linear-gradient(180deg,rgba(227,192,106,.10),var(--glass) 46%);
+    box-shadow:0 18px 50px rgba(0,0,0,.4)}
+  .fnode.center .who{color:var(--gold-bright)}
+  .flink{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:0 16px}
+  .flink .rel{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .flink .lab{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright);text-align:center;line-height:1.5}
+  .flink .lab small{display:block;font-weight:400;letter-spacing:.04em;text-transform:none;font-size:11.5px;color:var(--cream-faint)}
+  .flink .ln{position:relative;width:100%;height:2px;background:rgba(227,192,106,.18)}
+  .flink .ln::after{content:"";position:absolute;top:50%;right:-2px;transform:translateY(-50%);
+    border:5px solid transparent;border-left:8px solid var(--gold-bright);border-right:0}
+  .flink .ln.rev::after{right:auto;left:-2px;border-left:0;border-right:8px solid var(--gold-bright)}
+  .flink .ln i{position:absolute;top:50%;left:0;width:6px;height:6px;margin-top:-3px;border-radius:50%;
+    background:var(--gold-bright);box-shadow:0 0 10px var(--gold-glow);animation:flowdot 3.2s linear infinite}
+  .flink .ln.rev i{animation-name:flowdotrev}
+  @keyframes flowdot{to{left:calc(100% - 8px)}}
+  @keyframes flowdotrev{from{left:calc(100% - 8px)}to{left:0}}
+  .flow-note{margin-top:22px;font-size:13px;color:var(--cream-faint);font-style:italic;text-align:center}
+  @media(max-width:960px){
+    .flow{grid-template-columns:1fr}
+    .flink{padding:22px 0;flex-direction:row;justify-content:center;gap:34px}
+    .flink .rel{flex-direction:row;gap:14px;max-width:100%}
+    .flink .lab{text-align:left}
+    .flink .ln{width:2px;height:56px;flex:0 0 auto}
+    .flink .ln::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%);
+      border:5px solid transparent;border-top:8px solid var(--gold-bright);border-bottom:0}
+    .flink .ln.rev::after{bottom:auto;top:-2px;border-top:0;border-bottom:8px solid var(--gold-bright)}
+    .flink .ln i{left:50%;top:0;margin:0 0 0 -3px;animation-name:flowdotv}
+    .flink .ln.rev i{animation-name:flowdotvrev}
+    @keyframes flowdotv{to{top:calc(100% - 8px)}}
+    @keyframes flowdotvrev{from{top:calc(100% - 8px)}to{top:0}}
+  }
+
+  /* ======= steps ======= */
+  .step{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:28px;position:relative;backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease)}
+  .step:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
+  .step .n{font-family:var(--serif);font-size:44px;font-weight:600;line-height:1;margin-bottom:14px;
+    background:linear-gradient(180deg,var(--gold-bright),rgba(227,192,106,.15));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .step h3{font-size:17px;margin-bottom:8px;color:var(--cream);font-weight:600}
+  .step p{color:var(--cream-dim);font-size:14px}
+
+  /* ======= roadmap ======= */
+  .road{margin-top:64px;position:relative;padding-left:34px}
+  .road .rail{position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:rgba(227,192,106,.14)}
+  .road .rail i{position:absolute;top:0;left:0;width:100%;height:0;background:linear-gradient(180deg,var(--gold-bright),var(--gold));box-shadow:0 0 14px var(--gold-glow);transition:height .2s linear}
+  .mile{position:relative;padding:0 0 52px 26px}
+  .mile:last-child{padding-bottom:0}
+  .mile::before{content:"";position:absolute;left:-33px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:2px solid rgba(227,192,106,.3);transition:border-color .4s,box-shadow .4s}
+  .mile.lit::before{border-color:var(--gold-bright);box-shadow:0 0 16px var(--gold-glow)}
+  .mile .when{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-bright)}
+  .mile h3{font-family:var(--serif);font-size:25px;color:var(--cream);font-weight:600;margin:7px 0 8px;letter-spacing:-.015em}
+  .mile p{color:var(--cream-dim);font-size:15.5px;max-width:64ch}
+
+  /* ======= institutions ======= */
+  .inst-cards{display:flex;flex-wrap:wrap;gap:18px;margin-top:52px}
+  .inst-card{flex:1 1 280px;background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--radius);padding:30px;backdrop-filter:blur(10px);transition:border-color .3s,transform .3s var(--ease)}
+  .inst-card:hover{border-color:var(--glass-line-2);transform:translateY(-4px)}
+  .inst-card .k{font-family:var(--serif);font-size:20px;color:var(--cream);font-weight:600;margin-bottom:8px}
+  .inst-card p{color:var(--cream-dim);font-size:14.6px}
+
+  /* ======= about ======= */
+  .about-card{background:linear-gradient(120deg,var(--glass-2),var(--glass));border:1px solid var(--glass-line);border-radius:26px;padding:46px;backdrop-filter:blur(12px)}
+  .about-card p{color:var(--cream-dim);font-size:16.5px;max-width:72ch}
+  .about-card p b{color:var(--cream)}
+  .about-links{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;font-size:13.5px;color:var(--cream-faint)}
+  .about-links b{color:var(--gold-bright);font-weight:600}
+
+  /* ======= contact ======= */
+  .contact-card{border-radius:28px;padding:70px 56px;text-align:center;position:relative;overflow:hidden;
+    border:1px solid var(--glass-line-2);
+    background:radial-gradient(700px 420px at 85% -20%,rgba(227,192,106,.20),transparent 65%),
+               radial-gradient(500px 380px at 8% 110%,rgba(142,51,70,.22),transparent 60%),
+               linear-gradient(120deg,#101d27,#0d1822)}
+  .contact-card h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,56px);letter-spacing:-.025em;margin-bottom:16px;font-weight:600;color:var(--cream)}
+  .contact-card h2 em{font-style:italic;color:var(--gold-bright)}
+  .contact-card p{color:var(--cream-dim);max-width:56ch;margin:0 auto 34px}
+
+  footer{border-top:1px solid var(--glass-line);padding:42px 0;color:var(--cream-faint);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot a{color:var(--cream-dim);transition:color .25s}
+  .foot a:hover{color:var(--gold-bright)}
+
+  @media(max-width:960px){
+    .g2,.g3,.g4{grid-template-columns:1fr}
+    .stats-inner{grid-template-columns:repeat(2,1fr);gap:14px}
+    section{padding:72px 0}
+    .verse{padding:90px 0}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;
+      background:rgba(11,20,28,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-line);padding:8px 28px 20px}
+    .nav-links.open a:not(.btn){padding:14px 0;border-bottom:1px solid var(--glass-line);width:100%}
+    .nav-links.open .btn{margin-top:14px;justify-content:center}
+    .menu-btn{display:block}
+    .contact-card{padding:44px 24px}
+    .about-card{padding:34px 24px}
+    .work{padding:32px 24px}
+    .hero{min-height:92svh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    [data-reveal],.hero p.lead,.hero-cta,.hero h1 .line span{opacity:1!important;transform:none!important}
+    .verse blockquote .w{opacity:1!important;transform:none!important}
+    #dust{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top" aria-label="Apostles home">
+        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b141c" stroke="#e3c06a" stroke-width="2"/><g fill="none" stroke="#e3c06a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M50 30 C42 24 30 24 24 28 L24 70 C30 66 42 66 50 72"/><path d="M50 30 C58 24 70 24 76 28 L76 70 C70 66 58 66 50 72"/><path d="M50 32 L50 72"/></g></svg>
+        <span class="name">Apostles<small>by Realtime Data</small></span>
+      </a>
+      <div class="nav-links" id="navlinks">
+        <a href="/" style="color:var(--gold-bright)">← All apps</a>
+        <a href="#works">Platform</a>
+        <a href="#library">The library</a>
+        <a href="#socratic">Socratic coach</a>
+        <a href="#populi">Populi</a>
+        <a href="#fidelity">Fidelity</a>
+        <a href="#roadmap">Vision</a>
+        <a href="#institutions">For institutions</a>
+        <a href="#about">About</a>
+        <a class="btn btn-primary" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the demo →</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="halo" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span> The student learning accelerator for Populi campuses</span>
+      <h1 class="serif" aria-label="Every Populi campus. Every tradition. One faithful companion.">
+        <span class="line" aria-hidden="true"><span>Every Populi campus.</span></span>
+        <span class="line" aria-hidden="true"><span>Every tradition.</span></span>
+        <span class="line" aria-hidden="true"><span><em>One faithful companion.</em></span></span>
+      </h1>
+      <p class="lead">Apostles is the student learning accelerator for Christian higher education, built first for the hundreds of colleges and seminaries that run on <b>Populi</b>. One sign-in, one sync with the system your campus already has — and students learn <b>faster</b>, retain <b>more</b>, and can <b>check every answer</b>: grounded in their own coursework, their own confession, and Scripture itself. Cited, verified, never invented. From Bible colleges in Texas to seminaries in Lagos.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the live demo →</a>
+        <a class="btn btn-ghost" href="#roadmap">See the vision</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="wrap">
+      <div class="stats-inner" aria-label="Platform figures">
+        <div class="stat" data-reveal><div class="v"><span class="count" data-to="354">0</span></div><div class="k">Populi-powered Christian colleges &amp; seminaries — every one named below</div></div>
+        <div class="stat" data-reveal style="transition-delay:.08s"><div class="v"><span class="count" data-to="52672" data-comma="1">0</span><span>+</span></div><div class="k">students enrolled across those campuses today</div></div>
+        <div class="stat" data-reveal style="transition-delay:.16s"><div class="v"><span class="count" data-to="20">0</span><span>+</span></div><div class="k">Christian traditions mapped, each kept distinct</div></div>
+        <div class="stat" data-reveal style="transition-delay:.24s"><div class="v"><span class="count" data-to="611789" data-comma="1">0</span></div><div class="k">passages of primary text in our theological research library</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPATIBLE COLLEGES MARQUEE -->
+  <div class="marquee colleges" aria-label="Compatible colleges, universities, and seminaries">
+    <div class="m-cap">Ready today at <b>354</b> Populi-powered Christian colleges, universities &amp; seminaries</div>
+    <div class="track" data-mq><span class="item">Abundant Living Bible College</span><span class="item">Alaska Bible College</span><span class="item">ALC Online Schools</span><span class="item">American Lutheran Theological Seminary</span><span class="item">Aquinas Institute of Theology</span><span class="item">Au Sable Institute of Environmental Studies</span><span class="item">Austin Christian University</span><span class="item">Barber-Scotia College</span><span class="item">Berkeley School of Theology</span><span class="item">Bethany College / Bible Training School (Bethany Church, Baton Rouge LA)</span><span class="item">Boomerang University</span><span class="item">California Arts University</span><span class="item">Calvary Baptist Bible College and Seminary</span><span class="item">Calvary Chapel University</span><span class="item">Canadian Chinese School of Theology Vancouver</span><span class="item">Carey Theological College</span><span class="item">Carver College</span><span class="item">Central Academy of Ministry</span><span class="item">Central Seminary (Central Baptist Theological Seminary, KS)</span><span class="item">China Evangelical Seminary North America</span><span class="item">Christ Our Redeemer Seminary</span><span class="item">Christian Theological Seminary</span><span class="item">Citipointe Internship Academy</span><span class="item">Clinical Pastoral Education International</span><span class="item">College of Athens</span><span class="item">Compass Bible Institute</span><span class="item">Corban University</span><span class="item">Cranmer Theological House</span><span class="item">Crossway Institute</span><span class="item">Divine Mercy University</span><span class="item">Dominican School of Philosophy &amp; Theology</span><span class="item">Ecumenical Theological Seminary</span><span class="item">Emmanuel Bible College</span><span class="item">Emmaus University</span><span class="item">Eternity Bible College</span><span class="item">Ezra University</span><span class="item">Faith Bible Seminary</span><span class="item">Faith City Bible Institute</span><span class="item">Family of Faith Christian University</span><span class="item">Free Chapel College</span><span class="item">Free Lutheran Bible College &amp; Seminary</span><span class="item">Freedom Bible College</span><span class="item">Global Christian University</span><span class="item">GM Euphemia Orthodox Theological Academy</span><span class="item">Grace School of Theology</span><span class="item">Great Northern University</span><span class="item">Hartland Institute of Health and Education</span><span class="item">Haven University</span><span class="item">Heritage Christian University</span><span class="item">Highlands College</span><span class="item">Holy Apostles College &amp; Seminary</span><span class="item">Horizon &amp; MCS</span><span class="item">Huntsville Theological Institute</span><span class="item">Indiana Bible College</span><span class="item">Institute for International Medicine</span><span class="item">International Theological Seminary</span><span class="item">IVY COLLEGE</span><span class="item">Josephinum Diaconate Institute</span><span class="item">JW BIBLE COLLEGE</span><span class="item">Kentucky Mountain Bible College</span><span class="item">Lexington Theological Seminary</span><span class="item">Lifestyle Christianity</span><span class="item">Lionel University</span><span class="item">Living Water School of Ministry</span><span class="item">Luther Classical College</span><span class="item">MB Seminary</span><span class="item">Messianic Jewish Theological Institute</span><span class="item">Metro Atlanta Seminary</span><span class="item">Mid-Atlantic Christian University</span><span class="item">Millar College of the Bible</span><span class="item">Morris Brown College</span><span class="item">MySeminary</span><span class="item">New England Catholic Biblical School</span><span class="item">New Saint Andrews College</span><span class="item">North Texas Christian College</span><span class="item">Oak Valley College</span><span class="item">Olivet University</span><span class="item">Pacific Bible College</span><span class="item">Pacific Northwest Christian College</span><span class="item">Pacific Rim Christian University</span><span class="item">PATHWAYS Theological Education, Inc.</span><span class="item">Pillar Seminary</span><span class="item">Portland Bible College</span><span class="item">Queen of Heaven Academy</span><span class="item">Randall University</span><span class="item">Reformation Bible College</span><span class="item">Reformed Evangelical Seminary</span><span class="item">Remnant University</span><span class="item">Rochester Christian University (formerly Rochester University)</span><span class="item">Sacred Heart Seminary and School of Theology</span><span class="item">Sattler College</span><span class="item">Seminario Bíblico Río Grande</span><span class="item">Shasta Bible College</span><span class="item">Sierra States University</span><span class="item">Southeastern Free Will Baptist College</span><span class="item">Southwestern Christian College</span><span class="item">St. Augustine</span><span class="item">St. John Vianney Theological Seminary</span><span class="item">St. Paul Institute for Ministry Studies - SPIMS</span><span class="item">Summit Christian College</span><span class="item">Texas Bible College</span><span class="item">The Expositors Seminary</span><span class="item">The Institute for Worship Studies</span><span class="item">The Redeemer’s Christian College Canada</span><span class="item">The Voices School for Liberation &amp; Transformation</span><span class="item">Tri-State Bible College (TSBC)</span><span class="item">Turner Theological Seminary</span><span class="item">Université Emmaüs</span><span class="item">Urshan Graduate School of Theology</span><span class="item">Valor Christian College</span><span class="item">Veritas International University</span><span class="item">Victory Bible College</span><span class="item">Virginia Christian College</span><span class="item">Washington Heritage University</span><span class="item">Wesley Biblical Seminary</span><span class="item">Whole Word Institute</span><span class="item">Winebrenner Theological Seminary</span><span class="item">Zion Christian University</span></div>
+    <div class="track rev" data-mq><span class="item">ACTS College</span><span class="item">Alaska Christian College</span><span class="item">Allegheny Wesleyan College</span><span class="item">Anabaptist Mennonite Biblical Seminary</span><span class="item">Arizona Christian University</span><span class="item">Augustine Institute Graduate School of Theology</span><span class="item">Bahamas Baptist University College</span><span class="item">Barclay College</span><span class="item">Berkshire Institute for Christian Studies</span><span class="item">Bethesda University</span><span class="item">Booth University College</span><span class="item">California Prestige University</span><span class="item">Calvary Bible Institute</span><span class="item">Calvin Theological Seminary</span><span class="item">Canadian Reformed Theological Seminary</span><span class="item">Caribbean Graduate School of Theology</span><span class="item">Catholic International University</span><span class="item">Central Baptist Theological Seminary of Minneapolis</span><span class="item">Charlotte Christian College and Theological Seminary</span><span class="item">Christ for all Nations School of Ministry</span><span class="item">Christendom Graduate School</span><span class="item">Christian Witness Theological Seminary (CWTS)</span><span class="item">City Vision University</span><span class="item">Colgate Rochester Crozer Divinity School</span><span class="item">College of Biblical Studies</span><span class="item">Concordia Lutheran Seminary</span><span class="item">Cornerstone College &amp; Seminary</span><span class="item">Crossroads Bible College</span><span class="item">Davenant Hall</span><span class="item">Divine Word College</span><span class="item">East Asia School of Theology</span><span class="item">Elim Bible College</span><span class="item">Emmaus Baptist College: POPULI Student Portal</span><span class="item">Epic Bible College &amp; Graduate School</span><span class="item">Evangelical Institute</span><span class="item">Faith Alive Bible College</span><span class="item">Faith Christian College</span><span class="item">Faith International University and Seminary</span><span class="item">FIRE School of Ministry</span><span class="item">Free Grace Bible College</span><span class="item">Free Lutheran Bible College &amp; Seminary</span><span class="item">Fruitland Baptist Bible College</span><span class="item">Global Impact Bible College &amp; Seminary</span><span class="item">Good News U</span><span class="item">Great Commission University</span><span class="item">Hartford International University for Religion and Peace</span><span class="item">Harvest University</span><span class="item">Heartland Christian College</span><span class="item">Heritage College &amp; Seminary</span><span class="item">HIS University</span><span class="item">Holy Sophia University</span><span class="item">Horizon University</span><span class="item">Impact University</span><span class="item">Indianapolis Theological Seminary</span><span class="item">Institute of Lutheran Theology</span><span class="item">IRBS</span><span class="item">Jerusalem Seminary</span><span class="item">Jubilee University</span><span class="item">Kansas Christian College</span><span class="item">Kingstowne Baptist Bible Institute</span><span class="item">Life Bible College</span><span class="item">Lighthouse Christian College</span><span class="item">Living Education – Charlotte</span><span class="item">Lumbee River Christian College</span><span class="item">Lutheran Brethren Seminary</span><span class="item">Mercy In Action College of Midwifery</span><span class="item">Methodist Theological School in Ohio</span><span class="item">Metro Baltimore Seminary</span><span class="item">Mid-South Christian College</span><span class="item">Mission University (formerly Baptist Bible College)</span><span class="item">Mount Angel Seminary</span><span class="item">National Bible College and Seminary</span><span class="item">New Geneva Theological Seminary</span><span class="item">New School of Biblical Theology (NSBT)</span><span class="item">Northeastern Baptist College</span><span class="item">Oikos University</span><span class="item">Ouachita Hills College</span><span class="item">Pacific Islands University</span><span class="item">Pacific Northwest Christian College</span><span class="item">Pacific Theological Seminary</span><span class="item">Peace River Bible Institute</span><span class="item">Pontifical College Josephinum</span><span class="item">Providence Christian College</span><span class="item">Queens College of Theology</span><span class="item">Randall University</span><span class="item">Reformed Baptist Seminary</span><span class="item">Reid Temple Bible College</span><span class="item">River Ministry Training Institute</span><span class="item">Rosedale Bible College</span><span class="item">Saint Constantine College</span><span class="item">Seattle Bible College</span><span class="item">Seminario Evangélico de Puerto Rico</span><span class="item">Shasta Bible College and Graduate School</span><span class="item">South Florida Bible College &amp; Theological Seminary</span><span class="item">Southern California Seminary</span><span class="item">Spirit and Life Seminary</span><span class="item">St. Charles Borromeo Seminary</span><span class="item">St. Joseph&#x27;s Seminary &amp; College</span><span class="item">St. Tikhon</span><span class="item">Summit Christian University</span><span class="item">The Bible Seminary</span><span class="item">The General Theological Seminary</span><span class="item">The Millard College</span><span class="item">The Seattle School of Theology &amp; Psychology</span><span class="item">The Voices School for Liberation &amp; Transformation</span><span class="item">Trinity Bible College and Graduate School</span><span class="item">Underwood University</span><span class="item">University and Institute of Leadership and Ministry, Inc.</span><span class="item">Urshan University</span><span class="item">Vancouver School of Theology</span><span class="item">Veritas International University</span><span class="item">Victory Bible College</span><span class="item">Virginia Christian College</span><span class="item">Weimar University</span><span class="item">Westminster Seminary California</span><span class="item">William Carey International University</span><span class="item">Wyoming Catholic College</span><span class="item">Zion Ministerial Institute</span></div>
+    <div class="track" data-mq><span class="item">Agora University</span><span class="item">Alberta Bible College</span><span class="item">Ambassador Baptist College</span><span class="item">Anchor Christian University</span><span class="item">Arthur Turner Training School</span><span class="item">Austin Christian University</span><span class="item">Bakke Graduate University</span><span class="item">Berkeley School of Theology</span><span class="item">Beth Rapha Christian College &amp; Theological Seminary</span><span class="item">Bethlehem College and Seminary</span><span class="item">Byzantine Catholic Seminary</span><span class="item">California Theological Seminary</span><span class="item">Calvary Chapel Bible College</span><span class="item">Canada Christian College</span><span class="item">CARE HOPE COLLEGE</span><span class="item">Carolina College of Biblical Studies</span><span class="item">CCGS Bible College</span><span class="item">Central Bible University</span><span class="item">Chicago Theological Seminary</span><span class="item">Christ For The Nations Institute</span><span class="item">Christian Chaplains &amp; Coaching</span><span class="item">Chula Vista Christian University</span><span class="item">Claremont School of Theology</span><span class="item">College of Athens</span><span class="item">Community Christian College</span><span class="item">Concordia Lutheran Theological Seminary, St. Catharines</span><span class="item">Course of Study at MTSO</span><span class="item">CrossTalk Global</span><span class="item">Detroit Baptist Theological Seminary</span><span class="item">Dominican House of Studies</span><span class="item">Ecclesia College</span><span class="item">Elim Bible Institute and College</span><span class="item">Emmaus Theological Seminary</span><span class="item">Eston College</span><span class="item">Excel College</span><span class="item">Faith Baptist Bible College and Theological Seminary</span><span class="item">Faith Christian University</span><span class="item">Faith Theological Seminary of Catonsville</span><span class="item">Founders Seminary | The Institute of Public Theology</span><span class="item">Free Grace Bible College</span><span class="item">Free Methodist Church in Southern California</span><span class="item">GETS Theological Seminary</span><span class="item">Global School of Supernatural Ministry</span><span class="item">Grace Mission University</span><span class="item">Great Lakes Bible College</span><span class="item">Hartford International University for Religion and Peace</span><span class="item">Haven University</span><span class="item">Heritage Bible College</span><span class="item">Highlands College</span><span class="item">Hispanic Bible School</span><span class="item">Holy Trinity Orthodox Seminary</span><span class="item">Hudson Taylor University</span><span class="item">Indiana Bible College</span><span class="item">Indigenous Bible College</span><span class="item">International Baptist College &amp; Seminary</span><span class="item">ITI Catholic University</span><span class="item">Jesse C Fletcher Seminary</span><span class="item">Justice University</span><span class="item">Kenneth Copeland Bible College</span><span class="item">Kuyper College</span><span class="item">Lifepoint College</span><span class="item">Lighthouse College</span><span class="item">Living Education – Charlotte</span><span class="item">Lumbee River Christian College</span><span class="item">Maritime Christian College</span><span class="item">Messenger College</span><span class="item">Methodist Theological School in Ohio</span><span class="item">Mexican American Catholic College</span><span class="item">Midwest University</span><span class="item">Montana Bible College</span><span class="item">Mount St. Mary</span><span class="item">New College Franklin</span><span class="item">New Hope Christian College</span><span class="item">North Portland Bible College</span><span class="item">Northern Seminary</span><span class="item">Okanagan Bible College || Canadian Graduate School of Ministry</span><span class="item">Ozark Bible Institute &amp; College</span><span class="item">Pacific Life Bible College</span><span class="item">Pacific Rim Christian University</span><span class="item">Pastoral School of the Diocese of Chicago &amp; Mid-America</span><span class="item">Pentecostal Theological Seminary</span><span class="item">Pontifical John Paul II Institute for Studies on Marriage &amp; Family</span><span class="item">Puritan Reformed Theological Seminary</span><span class="item">RAMP UNIVERSITY</span><span class="item">Redemption Seminary</span><span class="item">Reformed Episcopal Seminary</span><span class="item">Remnant Bible College</span><span class="item">River University</span><span class="item">Sacred Heart Major Seminary</span><span class="item">Saint Mary Seminary and Graduate School of Theology</span><span class="item">Seminario Bíblico Río Grande</span><span class="item">Seminário Martin Bucer Portugal</span><span class="item">Shepherds Theological Seminary</span><span class="item">Southeastern Baptist College</span><span class="item">Southern Evangelical Seminary</span><span class="item">St. Athanasius and St. Cyril Theological School</span><span class="item">St. John Vianney College Seminary</span><span class="item">ST. PATRICK&#x27;S SEMINARY &amp; UNIVERSITY</span><span class="item">Steinbach Bible College</span><span class="item">Texas Baptist Institute &amp; Seminary</span><span class="item">The Cornerstone Bible College and Seminary</span><span class="item">The Institute for GOD</span><span class="item">The New International University</span><span class="item">The Thomas More College of Liberal Arts, Inc.</span><span class="item">Toronto Baptist Seminary</span><span class="item">Trinity College of Jacksonville</span><span class="item">Université Emmaüs</span><span class="item">Urbana Theological Seminary</span><span class="item">Urshan University (incl. Urshan Graduate School of Theology)</span><span class="item">Vanguard College</span><span class="item">Veterum Sapientia Institutum</span><span class="item">Virginia Beach Theological Seminary</span><span class="item">Virginia Theological Seminary</span><span class="item">Welch College</span><span class="item">Westminster Theological Seminary</span><span class="item">Williamson College</span><span class="item">Yellowstone Theological Institute</span><span class="item">헨리아펜젤러대학교 Henry Appenzeller University</span></div>
+  </div>
+
+  <!-- THREE WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The platform</span>
+        <h2 class="serif">Three works, <em>one conviction</em></h2>
+        <p>Wherever the Church trains its people, formation deserves better than a chatbot that will say anything. Apostles is one grounded engine applied to three fronts.</p>
+      </div>
+      <div class="grid g3">
+        <div class="work flag tilt" data-reveal>
+          <div class="glow"></div>
+          <span class="badge">Live now</span>
+          <div class="num">I.</div>
+          <h3>The Study Companion</h3>
+          <p>Barnabas walks with each student through their actual courses — explaining readings, planning study, coaching their writing Socratically — grounded in their institution's materials and their tradition's own texts.</p>
+          <ul>
+            <li>Answers cited to the student's own sources</li>
+            <li>Socratic writing coach — questions, never a ghostwriter</li>
+            <li>Adaptive drills that learn each student's weak spots</li>
+            <li>Faithfulness gate blocks anything ungrounded</li>
+          </ul>
+          <a class="go" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the demo <span>→</span></a>
+        </div>
+        <div class="work tilt" data-reveal style="transition-delay:.1s">
+          <div class="glow"></div>
+          <span class="badge soon">In the workshop</span>
+          <div class="num">II.</div>
+          <h3>Ordination Exam Prep</h3>
+          <p>Preparation for the exams that stand between a candidate and a call — beginning with the PC(USA) Bible Content Exam — with drills grounded verse-by-verse in the text itself, never in a model's memory.</p>
+          <ul>
+            <li>Scripture quoted verbatim, always referenced</li>
+            <li>Practice shaped to the real exam's canon areas</li>
+            <li>Confession-aware — prep in your own tradition</li>
+          </ul>
+          <a class="go" href="#contact">Ask for early access <span>→</span></a>
+        </div>
+        <div class="work tilt" data-reveal style="transition-delay:.2s">
+          <div class="glow"></div>
+          <span class="badge horizon">The horizon</span>
+          <div class="num">III.</div>
+          <h3>The Global Church</h3>
+          <p>Most of the Church's growth is in places with the fewest theological libraries. Apostles is engineered to run lean, so world-class, tradition-faithful study help can reach African seminaries and beyond at a price they can actually pay.</p>
+          <ul>
+            <li>Runs on modest infrastructure by design</li>
+            <li>Same grounding discipline, any curriculum</li>
+            <li>Partnerships with distance-learning providers</li>
+          </ul>
+          <a class="go" href="#contact">Partner with us <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERSE -->
+  <div class="verse" id="verse">
+    <div class="wrap">
+      <blockquote class="serif" id="verseQ">"Do your best to present yourself to God as one approved, a worker who has no need to be ashamed, rightly handling the word of truth."</blockquote>
+      <cite>2 Timothy 2:15</cite>
+    </div>
+  </div>
+
+  <!-- LIBRARY -->
+  <section id="library">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The library</span>
+        <h2 class="serif">Twenty centuries of the Church, <em>one living index</em></h2>
+        <p>Behind every answer stands a theological research library we have been assembling text by text — the Fathers, the councils' circle, the scholastics — indexed at the level of the individual passage. These figures are a live snapshot: the library is still being enriched, and it grows every week.</p>
+      </div>
+
+      <div class="lib-stats" aria-label="Library figures">
+        <div class="stat" data-reveal><div class="v"><span class="count" data-to="611789" data-comma="1">0</span></div><div class="k">passages of primary text, individually indexed and citable</div></div>
+        <div class="stat" data-reveal style="transition-delay:.08s"><div class="v"><span class="count" data-to="1224" data-comma="1">0</span></div><div class="k">distinct works — homilies, treatises, letters, commentaries</div></div>
+        <div class="stat" data-reveal style="transition-delay:.16s"><div class="v"><span class="count" data-to="300">0</span><span>+</span></div><div class="k">authors, from the Apostolic Fathers to the modern era</div></div>
+        <div class="stat" data-reveal style="transition-delay:.24s"><div class="v"><span class="count" data-to="100">0</span><span>M+</span></div><div class="k">words of source text — searchable by meaning, down to the passage</div></div>
+      </div>
+
+      <div class="lib-panel" data-reveal>
+        <h3>What the shelves hold</h3>
+        <div class="sub">Share of indexed passages by tradition of origin</div>
+        <div class="libbar"><div class="lbl">The Latin West<small>Augustine, Ambrose, Jerome, Aquinas</small></div><div class="rail2"><div class="fill" data-w="100"></div></div><div class="val">360,330 · 59%</div></div>
+        <div class="libbar"><div class="lbl">The Greek East<small>Chrysostom, the Cappadocians, the Philokalia</small></div><div class="rail2"><div class="fill" data-w="62"></div></div><div class="val">223,781 · 37%</div></div>
+        <div class="libbar"><div class="lbl">The Syriac tradition<small>Ephrem, Isaac of Nineveh</small></div><div class="rail2"><div class="fill" data-w="1.8"></div></div><div class="val">6,389 · 1%</div></div>
+        <div class="libbar"><div class="lbl">Comparative &amp; contextual<small>Second-Temple, Hellenistic &amp; other sources</small></div><div class="rail2"><div class="fill" data-w="1"></div></div><div class="val">3,708 · &lt;1%</div></div>
+        <div class="libbar"><div class="lbl">Being catalogued<small>Newly ingested; attribution in progress</small></div><div class="rail2"><div class="fill" data-w="4.9"></div></div><div class="val">17,581 · 3%</div></div>
+        <div class="lib-chips">
+          <span class="chip"><b>16</b> source languages — Greek, Latin, Syriac, Coptic, Armenian, Hebrew &amp; more</span>
+          <span class="chip"><b>2,000+</b> years of composition, Second Temple to the modern era</span>
+          <span class="chip"><b>13</b> classical theological loci, Triadology to Eschatology</span>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card tilt" data-reveal>
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/></svg></div>
+          <h3>One library, every confession honored</h3>
+          <p>The library serves every tradition without blending them: each institution's confession selects <em>which shelves carry authority</em>. For an Orthodox school the Greek Fathers govern the answer; for a Catholic one, the Latin West — and the rest of the library informs as context, never as authority.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></div>
+          <h3>Searchable by meaning</h3>
+          <p>The whole library is indexed by <em>what a passage means</em>, not just the words it uses — so a student asking about "becoming like God" finds the Fathers on <em>theosis</em>, whether or not the words match.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.2 7.2l7.2 0M7.3 8.3l3.4 7.3M16.8 9.3l-3.5 6.4"/></svg></div>
+          <h3>A theological knowledge graph</h3>
+          <p>On top of the texts we've derived <em>6,732 theological concepts</em>, pinned to the exact passages that teach them — 13,824 grounded mentions and 8,291 relationships between ideas, organized under the classical loci.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.16s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M8.5 12.5l2.3 2.3 4.7-4.7"/></svg></div>
+          <h3>Enriched under audit</h3>
+          <p>Every concept in the graph is <em>double-checked against the passage it came from</em> before it is admitted — anything that can't be verified is set aside for review, never published. Enrichment of the full library is ongoing.</p>
+        </div>
+      </div>
+      <p class="lib-note" data-reveal>Most-taught concepts in the corpus so far: theosis · spiritual warfare · divine providence · asceticism · humility · repentance · dispassion · divine grace · the Incarnation.</p>
+    </div>
+  </section>
+
+  <!-- FIDELITY -->
+  <section id="fidelity">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">Why it's different</span>
+        <h2 class="serif">An assistant you can trust <em>with formation</em></h2>
+        <p>Most AI will say anything, from anywhere, in any voice. Apostles is built the other way around — fidelity first, so what a student is formed by is grounded, cited, and true to their tradition.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card tilt" data-reveal>
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h11a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4v13"/><path d="M8 9h6M8 12h4"/></svg></div>
+          <h3>Grounded — and steerable</h3>
+          <p>Every answer is drawn from the student's own coursework, their tradition's texts, and Scripture quoted verbatim — each with a citation, checked by a <em>faithfulness gate</em> before it's shown. And <em>the student steers the information space</em>: an answer can draw on one reading, one course, or the whole library — even bringing East and West onto the table together with a single checkbox. The scope of every answer is chosen, never left to a model's whim.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Faithful to your confession</h3>
+          <p><em>The institution sets the tradition</em> — an Orthodox school's students learn with the Greek Fathers as authority, a Catholic school's with the scholastics, and further confessional corpora are on the way. What carries authority never blends; other shelves enter only when a student deliberately invites them, as context — never as authority.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+          <h3>Formation is sacred</h3>
+          <p>Every college is its own <em>isolated tenant</em>. A student's questions and spiritual formation are private — never sold, never mined for analytics, invisible to the institution, and deletable in a single action.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.16s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M5 8l2 2M19 8l-2 2"/><circle cx="12" cy="14" r="6"/><path d="M9.5 14a2.5 2.5 0 0 1 5 0"/></svg></div>
+          <h3>An encourager, not an authority</h3>
+          <p>Barnabas explains and encourages — it never plays pastor. Spiritual counsel is always referred back to your campus ministry, and study is framed as <em>stewardship</em> of time, ability, and opportunity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCRATIC COACH -->
+  <section id="socratic">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The Socratic coach</span>
+        <h2 class="serif">It never writes the paper. <em>It asks the questions that do.</em></h2>
+        <p>Most AI "helps" students by writing for them — and every dean knows it. Apostles took the other road: a writing coach in the old Socratic tradition, built so the thinking, and every word, stays the student's.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card tilt" data-reveal>
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 0-8-8c0 1.8.6 3.4 1.6 4.8L4 21l3.4-1.4A8 8 0 0 0 12 21z"/><path d="M9.5 10.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.2v.5"/><circle cx="12" cy="17" r=".5"/></svg></div>
+          <h3>Questions from their own material</h3>
+          <p>For each section of a paper, the coach reads the assignment's actual requirements and the week's actual readings — then asks the sharp, stimulating questions that pull the student's argument out of them. Every question names the source it grew from, and answering them <em>is</em> writing the paper.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.08s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h3>The next level, earned</h3>
+          <p>Students probe any requirement or question in a live coaching conversation, and can challenge their own sentences — <em>"probe this claim"</em>, <em>"which sources bear on this?"</em> — getting pushback that sharpens the argument. The coach explains, questions, and points to readings. It will not draft a sentence, even when asked.</p>
+        </div>
+        <div class="card tilt" data-reveal style="transition-delay:.16s">
+          <div class="glow"></div>
+          <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Integrity a dean can inspect</h3>
+          <p>Every section is mapped to the assignment's graded requirements, so students always know <em>why</em> they're being asked what they're asked — and faculty can trace every step. What leaves the workshop is a paper the student can defend line by line, because they wrote every line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">How it works</span>
+        <h2 class="serif">From their materials to an answer <em>they can trust</em></h2>
+        <p>Apostles doesn't answer from a model's memory. It retrieves, grounds, verifies, and only then speaks.</p>
+      </div>
+
+      <!-- Populi ⇄ Apostles ⇄ Students at a glance -->
+      <div class="flow" data-reveal>
+        <div class="fnode">
+          <div class="who">The campus already runs it</div>
+          <h3 class="serif">Populi</h3>
+          <div class="sub">Your system of record — untouched.</div>
+          <ul>
+            <li>Courses &amp; rosters</li>
+            <li>Readings, files &amp; syllabi</li>
+            <li>The campus login students already have</li>
+          </ul>
+        </div>
+        <div class="flink" aria-hidden="false">
+          <div class="rel">
+            <span class="lab">One-click sync<small>read-only — nothing installed, nothing rewritten</small></span>
+            <span class="ln"><i></i></span>
+          </div>
+        </div>
+        <div class="fnode center tilt">
+          <div class="who">The student learning accelerator</div>
+          <h3 class="serif">Apostles</h3>
+          <div class="sub">Turns what the campus already teaches into help a student can check.</div>
+          <ul>
+            <li>Grounds every answer in the student's own coursework</li>
+            <li>Cites the exact passage it drew from</li>
+            <li>Checks itself before it speaks — and says so when the material is silent</li>
+            <li>Builds practice around what each student finds hardest</li>
+          </ul>
+        </div>
+        <div class="flink" aria-hidden="false">
+          <div class="rel">
+            <span class="lab">Cited answers &amp; adaptive practice</span>
+            <span class="ln"><i></i></span>
+          </div>
+          <div class="rel">
+            <span class="lab">Questions — even at 11pm</span>
+            <span class="ln rev"><i></i></span>
+          </div>
+        </div>
+        <div class="fnode">
+          <div class="who">Why it matters</div>
+          <h3 class="serif">Students</h3>
+          <div class="sub">Learn faster — and trust what they learn.</div>
+          <ul>
+            <li>Help that already knows their semester</li>
+            <li>Every claim checkable against the source</li>
+            <li>Drills that grow with their mastery</li>
+          </ul>
+        </div>
+      </div>
+      <p class="flow-note" data-reveal>One sign-in, one sync — the campus keeps its system of record, the student gets a companion inside it.</p>
+
+      <div class="grid g4">
+        <div class="step" data-reveal><div class="n serif">01</div><h3>Connect</h3><p>Apostles connects natively to Populi — a student signs in and their own courses, readings, and files sync in one click and become the ground truth.</p></div>
+        <div class="step" data-reveal style="transition-delay:.08s"><div class="n serif">02</div><h3>Ground</h3><p>Each question is answered from the student's materials, their tradition's sources, and Scripture — retrieved first, then cited.</p></div>
+        <div class="step" data-reveal style="transition-delay:.16s"><div class="n serif">03</div><h3>Verify</h3><p>A faithfulness check compares the answer to its sources. Anything ungrounded is caught before the student ever sees it.</p></div>
+        <div class="step" data-reveal style="transition-delay:.24s"><div class="n serif">04</div><h3>Encourage</h3><p>Barnabas helps the student understand the material, drills the concepts they're weakest in, and stewards their time — adapting as mastery grows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULI -->
+  <section id="populi">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">For Populi campuses</span>
+        <h2 class="serif">Made for campuses that <em>run on Populi</em></h2>
+        <p>Populi is the system of record for hundreds of Christian colleges — so that's where Apostles begins. It's a learning accelerator that sits on the Populi you already run: a student signs in with their campus account, presses sync once, and their real courses, readings, and files become the ground truth behind an interactive companion — so they learn faster, connect more, and can check every claim. No new LMS, no content migration, no IT project.</p>
+      </div>
+      <div class="grid g2">
+        <div class="work tilt" data-reveal>
+          <div class="glow"></div>
+          <span class="badge">Why students open it</span>
+          <h3>Their courses, already understood</h3>
+          <p>Generic AI knows nothing about their semester and invents what it doesn't know. Apostles starts from the student's actual Populi courses — so help arrives grounded in what they were assigned, in a form they can verify.</p>
+          <ul>
+            <li>Sign in, sync, done — courses, files, and readings appear by themselves</li>
+            <li>Chat with any course document — answers cited to the passage, never invented</li>
+            <li>They steer what's on the table — an answer can draw from a single reading, one course, or the whole library, and sources can be added or removed at will</li>
+            <li>A personal concept map connects tonight's reading to last month's lecture — and to twenty centuries of the Church's library</li>
+            <li>Practice that adapts — drills are generated from their own readings, aimed at the concepts each student is weakest in, and grow harder as mastery grows</li>
+            <li>When the material doesn't cover something, it says so — so no one studies a hallucination the night before an exam</li>
+          </ul>
+          <a class="go" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Try it with your Populi login <span>→</span></a>
+        </div>
+        <div class="work tilt" data-reveal style="transition-delay:.1s">
+          <div class="glow"></div>
+          <span class="badge soon">Why institutions keep it</span>
+          <h3>Retention is won week to week</h3>
+          <p>Students rarely announce they're struggling — they drift, then withdraw. A companion that lives inside their coursework answers confusion the night it starts, not after midterms — and at a tuition-dependent college, every student it keeps engaged matters.</p>
+          <ul>
+            <li>Confusion answered early is a student still enrolled — help at 11pm, when faculty can't be</li>
+            <li>Office-hours explanations, scaled — drawn from your own course materials, cited back to them</li>
+            <li>The sanctioned answer to the AI students already use — grounded in your curriculum and faithful to your confession, not a shortcut machine</li>
+            <li>Zero lift for your registrar — it plugs straight into the Populi you already run, in an isolated tenant your institution controls</li>
+          </ul>
+          <a class="go" href="#contact">Pilot it at your college <span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">The vision</span>
+        <h2 class="serif">Where this <em>is going</em></h2>
+        <p>The ambition is simple to state and hard to build: faithful AI available to every institution that trains people for ministry — whatever their tradition, wherever they are.</p>
+      </div>
+      <div class="road" id="road">
+        <div class="rail"><i id="rail"></i></div>
+        <div class="mile" data-reveal>
+          <div class="when">Now — 2026</div>
+          <h3>Prove it with US Bible colleges</h3>
+          <p>The companion is live, with isolated tenants already provisioned for all 354 compatible Christian colleges and a theological research library of over 600,000 indexed passages — patristic and scholastic — behind it. First pilots convert this year.</p>
+        </div>
+        <div class="mile" data-reveal>
+          <div class="when">Late 2026</div>
+          <h3>Launch ordination exam prep</h3>
+          <p>The Bible Content Exam tool opens the door to candidates across the PC(USA), with other denominations' exams to follow — the same grounding engine, pointed at the texts every candidate must know cold.</p>
+        </div>
+        <div class="mile" data-reveal>
+          <div class="when">2027</div>
+          <h3>A corpus for every confession</h3>
+          <p>Reformed, Lutheran, Wesleyan, Baptist, Pentecostal — each tradition gets its own curated, isolated canon, so every one of the 20+ traditions we've mapped is served from its own sources.</p>
+        </div>
+        <div class="mile" data-reveal>
+          <div class="when">The horizon</div>
+          <h3>Serve the global Church</h3>
+          <p>Theological education is growing fastest across Africa and the Global South while library access lags decades behind. Apostles runs lean enough to close that gap — the same faithful companion, priced for the whole Church.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR INSTITUTIONS -->
+  <section id="institutions">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">For institutions</span>
+        <h2 class="serif">Built for seminaries <em>and Bible colleges</em></h2>
+        <p>Apostles is made for confessional institutions that care about what their students are formed by. Your tradition, your data, and your students — kept distinctly yours.</p>
+      </div>
+      <div class="inst-cards">
+        <div class="inst-card" data-reveal><div class="k">Your tradition, enforced</div><p>Set your confession once. Every answer your students receive is grounded within it — no other tradition's voice carries authority unless a student knowingly invites it as context. By design, not by a filter that can slip.</p></div>
+        <div class="inst-card" data-reveal style="transition-delay:.08s"><div class="k">Your data, isolated</div><p>Each institution is a separate tenant with its own store. No student, and no other school, can reach across it.</p></div>
+        <div class="inst-card" data-reveal style="transition-delay:.16s"><div class="k">Your students, encouraged</div><p>A companion that lightens the load of study without ever replacing the classroom, the chapel, or campus ministry.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="sec-tag">About</span>
+        <h2 class="serif">Built by people who take <em>grounding seriously</em></h2>
+      </div>
+      <div class="about-card" data-reveal>
+        <p>Apostles is built by <b>Realtime Data Solutions</b> — the practice of <b>Travis Dayton</b>, a data architect who ships production systems in regulated, high-stakes domains, from patented financial-controls infrastructure to document-intelligence pipelines. The same discipline that keeps a compliance system auditable is what keeps Apostles honest: grounded in real sources, private by default, and accountable for every claim it makes.</p>
+        <div class="about-links">
+          <span>Values we build by: <b>integrity</b> · <b>stewardship</b> · <b>dignity</b></span>
+          <span>Enterprise &amp; consulting enquiries: <b>travis.dayton@realtimedata.ai</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card" data-reveal>
+        <h2 class="serif">Bring Apostles to <em>your</em> students</h2>
+        <p>Tell us about your institution and your tradition, and we'll show you a grounded demo tuned to it — Scripture, sources, and confession, exactly as your students would experience them.</p>
+        <a class="btn btn-primary" href="mailto:travis.dayton@realtimedata.ai?subject=Apostles%20—%20pilot%20enquiry&body=Institution%3A%0ATradition%2Fconfession%3A%0AApprox%20students%3A%0A">travis.dayton@realtimedata.ai →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr">2026</span> Realtime Data Solutions · Apostles — faithful AI for the whole Church</div>
+    <div><a href="/">All apps</a> · <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">apostles.realtimedata.ai</a> · <a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- mobile menu ---------- */
+  var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
+  mb.addEventListener('click',function(){var open=nl.classList.toggle('open');mb.setAttribute('aria-expanded',open);});
+  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');mb.setAttribute('aria-expanded',false);});});
+  document.getElementById('yr').textContent=(new Date()).getFullYear();
+
+  /* ---------- marquee: duplicate tracks for seamless loop, constant px/s speed ---------- */
+  document.querySelectorAll('[data-mq]').forEach(function(t){
+    t.innerHTML+=t.innerHTML;
+    t.style.animationDuration=Math.round(t.scrollWidth/2/38)+'s';
+  });
+
+  /* ---------- verse: wrap words for staggered reveal ---------- */
+  var vq=document.getElementById('verseQ');
+  var words=vq.textContent.split(' ');
+  vq.innerHTML=words.map(function(w,i){return '<span class="w" style="transition-delay:'+(i*0.04)+'s">'+w+'</span>';}).join(' ');
+
+  /* ---------- header: shrink + hide on scroll down ---------- */
+  var hdr=document.getElementById('hdr'),lastY=0;
+  function onScrollHdr(){
+    var y=window.scrollY;
+    hdr.classList.toggle('scrolled',y>40);
+    hdr.classList.toggle('hide',y>420&&y>lastY&&!nl.classList.contains('open'));
+    lastY=y;
+  }
+
+  /* ---------- scroll progress ---------- */
+  var prog=document.getElementById('progress');
+  function onScrollProg(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    prog.style.width=(p*100)+'%';
+  }
+
+  /* ---------- roadmap rail fill ---------- */
+  var road=document.getElementById('road'),rail=document.getElementById('rail');
+  function onScrollRail(){
+    if(!road)return;
+    var r=road.getBoundingClientRect(),vh=window.innerHeight;
+    var t=Math.min(1,Math.max(0,(vh*0.75-r.top)/r.height));
+    rail.style.height=(t*100)+'%';
+    road.querySelectorAll('.mile').forEach(function(m){
+      var mr=m.getBoundingClientRect();
+      m.classList.toggle('lit',mr.top<vh*0.75);
+    });
+  }
+
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){onScrollHdr();onScrollProg();onScrollRail();ticking=false;});
+  },{passive:true});
+  onScrollHdr();onScrollProg();onScrollRail();
+
+  /* ---------- reveal on scroll ---------- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+
+  /* ---------- library composition bars ---------- */
+  var bio=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll('.fill').forEach(function(f,i){
+          setTimeout(function(){f.style.width=f.dataset.w+'%';},reduce?0:i*120);
+        });
+        bio.unobserve(e.target);
+      }
+    });
+  },{threshold:0.3});
+  document.querySelectorAll('.lib-panel').forEach(function(el){bio.observe(el);});
+  var verse=document.getElementById('verse');
+  new IntersectionObserver(function(es,obs){
+    es.forEach(function(e){if(e.isIntersecting){verse.classList.add('in');obs.disconnect();}});
+  },{threshold:0.45}).observe(verse);
+
+  /* ---------- count-up stats ---------- */
+  function countUp(el){
+    var to=+el.dataset.to,comma=el.dataset.comma,dur=1600,t0=null;
+    function tick(t){
+      if(!t0)t0=t;
+      var k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+      var v=Math.round(to*e);
+      el.textContent=comma?v.toLocaleString('en-US'):v;
+      if(k<1)requestAnimationFrame(tick);
+    }
+    if(reduce){el.textContent=comma?to.toLocaleString('en-US'):to;return;}
+    requestAnimationFrame(tick);
+  }
+  var cio=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){countUp(e.target);cio.unobserve(e.target);}});
+  },{threshold:0.6});
+  document.querySelectorAll('.count').forEach(function(el){cio.observe(el);});
+
+  /* ---------- 3D tilt + cursor glow on cards ---------- */
+  if(!reduce && matchMedia('(pointer:fine)').matches){
+    document.querySelectorAll('.tilt').forEach(function(c){
+      var raf=null;
+      c.addEventListener('mousemove',function(ev){
+        var r=c.getBoundingClientRect();
+        var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+        c.style.setProperty('--mx',(x*100)+'%');
+        c.style.setProperty('--my',(y*100)+'%');
+        if(raf)return;
+        raf=requestAnimationFrame(function(){
+          c.style.transform='perspective(900px) rotateX('+((0.5-y)*5)+'deg) rotateY('+((x-0.5)*7)+'deg) translateY(-4px)';
+          raf=null;
+        });
+      });
+      c.addEventListener('mouseleave',function(){
+        c.style.transform='';
+      });
+    });
+  }
+
+  /* ---------- golden dust canvas ---------- */
+  if(!reduce){
+    var cv=document.getElementById('dust'),cx=cv.getContext('2d'),W,H,P=[],mouse={x:-1e4,y:-1e4};
+    var N=Math.min(110,Math.floor(innerWidth/14));
+    function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+    resize();addEventListener('resize',resize);
+    addEventListener('mousemove',function(e){mouse.x=e.clientX;mouse.y=e.clientY;},{passive:true});
+    function mk(seed){
+      return {x:Math.random()*W, y:seed?Math.random()*H:H+10,
+        r:.6+Math.random()*1.9, vy:-(.12+Math.random()*.4), vx:(Math.random()-.5)*.14,
+        a:.12+Math.random()*.5, tw:Math.random()*Math.PI*2, ts:.005+Math.random()*.02};
+    }
+    for(var i=0;i<N;i++)P.push(mk(true));
+    (function loop(){
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){
+        var p=P[i];
+        p.tw+=p.ts;p.x+=p.vx;p.y+=p.vy;
+        var dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+        if(d2<16900){var d=Math.sqrt(d2)||1;p.x+=dx/d*.6;p.y+=dy/d*.6;}
+        if(p.y<-12||p.x<-12||p.x>W+12)P[i]=mk(false);
+        var a=p.a*(0.6+0.4*Math.sin(p.tw));
+        cx.beginPath();
+        cx.arc(p.x,p.y,p.r,0,6.2832);
+        cx.fillStyle='rgba(227,192,106,'+a.toFixed(3)+')';
+        cx.shadowColor='rgba(227,192,106,.8)';
+        cx.shadowBlur=p.r*4;
+        cx.fill();
+        cx.shadowBlur=0;
+      }
+      requestAnimationFrame(loop);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
