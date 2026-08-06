@@ -162,6 +162,92 @@
   .chips .chip:hover{background:#d8e6fb}
   .hero .fineprint{margin-top:14px;font-size:13px;color:var(--muted)}
 
+  /* ---------- requirements session ----------
+     The visible reasoning is the point of this panel, so the trace is a first
+     class element beside the answer, not a debug drawer hidden behind a toggle. */
+  .convo{max-width:990px;margin:26px auto 0;text-align:left;background:#fff;
+    border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-hi);overflow:hidden}
+  .convo[hidden]{display:none}
+  .convo-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding:14px 20px;border-bottom:1px solid var(--line);background:#fbfcfe}
+  .convo-title{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+  .convo-title .live{display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--blue);margin-right:8px;vertical-align:middle}
+  .cov{display:flex;gap:16px;flex-wrap:wrap}
+  .cov-item{font-size:11px;color:var(--muted);text-align:right;min-width:74px}
+  .cov-item b{display:block;font-size:11px;font-weight:600;color:var(--navy);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+  .cov-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:4px}
+  .cov-bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
+
+  .thread{padding:6px 20px 4px;max-height:min(62vh,620px);overflow-y:auto}
+  .msg{padding:14px 0;border-bottom:1px solid #f0f0f0}
+  .msg:last-child{border-bottom:0}
+  .msg .who{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--muted);margin-bottom:6px}
+  .msg.you .who{color:var(--navy)}
+  .msg p{font-size:16px;color:var(--text);margin:0;white-space:pre-wrap}
+  .msg.you p{color:var(--ink);font-weight:600}
+
+  .trace{background:#f7f9fc;border:1px solid #e6ecf5;border-left:3px solid var(--blue);
+    border-radius:6px;padding:10px 14px;margin:0 0 12px}
+  .trace summary{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--navy);cursor:pointer;list-style:none;outline-offset:3px}
+  .trace summary::-webkit-details-marker{display:none}
+  .trace summary::before{content:"▾ ";color:var(--blue)}
+  .trace:not([open]) summary::before{content:"▸ "}
+  .step{display:grid;grid-template-columns:78px 1fr;gap:10px;margin-top:9px;font-size:13.5px;line-height:1.55}
+  .step b{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+  .step-thought b{color:var(--blue-link)}
+  .step-action b{color:#8a5a00}
+  .step-observe b{color:#0a6b52}
+  .step span{color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .step-action span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#5b4300}
+  .step-observe span{color:var(--muted)}
+  .cursor{display:inline-block;width:7px;height:15px;background:var(--blue);
+    vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+
+  .convo-input{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);
+    padding:12px 16px;background:#fbfcfe}
+  .convo-input input{flex:1 1 auto;border:1px solid #d1d1d1;border-radius:6px;padding:11px 13px;
+    font-family:var(--sans);font-size:15px;color:var(--text);background:#fff;outline:0}
+  .convo-input input:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .convo-input button{background:var(--blue);border:0;color:#fff;border-radius:6px;padding:11px 18px;
+    font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer}
+  .convo-input button:hover{background:var(--blue-hover)}
+  .convo-input button[disabled]{background:#c8c8c8;cursor:default}
+
+  .convo-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:11px 20px;border-top:1px solid var(--line)}
+  .btn-brief{background:none;border:1px solid var(--blue);color:var(--blue-link);border-radius:6px;
+    padding:8px 15px;font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer}
+  .btn-brief:hover{background:#eef5fc}
+  .btn-brief[disabled]{border-color:#d6d6d6;color:#9a9a9a;cursor:default;background:none}
+  .convo-note{font-size:12.5px;color:var(--muted)}
+  .convo-note a{color:var(--blue-link)}
+
+  .brief{padding:18px 20px;border-top:1px solid var(--line);background:#fcfdff}
+  .brief h1{font-size:20px;color:var(--ink);margin:0 0 10px}
+  .brief h2{font-size:15px;color:var(--navy);margin:18px 0 6px}
+  .brief p{font-size:14.5px;color:var(--text);margin:0 0 9px}
+  .brief em{color:var(--muted)}
+  .brief strong{color:var(--ink)}
+  .mailrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .mailrow input[type=email]{border:1px solid #d1d1d1;border-radius:6px;padding:9px 12px;
+    font-family:var(--sans);font-size:14px;min-width:240px;outline:0}
+  .mailrow label{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+
+  @media (max-width:700px){
+    .step{grid-template-columns:1fr;gap:2px}
+    .step b{padding-top:0}
+    .cov-item{min-width:62px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cov-bar i{transition:none}
+    .cursor{animation:none}
+  }
+
   /* ---------- feature carousel ---------- */
   .feature{padding:22px 0 6px}
   .slides{position:relative}
@@ -418,11 +504,29 @@
           </button>
         </form>
         <div class="chips" id="chips">
-          <button class="chip">Can Apostles work with our campus?</button>
-          <button class="chip">How do you keep answers grounded?</button>
-          <button class="chip">What would this cost to build?</button>
+          <button class="chip">A platform that predicts which claims get denied</button>
+          <button class="chip">A knowledge base our support team can trust</button>
+          <button class="chip">I have the data, I do not know what to build</button>
         </div>
-        <p class="fineprint">Your question opens an email to the studio. A person answers it, not a bot.</p>
+        <p class="fineprint" id="askFine">Describe what you want to build. You will be asked about the data behind it, what has to be true of the information, and what the business needs, then handed a requirements brief. You can see it think.</p>
+
+        <section class="convo" id="convo" hidden aria-label="Requirements session">
+          <div class="convo-head">
+            <span class="convo-title"><span class="live"></span>Requirements session</span>
+            <div class="cov" id="cov"></div>
+          </div>
+          <div class="thread" id="thread" aria-live="polite" aria-atomic="false"></div>
+          <form class="convo-input" id="convoForm" autocomplete="off">
+            <label class="sr" for="convoAsk" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your answer</label>
+            <input id="convoAsk" type="text" placeholder="Your answer" />
+            <button type="submit" id="convoSend">Send</button>
+          </form>
+          <div class="convo-foot">
+            <button type="button" class="btn-brief" id="briefBtn" disabled>Write my requirements brief</button>
+            <span class="convo-note" id="convoNote"></span>
+          </div>
+          <div id="briefOut"></div>
+        </section>
       </div>
     </div>
   </div>
@@ -854,22 +958,298 @@
     });
   });
 
-  /* ---------- ask box: opens a real email, no fake assistant ---------- */
-  var askForm = $('askForm'), ask = $('ask');
-  askForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var q = ask.value.trim();
-    if (!q){ ask.focus(); return; }
-    window.location.href = 'mailto:travis.dayton@realtimedata.ai'
-      + '?subject=' + encodeURIComponent('Question from realtimedata.ai')
-      + '&body=' + encodeURIComponent(q + '\n\n');
-  });
-  $('chips').addEventListener('click', function(e){
-    var c = e.target.closest('.chip');
-    if (!c) return;
-    ask.value = c.textContent.trim();
-    ask.focus();
-  });
+  /* ================= requirements session (own scope) =================
+     Kept in a private IIFE so nothing here can collide with, or be
+     shadowed by, declarations elsewhere in the page script. */
+  (function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* ---------- requirements session ----------
+       Streams a ReAct interview from the studio's own model. Every failure path
+       lands back on the email to a person: the box never invents an answer and
+       never leaves someone with nothing. */
+    var STUDIO_EMAIL = 'travis.dayton@realtimedata.ai';
+    var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:8145' : 'https://ask.realtimedata.ai';
+
+    var askForm = $('askForm'), ask = $('ask'), askFine = $('askFine');
+    var convo = $('convo'), thread = $('thread'), cov = $('cov');
+    var convoForm = $('convoForm'), convoAsk = $('convoAsk'), convoSend = $('convoSend');
+    var briefBtn = $('briefBtn'), convoNote = $('convoNote'), briefOut = $('briefOut');
+
+    var sessionId = null, busy = false;
+
+    var DIMS = [['mission','Mission'],['business','Business'],['data','Data'],
+                ['information','Information']];
+
+    function mailtoFor(q){
+      return 'mailto:' + STUDIO_EMAIL
+        + '?subject=' + encodeURIComponent('Question from realtimedata.ai')
+        + '&body=' + encodeURIComponent((q || '') + '\n\n');
+    }
+
+    function note(html){ convoNote.innerHTML = html; }
+
+    function fallback(q, why){
+      note((why || 'The session could not be reached.') + ' '
+         + '<a href="' + mailtoFor(q) + '">Send it to a person instead</a>.');
+    }
+
+    function el(tag, cls, text){
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+
+    function scrollThread(){ thread.scrollTop = thread.scrollHeight; }
+
+    function addVisitor(text){
+      var m = el('div','msg you');
+      m.appendChild(el('div','who','You'));
+      m.appendChild(el('p', null, text));
+      thread.appendChild(m); scrollThread();
+    }
+
+    /* one assistant turn: a trace block, then the reply it produced */
+    function newTurn(){
+      var m = el('div','msg');
+      m.appendChild(el('div','who','Requirements assistant'));
+      var details = document.createElement('details');
+      details.className = 'trace'; details.open = true;
+      details.appendChild(el('summary', null, 'Thinking'));
+      m.appendChild(details);
+      var p = el('p'); m.appendChild(p);
+      thread.appendChild(m); scrollThread();
+      return {trace:details, body:p, span:null};
+    }
+
+    function step(turn, kind, label){
+      var row = el('div','step step-' + kind);
+      row.appendChild(el('b', null, label));
+      var s = el('span');
+      row.appendChild(s);
+      turn.trace.appendChild(row); scrollThread();
+      return s;
+    }
+
+    function renderCoverage(data){
+      cov.innerHTML = '';
+      DIMS.forEach(function(pair){
+        var d = data.dimensions[pair[0]];
+        if (!d) return;
+        var item = el('div','cov-item');
+        item.appendChild(el('b', null, pair[1]));
+        item.appendChild(el('span', null, d.pct + '%'));
+        var bar = el('div','cov-bar'); var fill = el('i');
+        fill.style.width = d.pct + '%';
+        bar.appendChild(fill); item.appendChild(bar);
+        cov.appendChild(item);
+      });
+      briefBtn.disabled = !(data.confirmed || data.proposed);
+    }
+
+    function setBusy(on){
+      busy = on;
+      convoSend.disabled = on;
+      convoSend.textContent = on ? 'Thinking' : 'Send';
+    }
+
+    /* ---- SSE over POST: EventSource is GET only, so the stream is parsed here ---- */
+    async function streamTurn(message){
+      var turn = newTurn(), thought = null, reply = null, cursor = null;
+      var res;
+      try {
+        res = await fetch(API + '/ask', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({session_id:sessionId, message:message})
+        });
+      } catch (err){ fallback(message); return false; }
+
+      if (res.status === 429){ note('That is a lot of questions in a short window. Give it a few minutes.'); return false; }
+      if (res.status === 404){ sessionId = null; note('The session expired. Ask again to start a new one.'); return false; }
+      if (!res.ok || !res.body){ fallback(message); return false; }
+
+      var reader = res.body.getReader(), dec = new TextDecoder(), buf = '', ok = true;
+      while (true){
+        var chunk = await reader.read();
+        if (chunk.done) break;
+        buf += dec.decode(chunk.value, {stream:true});
+        var parts = buf.split('\n\n'); buf = parts.pop();
+        for (var i = 0; i < parts.length; i++){
+          var line = parts[i].trim();
+          if (line.indexOf('data: ') !== 0) continue;
+          var ev;
+          try { ev = JSON.parse(line.slice(6)); } catch (e){ continue; }
+
+          if (ev.type === 'thought_start'){ thought = step(turn,'thought','THOUGHT'); }
+          else if (ev.type === 'thought_delta' && thought){ thought.textContent += ev.text; scrollThread(); }
+          else if (ev.type === 'action'){
+            step(turn,'action','ACTION').textContent =
+              ev.tool + '(' + JSON.stringify(ev.args || {}) + ')';
+          }
+          else if (ev.type === 'observation'){ step(turn,'observe','OBSERVE').textContent = ev.text; }
+          else if (ev.type === 'reply_start'){
+            reply = turn.body;
+            cursor = el('span','cursor'); reply.appendChild(cursor);
+          }
+          else if (ev.type === 'reply_delta'){
+            if (!reply){ reply = turn.body; }
+            reply.insertBefore(document.createTextNode(ev.text), cursor || null);
+            scrollThread();
+          }
+          else if (ev.type === 'reply_end'){ if (cursor){ cursor.remove(); cursor = null; } }
+          else if (ev.type === 'coverage'){ renderCoverage(ev.data); }
+          else if (ev.type === 'error'){
+            ok = false;
+            if (ev.message === 'busy'){
+              note('The studio model is answering someone else right now. Try again in a moment.');
+            } else if (ev.message === 'model_unavailable'){
+              fallback(message, 'The studio model is offline.');
+            } else {
+              fallback(message);
+            }
+          }
+          else if (ev.type === 'done'){
+            if (ev.coverage) renderCoverage(ev.coverage);
+          }
+        }
+      }
+      if (cursor) cursor.remove();
+      if (!turn.body.textContent.trim()) turn.body.remove();
+      return ok;
+    }
+
+    async function sendTurn(message){
+      convo.hidden = false;
+      askFine.textContent = 'Answer in your own words. Everything it records is your words, '
+        + 'and what you do not answer is listed as an open question.';
+      addVisitor(message);
+      setBusy(true);
+      try {
+        if (!sessionId){
+          var r = await fetch(API + '/session', {method:'POST'});
+          if (r.status === 429){ note('Too many sessions from here just now. Try again shortly.'); setBusy(false); return; }
+          if (!r.ok) throw new Error('no session');
+          sessionId = (await r.json()).session_id;
+        }
+        await streamTurn(message);
+      } catch (err){
+        fallback(message);
+      }
+      setBusy(false);
+      convoAsk.focus();
+    }
+
+    askForm.addEventListener('submit', function(e){
+      e.preventDefault();
+        var q = ask.value.trim();
+      if (!q || busy){ ask.focus(); return; }
+      ask.value = '';
+      sendTurn(q);
+    });
+
+    convoForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var q = convoAsk.value.trim();
+      if (!q || busy) return;
+      convoAsk.value = '';
+      note('');
+      sendTurn(q);
+    });
+
+    $('chips').addEventListener('click', function(e){
+      var c = e.target.closest('.chip');
+      if (!c) return;
+      ask.value = c.textContent.trim();
+      ask.focus();
+    });
+
+    /* ---- the brief ---- */
+    function renderBrief(md, emailStatus){
+      briefOut.innerHTML = '';
+      var box = el('div','brief');
+      md.split('\n').forEach(function(raw){
+        var t = raw.trim();
+        if (!t) return;
+        if (t.indexOf('# ') === 0){ box.appendChild(el('h1', null, t.slice(2))); return; }
+        if (t.indexOf('## ') === 0){ box.appendChild(el('h2', null, t.slice(3))); return; }
+        var p = el('p');
+        if (t.indexOf('*') === 0 && t.lastIndexOf('*') === t.length - 1){
+          p.appendChild(el('em', null, t.replace(/^\*|\*$/g,'')));
+        } else if (t.indexOf('**') === 0){
+          var cut = t.indexOf('**', 2);
+          p.appendChild(el('strong', null, t.slice(2, cut)));
+          p.appendChild(document.createTextNode(t.slice(cut + 2)));
+        } else {
+          p.textContent = t;
+        }
+        box.appendChild(p);
+      });
+
+      var row = el('div','mailrow');
+      var input = document.createElement('input');
+      input.type = 'email'; input.placeholder = 'you@company.com'; input.id = 'briefEmail';
+      var lbl = el('label');
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'briefConsent';
+      lbl.appendChild(cb);
+      lbl.appendChild(document.createTextNode('Email me this brief and keep my answers on file'));
+      var send = el('button','btn-brief','Email it to me');
+      send.type = 'button';
+      row.appendChild(input); row.appendChild(lbl); row.appendChild(send);
+      box.appendChild(row);
+
+      var status = el('p'); status.style.fontSize = '12.5px'; status.style.color = '#616161';
+      box.appendChild(status);
+      if (emailStatus === 'sent') status.textContent = 'Sent.';
+
+      send.addEventListener('click', async function(){
+        if (!input.value.trim()){ input.focus(); return; }
+        if (!cb.checked){ status.textContent = 'Tick the box and it goes out.'; return; }
+        send.disabled = true; status.textContent = 'Sending.';
+        try {
+          var r = await fetch(API + '/brief', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({session_id:sessionId, email:input.value.trim(), consent:true})
+          });
+          var j = await r.json();
+          status.textContent = (r.ok && j.email_status === 'sent')
+            ? 'Sent. Check your inbox.'
+            : 'It did not send. The brief is on this page, and ' + STUDIO_EMAIL + ' reaches a person.';
+        } catch (err){
+          status.textContent = 'It did not send. The brief is on this page, and '
+            + STUDIO_EMAIL + ' reaches a person.';
+        }
+        send.disabled = false;
+      });
+
+      briefOut.appendChild(box);
+      box.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
+    }
+
+    briefBtn.addEventListener('click', async function(){
+      if (!sessionId || busy) return;
+      briefBtn.disabled = true;
+      note('Assembling.');
+      try {
+        var r = await fetch(API + '/brief', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({session_id:sessionId})
+        });
+        if (r.status === 409){ note('Nothing has been captured yet. Answer a question first.'); briefBtn.disabled = false; return; }
+        if (!r.ok) throw new Error('brief failed');
+        var j = await r.json();
+        note('');
+        renderBrief(j.markdown, j.email_status);
+      } catch (err){
+        note('The brief could not be assembled. '
+           + '<a href="' + mailtoFor('') + '">Ask a person</a>.');
+      }
+      briefBtn.disabled = false;
+    });
+  })();
+
 
   /* ---------- carousel ---------- */
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
