@@ -3,408 +3,805 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Realtime Data — A Gallery of Working AI</title>
-<meta name="description" content="Realtime Data Solutions is the studio of Travis Dayton: grounded, production AI you can walk into. Apostles for Christian higher education, a study companion for university core curricula, a private agentic operations platform, and a connoisseur's intelligence for the cigar world." />
+<title>Realtime Data · AI, Learning, Operations &amp; Applied Software</title>
+<meta name="description" content="Realtime Data Solutions builds grounded, production AI: Apostles for Christian higher education, a university study companion, an agentic operations platform, and connoisseur intelligence for the cigar world." />
 <meta name="keywords" content="Realtime Data, Travis Dayton, grounded AI, Apostles, student learning accelerator, agentic operations, applied AI studio" />
-<meta name="author" content="Realtime Data Solutions — Travis Dayton" />
+<meta name="author" content="Realtime Data Solutions · Travis Dayton" />
 <meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0078d4" />
 <link rel="canonical" href="https://realtimedata.ai/" />
 
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Realtime Data — A Gallery of Working AI" />
-<meta property="og:description" content="Every exhibit is real software: built here, grounded in real sources, and running for real people. Step into any room." />
+<meta property="og:title" content="Realtime Data · AI, Learning, Operations &amp; Applied Software" />
+<meta property="og:description" content="Every product here is real software: built in this studio, grounded in real sources, and running for real people." />
 <meta property="og:url" content="https://realtimedata.ai/" />
 <meta property="og:site_name" content="Realtime Data" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Realtime Data — A Gallery of Working AI" />
-<meta name="twitter:description" content="Grounded, production AI. Every exhibit is live software, not a concept piece." />
+<meta name="twitter:title" content="Realtime Data · AI, Learning, Operations &amp; Applied Software" />
+<meta name="twitter:description" content="Grounded, production AI. Every product is live software, not a concept piece." />
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23070d14'/%3E%3Cg fill='none' stroke='%23e3c06a' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M50 22v14'/%3E%3Cpath d='M38 30a16 16 0 1 0 24 0'/%3E%3Cpath d='M30 74h40'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffffff'/%3E%3Cg fill='%230078d4'%3E%3Crect x='4' y='18' width='4' height='10' rx='1'/%3E%3Crect x='11' y='12' width='4' height='16' rx='1'/%3E%3Crect x='18' y='6' width='4' height='22' rx='1'/%3E%3Ccircle cx='27' cy='8' r='3' fill='%2350c8f0'/%3E%3C/g%3E%3C/svg%3E" />
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <style>
+  /* ============================================================
+     Realtime Data · house theme
+     Structure and palette follow the modern Fluent style of web:
+     white surfaces, one imperative blue, Segoe first in the stack.
+     ============================================================ */
   :root{
-    --ink:#070d14; --ink-2:#0a1219; --ink-3:#0e1822;
-    --glass:rgba(243,236,221,.04); --glass-2:rgba(243,236,221,.065);
-    --line:rgba(227,192,106,.15); --line-2:rgba(227,192,106,.32);
-    --cream:#f3ecdd; --cream-dim:#b6aa92; --cream-faint:#7c7260;
-    --brass:#c2a04a; --brass-deep:#8f6a1c; --brass-bright:#e3c06a; --brass-glow:rgba(227,192,106,.5);
-    --radius:24px; --maxw:1200px;
-    --serif:'Fraunces','Iowan Old Style','Palatino Linotype',Georgia,serif;
-    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --ease:cubic-bezier(.22,1,.36,1);
+    --blue:#0078d4;          /* the only "do this" colour */
+    --blue-hover:#106ebe;
+    --blue-press:#005a9e;
+    --blue-link:#0067b8;
+    --blue-strip:#0067b8;
+
+    --ink:#0e1726;           /* headings */
+    --text:#262626;          /* body */
+    --muted:#616161;         /* secondary */
+    --navy:#17253d;
+
+    --chip-bg:#e6effd; --chip-line:#2a446f;
+    --surface:#fff;
+    --gray:#f2f2f2;          /* footer */
+    --panel:#f5f5f5;         /* image panels */
+    --tint:#eff6fb;          /* pale band */
+    --line:#e3e3e3;
+    --line-strong:#8a8886;
+
+    --r:8px;
+    --gutter:72px;
+    --maxw:1600px;
+    --shadow:0 1.6px 3.6px rgba(0,0,0,.08),0 .3px .9px rgba(0,0,0,.06);
+    --shadow-hi:0 6.4px 14.4px rgba(0,0,0,.11),0 1.2px 3.6px rgba(0,0,0,.07);
+
+    --sans:"Segoe UI Variable Text","Segoe UI",SegoeUI,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --display:"Segoe UI Variable Display","Segoe UI",SegoeUI,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  ::selection{background:rgba(227,192,106,.28);color:var(--cream)}
-  body{background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{background:var(--surface);color:var(--text);font-family:var(--sans);
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative}
-  .serif{font-family:var(--serif)}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:rgba(0,120,212,.18)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-  /* ======= ambient hall ======= */
-  .ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:
-    radial-gradient(1100px 700px at 80% -14%, rgba(194,160,74,.11), transparent 60%),
-    radial-gradient(800px 640px at -8% 42%, rgba(122,101,214,.06), transparent 58%),
-    radial-gradient(900px 760px at 108% 78%, rgba(96,176,190,.05), transparent 60%),
-    linear-gradient(180deg,#070d14,#0a141d 55%,#070d14)}
-  .grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);font-weight:600}
+  .h-hero{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.0255em;line-height:1.1}
+  .h-sec{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:-.025em;line-height:1.14}
+  .h-band{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .h-card{font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+  p.muted{color:var(--muted)}
 
-  /* ======= nav ======= */
-  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s}
-  header.scrolled{background:rgba(7,13,20,.74);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .brand{display:flex;align-items:center;gap:12px}
-  .brand .mark{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(227,192,106,.35))}
-  .brand .name{font-family:var(--serif);font-weight:700;font-size:22px;letter-spacing:-.01em}
-  .brand small{display:block;font-family:var(--sans);font-weight:500;font-size:10.5px;color:var(--cream-faint);letter-spacing:.16em;text-transform:uppercase;margin-top:-3px}
-  .nav-links{display:flex;gap:30px;align-items:center}
-  .nav-links a:not(.btn){color:var(--cream-dim);font-size:14px;font-weight:500;position:relative;transition:color .25s}
-  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--brass-bright);transition:width .3s var(--ease)}
-  .nav-links a:not(.btn):hover{color:var(--cream)}
-  .nav-links a:not(.btn):hover::after{width:100%}
-  .menu-btn{display:none;background:none;border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;color:var(--cream);cursor:pointer;font-size:16px}
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:600;
+    padding:12px 17px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-hover)}
+  .btn-primary:active{background:var(--blue-press)}
+  .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-secondary:hover{background:#f3f3f3;border-color:var(--ink)}
+  .btn-sm{padding:8px 16px}
+  .link{color:var(--blue-link);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .link:hover{text-decoration:underline}
+  .link .arw{transition:transform .18s ease}
+  .link:hover .arw{transform:translateX(3px)}
 
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px;
-    padding:14px 26px;border-radius:13px;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;
-    transition:transform .2s var(--ease),box-shadow .3s,border-color .3s,color .3s}
-  .btn-primary{background:linear-gradient(135deg,var(--brass-bright),var(--brass) 55%,var(--brass-deep));color:#141005;
-    box-shadow:0 10px 34px rgba(194,160,74,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(227,192,106,.45)}
-  .btn-ghost{border-color:var(--line-2);color:var(--cream);background:var(--glass)}
-  .btn-ghost:hover{border-color:var(--brass-bright);color:var(--brass-bright);transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  /* ---------- promo strip ---------- */
+  .promo{background:var(--blue-strip);color:#fff;font-size:14px;position:relative;z-index:60}
+  .promo .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:9px 56px;text-align:center;flex-wrap:wrap}
+  .promo a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .promo a:hover{text-decoration-thickness:2px}
+  .promo .x{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;
+    cursor:pointer;font-size:17px;line-height:1;padding:8px;border-radius:4px}
+  .promo .x:hover{background:rgba(255,255,255,.16)}
+  .promo[hidden]{display:none}
 
-  /* ======= hero: the entrance ======= */
-  .hero{min-height:88svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:150px 0 60px}
-  .hero .beam{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1100px,96vw);height:78%;pointer-events:none;
-    background:radial-gradient(58% 100% at 50% 0%, rgba(227,192,106,.14), transparent 72%);
-    opacity:0;animation:lampon 2.2s var(--ease) .2s forwards}
-  @keyframes lampon{0%{opacity:0}55%{opacity:.4}70%{opacity:.25}100%{opacity:1}}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
-    color:var(--brass-bright);border:1px solid var(--line-2);background:rgba(227,192,106,.06);padding:9px 18px;border-radius:999px;font-weight:600;backdrop-filter:blur(6px)}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--brass-bright);box-shadow:0 0 0 4px rgba(227,192,106,.16);animation:pulse 2.6s ease-in-out infinite}
-  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(227,192,106,.05)}}
-  .hero h1{font-family:var(--serif);font-size:clamp(48px,8vw,110px);line-height:.98;letter-spacing:-.028em;font-weight:600;margin:34px 0 0;max-width:14ch}
-  .hero h1 .line{display:block;overflow:hidden}
-  .hero h1 .line span{display:block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
-  .hero h1 .line:nth-child(2) span{animation-delay:.12s}
-  @keyframes rise{to{transform:translateY(0)}}
-  .hero h1 em{font-style:italic;font-weight:600;
-    background:linear-gradient(100deg,var(--brass-deep),var(--brass-bright) 35%,#f6e3ae 50%,var(--brass-bright) 65%,var(--brass-deep));
-    background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s ease-in-out infinite}
-  @keyframes shimmer{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-  .hero p.lead{margin-top:30px;font-size:clamp(17px,1.9vw,21px);color:var(--cream-dim);max-width:62ch;
-    opacity:0;transform:translateY(24px);animation:fadeUp 1s var(--ease) .5s forwards}
-  .hero p.lead b{color:var(--cream);font-weight:600}
-  @keyframes fadeUp{to{opacity:1;transform:none}}
-  .hero-cta{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;opacity:0;transform:translateY(24px);animation:fadeUp 1s var(--ease) .7s forwards}
-  .scroll-hint{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:var(--cream-faint);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-    display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeUp 1s var(--ease) 1.4s forwards}
-  .scroll-hint::after{content:"";width:1px;height:44px;background:linear-gradient(180deg,var(--brass-bright),transparent);animation:drip 2.2s var(--ease) infinite}
-  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  /* ---------- header ---------- */
+  header.site{background:#fff;border-bottom:1px solid transparent;position:sticky;top:0;z-index:55}
+  header.site.stuck{border-bottom-color:var(--line);box-shadow:var(--shadow)}
+  header.site .wrap{display:flex;align-items:center;min-height:54px;gap:22px}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .brand .mark{width:22px;height:22px;flex:0 0 auto}
+  .brand .word{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .brand .word b{font-weight:400}
+  .navmain{display:flex;align-items:center;gap:22px;flex:1 1 auto}
+  .navmain a,.navend a,.navend button{font-size:14px;color:var(--text);white-space:nowrap}
+  .navmain a{padding:6px 0;border-bottom:2px solid transparent}
+  .navmain a:hover{border-bottom-color:var(--ink)}
+  .navend{display:flex;align-items:center;gap:20px;flex:0 0 auto}
+  .navend .pipe{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:none;border:0;
+    font-family:var(--sans);color:var(--text);cursor:pointer;padding:6px 0;border-bottom:2px solid transparent}
+  .navend .pipe:hover{border-bottom-color:var(--ink)}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;
+    align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;margin-left:auto}
+  .burger span{display:block;width:18px;height:2px;background:var(--ink);margin:3px 0;border-radius:2px}
 
-  /* ======= gallery ======= */
-  section{padding:90px 0;position:relative}
-  .sec-head{max-width:70ch}
-  .sec-tag{font-size:12px;color:var(--brass-bright);letter-spacing:.24em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:14px}
-  .sec-tag::before{content:"";width:34px;height:1px;background:var(--brass)}
-  .sec-head h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,58px);letter-spacing:-.025em;font-weight:600;margin:16px 0 16px;line-height:1.05}
-  .sec-head h2 em{font-style:italic;color:var(--brass-bright)}
-  .sec-head p{color:var(--cream-dim);font-size:17px}
+  /* mega panel */
+  .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);
+    box-shadow:var(--shadow-hi);padding:26px 0 32px;display:none}
+  .mega.open{display:block}
+  .mega .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .mega h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .mega a{display:block;font-size:14px;color:var(--muted);padding:5px 0}
+  .mega a:hover{color:var(--blue-link);text-decoration:underline}
 
-  [data-reveal]{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
-  [data-reveal].in{opacity:1;transform:none}
+  /* ---------- hero ---------- */
+  .hero{background:
+      radial-gradient(900px 420px at 78% 0%,rgba(255,236,222,.55),transparent 62%),
+      radial-gradient(900px 460px at 14% 6%,rgba(214,229,247,.6),transparent 60%),
+      linear-gradient(180deg,#f4f6fa 0%,#f7f9fc 55%,#fff 100%);
+    padding:54px 0 58px;text-align:center}
+  .hero .h-hero{max-width:1100px;margin:0 auto;text-wrap:balance}
+  .seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;margin:30px 0 26px;
+    box-shadow:var(--shadow);gap:2px}
+  .seg button{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;
+    padding:10px 26px;border-radius:999px;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+  .seg button[aria-selected="true"]{background:var(--navy);color:#fff}
+  .seg button:hover:not([aria-selected="true"]){background:#f0f0f0}
+  .hero .kicker{font-style:italic;color:var(--muted);font-size:15px;margin-bottom:16px}
+  .askbox{max-width:990px;margin:0 auto;position:relative}
+  .askbox form{display:flex;align-items:center;background:#fff;border:1px solid #d1d1d1;border-radius:8px;
+    padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .askbox form::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,#0078d4,#3ec3c9 55%,#7cd6a0)}
+  .askbox input{flex:1 1 auto;border:0;outline:0;font-family:var(--sans);font-size:16px;color:var(--text);background:none}
+  .askbox input::placeholder{color:#8d8d8d;font-style:italic}
+  .askbox form button{background:none;border:0;cursor:pointer;color:var(--blue-link);padding:4px 6px;border-radius:4px}
+  .askbox form button:hover{background:#eef5fc}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .chips .chip{background:var(--chip-bg);border:1px solid var(--chip-line);color:var(--chip-line);
+    border-radius:16px;padding:5px 14px;font-size:15px;font-family:var(--sans);cursor:pointer;line-height:1.4}
+  .chips .chip:hover{background:#d8e6fb}
+  .hero .fineprint{margin-top:14px;font-size:13px;color:var(--muted)}
 
-  /* — the exhibits: each one hangs under its own track light — */
-  .ex{--ac:var(--brass-bright);--ac-soft:rgba(227,192,106,.14);--ac-line:rgba(227,192,106,.3);
-    position:relative;overflow:hidden;margin-top:30px;border:1px solid var(--line);border-radius:var(--radius);
-    background:var(--glass);backdrop-filter:blur(10px);
-    display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:66px 60px 58px;
-    transition:border-color .5s,box-shadow .5s}
-  .ex:hover{border-color:var(--ac-line);box-shadow:0 34px 90px rgba(0,0,0,.5)}
-  /* the light cone */
-  .ex::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(62% 96% at 50% 0%, var(--ac-soft), transparent 74%);
-    opacity:.25;transition:opacity 1.1s var(--ease)}
-  .ex.in::before{opacity:.65}
-  .ex:hover::before{opacity:1}
-  /* the fixture on the rail */
-  .ex .fixture{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:3px;border-radius:0 0 4px 4px;
-    background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 18px var(--ac-soft);opacity:.5;transition:opacity .8s}
-  .ex.in .fixture,.ex:hover .fixture{opacity:1}
-  .ex .plaque{position:relative;display:flex;flex-direction:column;align-items:flex-start}
-  .ex .tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-faint)}
-  .ex .tag i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac);font-style:normal}
-  .ex .tag b{color:var(--ac);font-weight:700}
-  .ex h2{font-family:var(--serif);font-size:clamp(34px,4vw,56px);letter-spacing:-.025em;font-weight:600;line-height:1.02;margin:18px 0 6px}
-  .ex .medium{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--cream-faint);margin-bottom:20px}
-  .ex>.plaque>p{color:var(--cream-dim);font-size:16.5px;max-width:56ch}
-  .ex .plaque p em{color:var(--cream);font-style:normal;font-weight:600}
-  .ex ul{list-style:none;margin:24px 0 0;width:100%;max-width:56ch}
-  .ex li{font-size:14.4px;color:var(--cream-dim);padding:9px 0;border-top:1px dashed rgba(243,236,221,.12)}
-  .ex li::before{content:"— ";color:var(--ac)}
-  .ex .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-  .ex .go{font-weight:600;font-size:15px;color:var(--ac);display:inline-flex;align-items:center;gap:8px;transition:gap .25s var(--ease)}
-  .ex .go:hover{gap:14px}
-  .ex .go.quiet{color:var(--cream-dim)}
-  .ex .go.quiet:hover{color:var(--cream)}
-  /* emblem wall */
-  .ex .art{display:flex;align-items:center;justify-content:center;position:relative;min-height:280px}
-  .ex .art svg{width:min(300px,80%);height:auto;overflow:visible;
-    filter:drop-shadow(0 0 26px var(--ac-soft));animation:float 9s ease-in-out infinite}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  .ex .art .halo{position:absolute;width:340px;height:340px;border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle, var(--ac-soft), transparent 65%);opacity:.6}
-  .ex .chips{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
-  .chip{font-size:12px;color:var(--cream-dim);border:1px solid var(--line);background:rgba(7,13,20,.55);backdrop-filter:blur(8px);
-    padding:6px 13px;border-radius:999px;white-space:nowrap}
-  .chip b{color:var(--ac);font-weight:600}
+  /* ---------- feature carousel ---------- */
+  .feature{padding:22px 0 6px}
+  .slides{position:relative}
+  .slide{display:none;border-radius:var(--r);overflow:hidden;
+    grid-template-columns:1fr 1fr;align-items:center;min-height:430px}
+  .slide.on{display:grid}
+  .slide .copy{padding:56px 56px 56px 64px}
+  .slide .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:14px}
+  .slide .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);font-style:normal}
+  .slide h2{margin-bottom:14px;max-width:15ch}
+  .slide p{color:var(--text);max-width:46ch;font-size:16px}
+  .slide .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .slide .art{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:40px}
+  .slide .art svg{width:min(320px,72%);height:auto}
+  /* one continuous surface per banner, with a soft glow behind the emblem */
+  .slide .art::before{content:"";position:absolute;width:min(460px,84%);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%)}
+  .slide .art{position:relative}
+  .slide .art svg{position:relative}
+  .sl-apostles{background:linear-gradient(115deg,#eff5fc 0%,#dce9f8 58%,#cddff4 100%)}
+  .sl-univ{background:linear-gradient(115deg,#f5f1fd 0%,#e8e1f9 58%,#ddd3f5 100%)}
+  .sl-ops{background:linear-gradient(115deg,#eff8f9 0%,#dbeff2 58%,#cbe6ea 100%)}
+  .sl-cigar{background:linear-gradient(115deg,#fdf5ee 0%,#f7e6d6 58%,#f1d8c0 100%)}
+  .carousel-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0 4px;position:relative}
+  .cbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color .15s}
+  .cbtn:hover{background:#f0f0f0}
+  .dots{display:flex;gap:8px;align-items:center}
+  .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c7c7c7;cursor:pointer;padding:0}
+  .dots button[aria-current="true"]{background:var(--ink);width:22px;border-radius:5px}
 
-  /* per-exhibit accents */
-  .ex-apostles{--ac:#e3c06a;--ac-soft:rgba(227,192,106,.16);--ac-line:rgba(227,192,106,.38)}
-  .ex-nyu{--ac:#a98ef5;--ac-soft:rgba(169,142,245,.15);--ac-line:rgba(169,142,245,.38)}
-  .ex-cao{--ac:#6fd0dc;--ac-soft:rgba(111,208,220,.13);--ac-line:rgba(111,208,220,.36)}
-  .ex-cigar{--ac:#d99257;--ac-soft:rgba(217,146,87,.15);--ac-line:rgba(217,146,87,.38)}
-  .ex-apostles{background:linear-gradient(180deg,rgba(227,192,106,.06),var(--glass) 46%)}
+  /* ---------- quick links ---------- */
+  .quick{padding:34px 0 10px}
+  .quick ul{list-style:none;display:flex;justify-content:center;gap:52px;flex-wrap:wrap}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--text);font-size:13px}
+  .quick a span{border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .quick a:hover span{border-bottom-width:2px}
+  .quick svg{color:var(--ink)}
 
-  /* ======= house / about ======= */
-  .about-card{background:linear-gradient(120deg,var(--glass-2),var(--glass));border:1px solid var(--line);border-radius:26px;padding:46px;backdrop-filter:blur(12px)}
-  .about-card p{color:var(--cream-dim);font-size:16.5px;max-width:72ch}
-  .about-card p b{color:var(--cream)}
-  .about-links{display:flex;gap:26px;margin-top:24px;flex-wrap:wrap;font-size:13.5px;color:var(--cream-faint)}
-  .about-links b{color:var(--brass-bright);font-weight:600}
+  /* ---------- card grid ---------- */
+  section{padding:44px 0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+  .card:hover{box-shadow:var(--shadow-hi)}
+  .card .top{height:170px;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card .top svg{width:104px;height:104px}
+  .card .body{padding:20px 20px 24px;display:flex;flex-direction:column;flex:1 1 auto}
+  .card .body h3{margin-bottom:8px}
+  .card .body .kind{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:10px;
+    display:flex;align-items:center;gap:7px}
+  .card .body .kind i{width:7px;height:7px;border-radius:50%;font-style:normal}
+  .card .body p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .card .body .acts{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .t-blue{background:linear-gradient(160deg,#eaf1fb,#dbe8f8)} .k-blue{background:#0078d4}
+  .t-violet{background:linear-gradient(160deg,#f1edfb,#e5ddf8)} .k-violet{background:#7e6bd4}
+  .t-teal{background:linear-gradient(160deg,#eaf6f7,#d9eff1)} .k-teal{background:#2ba3ad}
+  .t-peach{background:linear-gradient(160deg,#fbf1e8,#f6e2cf)} .k-peach{background:#c47a3c}
 
-  /* ======= contact ======= */
-  .contact-card{border-radius:28px;padding:70px 56px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--line-2);
-    background:radial-gradient(700px 420px at 85% -20%,rgba(227,192,106,.2),transparent 65%),
-               radial-gradient(500px 380px at 8% 110%,rgba(122,101,214,.16),transparent 60%),
-               linear-gradient(120deg,#0d1926,#0a1521)}
-  .contact-card h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,56px);letter-spacing:-.025em;margin-bottom:16px;font-weight:600}
-  .contact-card h2 em{font-style:italic;color:var(--brass-bright)}
-  .contact-card p{color:var(--cream-dim);max-width:56ch;margin:0 auto 34px}
+  /* ---------- split feature cards ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);
+    overflow:hidden;background:#fff;margin-bottom:24px}
+  .split .copy{padding:52px 48px}
+  .split .copy h2{margin-bottom:14px}
+  .split .copy p{color:var(--text);max-width:52ch;font-size:16px}
+  .split .copy .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .split .panel{background:var(--panel);padding:44px 40px;display:flex;align-items:center;justify-content:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;max-width:460px;background:var(--line)}
+  .stats div{background:#fff;padding:24px 20px;text-align:center}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  .stats span{font-size:13px;color:var(--muted)}
+  .bars{width:100%;max-width:440px}
+  .bars .row{margin-bottom:16px}
+  .bars .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bars .lab b{color:var(--ink);font-weight:600}
+  .bars .track{height:8px;background:#e3e3e3;border-radius:4px;overflow:hidden}
+  .bars .fill{height:100%;background:var(--blue);border-radius:4px}
+  .split2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .split2 .split{margin-bottom:0;grid-template-columns:1fr}
+  .split2 .split .copy{padding:32px 36px 38px}
+  .split2 .split .panel{padding:30px;min-height:190px;order:-1}
+  .split2 .split .panel svg{width:132px;height:132px}
 
-  footer{border-top:1px solid var(--line);padding:42px 0;color:var(--cream-faint);font-size:13.5px}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-  .foot a{color:var(--cream-dim);transition:color .25s}
-  .foot a:hover{color:var(--brass-bright)}
+  /* ---------- pale band ---------- */
+  .band{background:var(--tint);padding:60px 0 66px;margin-top:20px}
+  .band .head{text-align:center;margin-bottom:34px}
+  .band .head p{color:var(--muted);max-width:64ch;margin:12px auto 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .band .card{border-color:#dbe6ee}
+  .band .card .top{height:140px;background:linear-gradient(160deg,#ffffff,#e8f1f8)}
+  .band .card .top svg{width:76px;height:76px}
 
-  @media(max-width:960px){
-    section{padding:64px 0}
-    .ex{grid-template-columns:1fr;gap:36px;padding:46px 26px 40px}
-    .ex .art{min-height:230px;order:-1;flex-direction:column;gap:14px}
-    .ex .chips{position:static;transform:none;margin-top:10px}
-    .nav-links{display:none}
-    .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;flex-direction:column;gap:0;
-      background:rgba(7,13,20,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:8px 28px 20px}
-    .nav-links.open a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line);width:100%}
-    .nav-links.open .btn{margin-top:14px;justify-content:center}
-    .menu-btn{display:block}
-    .contact-card{padding:44px 24px}
-    .about-card{padding:34px 24px}
-    .hero{min-height:86svh;padding-top:130px}
+  /* ---------- follow ---------- */
+  .follow{text-align:center;padding:46px 0 40px}
+  .follow h3{font-size:15px;font-weight:600;margin-bottom:16px}
+  .follow .row{display:flex;justify-content:center;gap:12px}
+  .follow a{width:36px;height:36px;border-radius:6px;background:var(--blue-link);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center}
+  .follow a:hover{background:var(--blue-press)}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--gray);color:var(--muted);font-size:11px;padding:44px 0 0}
+  footer.site .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding-bottom:34px}
+  footer.site h4{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:12px}
+  footer.site a{display:block;color:var(--muted);padding:4px 0;line-height:1.6}
+  footer.site a:hover{color:var(--ink);text-decoration:underline}
+  .footbar{border-top:1px solid #e0e0e0;padding:14px 0 34px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .footbar .lang{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+  .footbar a{display:inline;padding:0}
+  .footbar .end{margin-left:auto}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1200px){
+    :root{--gutter:36px}
+    .navmain{gap:16px}
+    .navmain a,.navend a,.navend .pipe{font-size:13.5px}
+  }
+  @media(max-width:1040px){
+    .navmain,.navend{display:none}
+    .navmain.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;
+      background:#fff;border-top:1px solid var(--line);box-shadow:var(--shadow-hi);padding:10px var(--gutter) 22px;gap:0}
+    .navmain.open a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+    .navend.open{display:flex;position:absolute;left:0;right:0;top:100%;margin-top:0;flex-direction:column;
+      align-items:flex-start;background:#fff;padding:0 var(--gutter) 24px;box-shadow:var(--shadow-hi);gap:14px}
+    .burger{display:block}
+    header.site .wrap{position:relative}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .slide.on{grid-template-columns:1fr}
+    .slide .copy{padding:38px 30px}
+    .slide .art{padding:26px;order:-1;min-height:230px}
+    .split,.split2{grid-template-columns:1fr}
+    .split .copy{padding:36px 28px}
+    .grid3{grid-template-columns:1fr}
+    footer.site .cols{grid-template-columns:repeat(2,1fr)}
+    .quick ul{gap:30px}
+  }
+  @media(max-width:620px){
+    :root{--gutter:20px}
+    .hero{padding:36px 0 42px}
+    .seg button{padding:9px 18px;font-size:14px}
+    .grid4{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .quick ul{gap:22px 26px}
+    footer.site .cols{grid-template-columns:1fr}
   }
   @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    [data-reveal],.hero p.lead,.hero-cta,.hero h1 .line span,.scroll-hint,.hero .beam{opacity:1!important;transform:none!important}
-    .ex::before{opacity:.8!important}
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
   }
 </style>
 </head>
 <body>
 
-<div class="ambient"></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header id="hdr">
+<!-- ======================= promo strip ======================= -->
+<div class="promo" id="promo">
   <div class="wrap">
-    <nav>
-      <a class="brand" href="#top" aria-label="Realtime Data home">
-        <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#070d14" stroke="#e3c06a" stroke-width="2"/><g fill="none" stroke="#e3c06a" stroke-width="6" stroke-linecap="round"><path d="M50 22v14"/><path d="M38 30a16 16 0 1 0 24 0"/><path d="M30 74h40"/></g></svg>
-        <span class="name">Realtime Data<small>The gallery</small></span>
-      </a>
-      <div class="nav-links" id="navlinks">
-        <a href="#exhibits">The exhibits</a>
-        <a href="/apostles">Apostles</a>
-        <a href="#house">The house</a>
-        <a class="btn btn-primary" href="#contact">Commission a piece →</a>
-      </div>
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <span>Apostles is live: a faithful study companion ready at 354 Populi powered colleges and seminaries.</span>
+    <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the app</a>
+    <button class="x" id="promoX" aria-label="Dismiss announcement">&#10005;</button>
+  </div>
+</div>
+
+<!-- ======================= header ======================= -->
+<header class="site" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Realtime Data home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="#0078d4"><rect x="2" y="18" width="5" height="11" rx="1.2"/><rect x="10" y="11" width="5" height="18" rx="1.2"/><rect x="18" y="4" width="5" height="25" rx="1.2"/></g>
+        <circle cx="28" cy="7" r="3.4" fill="#3ec3c9"/>
+      </svg>
+      <span class="word">Realtime<b> Data</b></span>
+    </a>
+
+    <nav class="navmain" id="navmain" aria-label="Main">
+      <a href="#apostles">Apostles</a>
+      <a href="#university">Study Companion</a>
+      <a href="#operations">Agent Platform</a>
+      <a href="#cigar">Cigar Time</a>
+      <a href="#library">The Library</a>
+      <a href="#studio">The Studio</a>
+      <a href="#principles">How we build</a>
     </nav>
+
+    <div class="navend" id="navend">
+      <button class="pipe" id="allBtn" aria-expanded="false" aria-controls="mega">All work
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="mailto:travis.dayton@realtimedata.ai" style="display:inline-flex;align-items:center;gap:7px">Contact
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 6l7 4.5L17 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </a>
+      <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px">Open the app
+        <span class="avatar" aria-hidden="true">A</span>
+      </a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+    <!-- mega panel -->
+    <div class="mega" id="mega">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h4>Products</h4>
+            <a href="#apostles">Apostles</a>
+            <a href="#university">University Study Companion</a>
+            <a href="#operations">Agent Platform</a>
+            <a href="#cigar">Cigar Time</a>
+          </div>
+          <div>
+            <h4>Apostles</h4>
+            <a href="/apostles">Product overview</a>
+            <a href="/apostles#populi">For Populi campuses</a>
+            <a href="/apostles#socratic">The Socratic coach</a>
+            <a href="/apostles#library">The research library</a>
+          </div>
+          <div>
+            <h4>Live apps</h4>
+            <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Apostles</a>
+            <a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">University Study Companion</a>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <a href="#studio">The studio</a>
+            <a href="#principles">How we build</a>
+            <a href="/partners">Partner program</a>
+            <a href="mailto:travis.dayton@realtimedata.ai">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- HERO — the entrance hall -->
+  <!-- ======================= hero ======================= -->
   <div class="hero">
-    <div class="beam" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span> Realtime Data Solutions · est. Travis Dayton</span>
-      <h1 class="serif" aria-label="A gallery of working AI.">
-        <span class="line" aria-hidden="true"><span>A gallery of</span></span>
-        <span class="line" aria-hidden="true"><span><em>working</em> AI.</span></span>
-      </h1>
-      <p class="lead">Every piece in this hall is <b>real software</b> — built in this studio, grounded in real sources, and running for real people. No mockups, no vaporware: each exhibit is either <b>live today</b> or on the bench being finished. Step into any room.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#exhibits">Walk the gallery →</a>
-        <a class="btn btn-ghost" href="/apostles">Visit the flagship: Apostles</a>
+      <h1 class="h-hero">Hi there, welcome to Realtime Data</h1>
+
+      <div class="seg" role="tablist" aria-label="Choose an audience">
+        <button role="tab" id="tab-edu" aria-selected="true" aria-controls="slides">Education</button>
+        <button role="tab" id="tab-ops" aria-selected="false" aria-controls="slides">Operations</button>
+      </div>
+
+      <p class="kicker" id="kicker">Software that helps students learn faster, and never invents a source</p>
+
+      <div class="askbox">
+        <form id="askForm" autocomplete="off">
+          <label for="ask" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question</label>
+          <input id="ask" name="ask" type="text" placeholder="Ask a question" />
+          <button type="submit" aria-label="Send your question">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.6 11.9 20 4l-7.9 16.4-2-6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <div class="chips" id="chips">
+          <button class="chip">Can Apostles work with our campus?</button>
+          <button class="chip">How do you keep answers grounded?</button>
+          <button class="chip">What would this cost to build?</button>
+        </div>
+        <p class="fineprint">Your question opens an email to the studio. A person answers it, not a bot.</p>
       </div>
     </div>
-    <div class="scroll-hint">Enter</div>
   </div>
 
-  <!-- THE EXHIBITS -->
-  <section id="exhibits">
+  <!-- ======================= feature carousel ======================= -->
+  <div class="feature">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-tag">The exhibits</span>
-        <h2 class="serif">Four rooms, <em>one discipline</em></h2>
-        <p>Different worlds — seminaries, universities, operations floors, the humidor — but every piece is built to the same house rule: grounded in real sources, accountable for every claim, and honest when it doesn't know.</p>
+      <div class="slides" id="slides" aria-live="polite">
+
+        <!-- slide 1 -->
+        <article class="slide sl-apostles on" data-aud="edu">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Apostles · Live today</span>
+            <h2 class="h-sec">A faithful study companion for every tradition</h2>
+            <p>A student signs in, syncs their real courses in one click, and gets help grounded in their own readings, their tradition's texts, and Scripture. Every claim carries its citation. When the sources do not answer, it says so.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="/apostles">See how it works</a>
+              <a class="link" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the live app <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c5fa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 26C41 19 27 19 20 24v50c7-5 21-5 30 2"/><path d="M50 26c9-7 23-7 30-2v50c-7-5-21-5-30 2"/><path d="M50 28v50"/>
+              <path d="M50 8v10M44 12l6-4 6 4" stroke="#3ec3c9"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 2 -->
+        <article class="slide sl-univ" data-aud="edu">
+          <div class="copy">
+            <span class="eyebrow"><i></i> University Study Companion · Live today</span>
+            <h2 class="h-sec">The same engine, cut for a university core</h2>
+            <p>Proof the accelerator travels. Re-tuned for a secular research university, every answer is grounded in the student's own syllabus and this week's actual readings, with adaptive practice built from the course materials themselves.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">Open the live app</a>
+              <a class="link" href="#university">Read the detail <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#5a49a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 16 14 34l36 18 36-18z"/><path d="M26 42v20c0 6 11 11 24 11s24-5 24-11V42"/><path d="M86 34v22" stroke="#8c7ad6"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 3 -->
+        <article class="slide sl-ops" data-aud="ops">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Agent Platform · Private commission</span>
+            <h2 class="h-sec">Agents that carry the procedure, not just the answer</h2>
+            <p>A working platform built to order for a single client: agents that execute real operational procedures across several lines of business, reporting to one dashboard. Built fail closed, so when anything is uncertain it stops and asks a human.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="#contact">Commission a build</a>
+              <a class="link" href="#operations">See the shape of it <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c7f88" stroke-width="2.6" stroke-linecap="round">
+              <circle cx="50" cy="22" r="9"/><circle cx="20" cy="72" r="9"/><circle cx="50" cy="72" r="9"/><circle cx="80" cy="72" r="9"/>
+              <path d="M45 29 25 64M50 31v32M55 29l20 35"/><path d="M50 45h0" stroke="#3ec3c9" stroke-width="5"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 4 -->
+        <article class="slide sl-cigar" data-aud="ops">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Cigar Time · In the workshop</span>
+            <h2 class="h-sec">Connoisseur intelligence for the humidor</h2>
+            <p>A companion for the cigar world, distilled from one of the deepest private archives of reviews, ratings, and tasting lore in the hobby. Ask what a stick really is, how it smokes, and whether it is worth the band it wears.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="#contact">Be first through the door</a>
+              <a class="link" href="#cigar">What is being built <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#a8632c" stroke-width="2.6" stroke-linecap="round">
+              <rect x="12" y="54" width="62" height="15" rx="7.5"/><path d="M74 61.5h10" stroke-width="3.4"/><path d="M40 54v15M49 54v15"/>
+              <path d="M62 42c0-8 10-8 10-16M50 42c0-6 8-6 8-13" stroke="#c9955f"/>
+            </svg>
+          </div>
+        </article>
+
       </div>
 
-      <!-- I. APOSTLES -->
-      <article class="ex ex-apostles" id="apostles" data-reveal>
-        <span class="fixture" aria-hidden="true"></span>
-        <div class="plaque">
-          <span class="tag"><i></i> Exhibit I · <b>Live</b></span>
-          <h2 class="serif">Apostles</h2>
-          <div class="medium">Student learning accelerator · Christian higher education</div>
-          <p>The flagship. A faithful study companion for Christian colleges and seminaries: a student signs in, syncs their actual courses in one click, and gets help grounded in <em>their own readings, their tradition's texts, and Scripture</em> — cited, verified, never invented.</p>
-          <ul>
-            <li>Ready today at 354 Populi-powered colleges and seminaries</li>
-            <li>Backed by a theological research library of 611,789 indexed passages</li>
-            <li>A Socratic writing coach that asks the questions — and never writes the paper</li>
-          </ul>
-          <div class="cta">
-            <a class="go" href="/apostles">View the exhibit <span>→</span></a>
-            <a class="go quiet" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the live app <span>→</span></a>
-          </div>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="halo"></span>
-          <svg viewBox="0 0 100 100"><g fill="none" stroke="#e3c06a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 24 C41 17 27 17 20 22 L20 72 C27 67 41 67 50 74"/><path d="M50 24 C59 17 73 17 80 22 L80 72 C73 67 59 67 50 74"/><path d="M50 26 L50 74"/></g></svg>
-          <div class="chips"><span class="chip"><b>354</b> campuses ready</span><span class="chip"><b>611,789</b> passages</span><span class="chip"><b>20+</b> traditions</span></div>
-        </div>
-      </article>
+      <div class="carousel-bar">
+        <button class="cbtn" id="prev" aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dots" id="dots" role="tablist" aria-label="Choose a slide"></div>
+        <button class="cbtn" id="next" aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="cbtn" id="pause" aria-label="Pause the carousel" style="margin-left:14px">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1"/><rect x="8.3" y="2" width="3.2" height="10" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
 
-      <!-- II. NYU STUDY COMPANION -->
-      <article class="ex ex-nyu" id="university" data-reveal>
-        <span class="fixture" aria-hidden="true"></span>
-        <div class="plaque">
-          <span class="tag"><i></i> Exhibit II · <b>Live</b></span>
-          <h2 class="serif">The University Study Companion</h2>
-          <div class="medium">The same engine, cut for a great university's core curriculum · dressed in violet</div>
-          <p>Proof the accelerator travels. The engine behind Apostles, re-tuned for a secular research university's core curriculum: every answer grounded in <em>the student's own syllabus and this week's actual readings</em>, every claim carrying its citation.</p>
-          <ul>
-            <li>Help that already knows the student's semester, course by course</li>
-            <li>Adaptive practice generated from the course's own materials</li>
-            <li>A writing coach that questions and sharpens — never ghostwrites</li>
-          </ul>
-          <div class="cta">
-            <a class="go" href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">Open the live app <span>→</span></a>
-          </div>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="halo"></span>
-          <svg viewBox="0 0 100 100"><g fill="none" stroke="#a98ef5" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 14 C46 24 40 28 40 38 a10 10 0 0 0 20 0 C60 28 54 24 50 14z"/><path d="M38 54 h24"/><path d="M42 54 L40 78 M58 54 L60 78"/><path d="M34 82 h32"/></g></svg>
-          <div class="chips"><span class="chip">Core curriculum, <b>cited</b></span><span class="chip">Live demo build</span></div>
-        </div>
-      </article>
+  <!-- ======================= quick links ======================= -->
+  <div class="quick">
+    <div class="wrap">
+      <ul>
+        <li><a href="/apostles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9.8 4.4 6.4 4.4 4 5.6v12C6.4 16.4 9.8 16.4 12 18M12 6c2.2-1.6 5.6-1.6 8-.4v12c-2.4-1.2-5.8-1.2-8 .4M12 6v12"/></svg><span>Explore Apostles</span></a></li>
+        <li><a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span>Open the live app</span></a></li>
+        <li><a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg><span>Study Companion</span></a></li>
+        <li><a href="#operations"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M10.6 8.2 6.4 15.6M13.4 8.2l4.2 7.4"/></svg><span>Agent Platform</span></a></li>
+        <li><a href="#library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2H20z"/></svg><span>The Library</span></a></li>
+        <li><a href="/partners"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.6 5a3.2 3.2 0 0 1 0 6"/></svg><span>Partner with us</span></a></li>
+      </ul>
+    </div>
+  </div>
 
-      <!-- III. CAO AGENT PLATFORM -->
-      <article class="ex ex-cao" id="cao" data-reveal>
-        <span class="fixture" aria-hidden="true"></span>
-        <div class="plaque">
-          <span class="tag"><i></i> Exhibit III · <b>Private commission</b></span>
-          <h2 class="serif">The CAO Agent Platform</h2>
-          <div class="medium">Agentic operations · multiple lines of business · commissioned work</div>
-          <p>A working platform built to order for a single client: AI agents that carry <em>real operational procedures</em> across several lines of business, reporting to one operational dashboard — always under human command, always fail-safe.</p>
-          <ul>
-            <li>Agents that execute procedures, not just answer questions</li>
-            <li>Built fail-closed: when anything is uncertain, it stops and asks a human</li>
-            <li>One dashboard across every line of business, with a full account of every action</li>
-          </ul>
-          <div class="cta">
-            <a class="go" href="#contact">Commissions by introduction <span>→</span></a>
-          </div>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="halo"></span>
-          <svg viewBox="0 0 100 100"><g fill="none" stroke="#6fd0dc" stroke-width="3.2" stroke-linecap="round"><circle cx="50" cy="26" r="9"/><circle cx="22" cy="70" r="9"/><circle cx="50" cy="70" r="9"/><circle cx="78" cy="70" r="9"/><path d="M45 33 L27 62 M50 35 L50 61 M55 33 L73 62"/></g></svg>
-          <div class="chips"><span class="chip">Human in <b>command</b></span><span class="chip">Fail-safe by design</span></div>
-        </div>
-      </article>
+  <!-- ======================= product cards ======================= -->
+  <section id="products">
+    <div class="wrap">
+      <div class="grid4">
 
-      <!-- IV. CIGAR TIME -->
-      <article class="ex ex-cigar" id="cigar" data-reveal>
-        <span class="fixture" aria-hidden="true"></span>
-        <div class="plaque">
-          <span class="tag"><i></i> Exhibit IV · <b>In the workshop</b></span>
-          <h2 class="serif">Cigar Time</h2>
-          <div class="medium">Connoisseur intelligence · the humidor</div>
-          <p>A companion for the cigar world, distilled from one of the deepest private archives of reviews, ratings, and tasting lore in the hobby — <em>decades of the leaf</em>, ready to be asked anything: what a stick really is, how it smokes, and whether it's worth the band it wears.</p>
-          <ul>
-            <li>Decades of expert reviews and ratings, gathered in one place</li>
-            <li>Straight teardowns — what a cigar delivers against what it costs</li>
-            <li>Made for collectors, lounges, and the trade</li>
-          </ul>
-          <div class="cta">
-            <a class="go" href="#contact">Be first through the door <span>→</span></a>
+        <article class="card" id="apostles">
+          <div class="top t-blue">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 26C41 19 27 19 20 24v50c7-5 21-5 30 2"/><path d="M50 26c9-7 23-7 30-2v50c-7-5-21-5-30 2"/><path d="M50 28v50"/>
+            </svg>
           </div>
-        </div>
-        <div class="art" aria-hidden="true">
-          <span class="halo"></span>
-          <svg viewBox="0 0 100 100"><g fill="none" stroke="#d99257" stroke-width="3.2" stroke-linecap="round"><rect x="14" y="56" width="60" height="14" rx="7"/><path d="M74 63 h8" stroke-width="4"/><path d="M40 56 v14 M48 56 v14"/><path d="M62 44 c0 -8 10 -8 10 -16 M50 44 c0 -6 8 -6 8 -13" opacity=".7"/></g></svg>
-          <div class="chips"><span class="chip">A <b>deep</b> private archive</span><span class="chip">Opening soon</span></div>
-        </div>
-      </article>
+          <div class="body">
+            <span class="kind"><i class="k-blue"></i> Live today</span>
+            <h3 class="h-card">Apostles</h3>
+            <p>A student learning accelerator for Christian colleges and seminaries. Ready at 354 Populi powered campuses, backed by a research library of 611,789 indexed passages, with a Socratic coach that asks the questions and never writes the paper.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="/apostles">Learn more</a>
+              <a class="link" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
+        <article class="card" id="university">
+          <div class="top t-violet">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#5a49a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 16 14 34l36 18 36-18z"/><path d="M26 42v20c0 6 11 11 24 11s24-5 24-11V42"/><path d="M86 34v22"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-violet"></i> Live today</span>
+            <h3 class="h-card">University Study Companion</h3>
+            <p>The Apostles engine re-tuned for a research university core curriculum. Help that already knows the semester course by course, adaptive practice drawn from the course's own materials, and a writing coach that sharpens instead of ghostwriting.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">Open the app</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="operations">
+          <div class="top t-teal">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c7f88" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <circle cx="50" cy="24" r="9"/><circle cx="22" cy="70" r="9"/><circle cx="50" cy="70" r="9"/><circle cx="78" cy="70" r="9"/><path d="M45 31 27 62M50 33v28M55 31l18 31"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-teal"></i> Private commission</span>
+            <h3 class="h-card">Agent Platform</h3>
+            <p>Agents that execute real operational procedures across several lines of business, under human command and reporting to one dashboard. Built fail closed: when anything is uncertain it stops and asks, and every action is accounted for.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="#contact">Talk to us</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="cigar">
+          <div class="top t-peach">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#a8632c" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <rect x="12" y="54" width="62" height="15" rx="7.5"/><path d="M74 61.5h10" stroke-width="4"/><path d="M40 54v15M49 54v15"/><path d="M62 42c0-8 10-8 10-16" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-peach"></i> In the workshop</span>
+            <h3 class="h-card">Cigar Time</h3>
+            <p>Decades of expert reviews, ratings, and tasting lore gathered in one place, then made answerable. Straight teardowns of what a cigar delivers against what it costs, built for collectors, lounges, and the trade.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="#contact">Get early access</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
     </div>
   </section>
 
-  <!-- THE HOUSE -->
-  <section id="house">
+  <!-- ======================= the library ======================= -->
+  <section id="library">
     <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="sec-tag">The house</span>
-        <h2 class="serif">One studio behind <em>every room</em></h2>
+      <div class="split">
+        <div class="copy">
+          <h2 class="h-sec">A research library behind every answer</h2>
+          <p>Apostles does not reason from memory. It reasons from a theological research library indexed passage by passage, so a student can follow any claim back to the page it came from. The catalogue keeps growing while enrichment continues.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="/apostles#library">Tour the library</a>
+            <a class="link" href="/apostles#populi">For Populi campuses <span class="arw">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="stats">
+            <div><b>611,789</b><span>indexed passages</span></div>
+            <div><b>1,224</b><span>works catalogued</span></div>
+            <div><b>300+</b><span>authors</span></div>
+            <div><b>354</b><span>campuses ready</span></div>
+          </div>
+        </div>
       </div>
-      <div class="about-card" data-reveal>
-        <p><b>Realtime Data Solutions</b> is the practice of <b>Travis Dayton</b>, a data architect who ships production systems in regulated, high-stakes domains — from patented financial-controls infrastructure to document-intelligence pipelines. Every exhibit above is built to the same house rules: <b>grounded</b> in real sources, <b>private</b> by default, and <b>accountable</b> for every claim it makes. If it can't cite it, it doesn't say it.</p>
-        <div class="about-links">
-          <span>Values we build by: <b>integrity</b> · <b>stewardship</b> · <b>dignity</b></span>
-          <span>Enterprise &amp; consulting enquiries: <b>travis.dayton@realtimedata.ai</b></span>
+
+      <div class="split2">
+        <div class="split">
+          <div class="copy">
+            <h2 class="h-band">The coach that never writes the paper</h2>
+            <p>A Socratic writing coach that interrogates the argument, surfaces the weak link, and points at the source the student has not read yet. It will not hand over prose, because the point is the student learning to make the case.</p>
+            <div class="acts"><a class="link" href="/apostles#socratic">How the coach works <span class="arw">&rarr;</span></a></div>
+          </div>
+          <div class="panel">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0e1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 20h48a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H34L18 74V62h-4a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" transform="translate(6,2)" stroke="#0078d4"/>
+              <path d="M42 36c0-5 4-8 9-8s9 3 9 8c0 6-8 6-9 12" /><path d="M51 60h0" stroke-width="5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="split" id="studio">
+          <div class="copy">
+            <h2 class="h-band">One studio behind every build</h2>
+            <p>Realtime Data Solutions is the practice of Travis Dayton, a data architect who ships production systems in regulated, high stakes domains, from patented financial controls infrastructure to document intelligence pipelines. Values we build by: integrity, stewardship, dignity.</p>
+            <div class="acts"><a class="link" href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai <span class="arw">&rarr;</span></a></div>
+          </div>
+          <div class="panel">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0e1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 78V44l32-22 32 22v34" stroke="#0078d4"/><path d="M10 46 50 18l40 28"/><path d="M40 78V58h20v20"/>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ======================= principles band ======================= -->
+  <div class="band" id="principles">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-band">Get to know how every build is grounded</h2>
+        <p>Different worlds, from seminaries to operations floors, but every product is held to the same three house rules.</p>
+      </div>
+      <div class="grid3">
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16h42l14 14v54H22z"/><path d="M62 16v16h16"/><path d="M34 50h32M34 62h22"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">If it cannot cite it, it does not say it</h3>
+            <p>Every claim is traced to a real source the reader can open. Answers come from indexed material, never from a model's recollection, and a citation is part of the answer rather than a footnote bolted on afterwards.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 14 22 26v22c0 18 12 30 28 38 16-8 28-20 28-38V26z"/><path d="M38 50l9 9 17-19"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">Fail closed, and say so out loud</h3>
+            <p>When the sources do not settle a question, the honest answer is that they do not. Every system here stops and hands control back to a person rather than guessing, because a confident wrong answer costs more than a pause.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="24" y="44" width="52" height="38" rx="6"/><path d="M36 44V32a14 14 0 0 1 28 0v12"/><path d="M50 58v10"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">Private by default</h3>
+            <p>A student's work belongs to the student and a client's data belongs to the client. Formation and operations both stay behind the wall they were built in, and nothing leaks sideways into a leaderboard or a training set.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= contact ======================= -->
   <section id="contact">
     <div class="wrap">
-      <div class="contact-card" data-reveal>
-        <h2 class="serif">Commission the <em>next</em> exhibit</h2>
-        <p>If your institution, your operation, or your obsession deserves software this grounded, write. Tell us the world it lives in, and we'll show you what a working piece looks like.</p>
-        <a class="btn btn-primary" href="mailto:travis.dayton@realtimedata.ai?subject=Realtime%20Data%20—%20commission%20enquiry">travis.dayton@realtimedata.ai →</a>
+      <div class="split">
+        <div class="copy">
+          <h2 class="h-sec">Commission the next build</h2>
+          <p>If your institution, your operation, or your obsession deserves software this grounded, write. Tell us the world it lives in and you will get back something real: what it would take, what it would cost, and what it would do on day one.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="mailto:travis.dayton@realtimedata.ai?subject=Realtime%20Data%20enquiry">Email the studio</a>
+            <a class="btn btn-secondary" href="/partners">Partner program</a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="bars">
+            <div class="row"><div class="lab"><span>Christian higher education</span><b>Live</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+            <div class="row"><div class="lab"><span>University core curriculum</span><b>Live</b></div><div class="track"><div class="fill" style="width:100%"></div></div></div>
+            <div class="row"><div class="lab"><span>Agentic operations</span><b>In service</b></div><div class="track"><div class="fill" style="width:82%"></div></div></div>
+            <div class="row"><div class="lab"><span>Connoisseur intelligence</span><b>In the workshop</b></div><div class="track"><div class="fill" style="width:46%"></div></div></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- ======================= follow ======================= -->
+  <div class="follow">
+    <h3>Follow Realtime Data</h3>
+    <div class="row">
+      <a href="https://www.linkedin.com/in/travisdayton" target="_blank" rel="noopener" aria-label="Travis Dayton on LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg>
+      </a>
+      <a href="mailto:travis.dayton@realtimedata.ai" aria-label="Email Realtime Data">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+  </div>
 
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>© <span id="yr">2026</span> Realtime Data Solutions · a gallery of working AI</div>
-    <div>
-      <a href="/apostles">Apostles</a> ·
-      <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Apostles live</a> ·
-      <a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">University companion</a> ·
-      <a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a>
+<!-- ======================= footer ======================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Products</h4>
+        <a href="#apostles">Apostles</a>
+        <a href="#university">University Study Companion</a>
+        <a href="#operations">Agent Platform</a>
+        <a href="#cigar">Cigar Time</a>
+      </div>
+      <div>
+        <h4>Apostles</h4>
+        <a href="/apostles">Product overview</a>
+        <a href="/apostles#how">How it works</a>
+        <a href="/apostles#socratic">The Socratic coach</a>
+        <a href="/apostles#library">The research library</a>
+        <a href="/apostles#roadmap">Roadmap</a>
+      </div>
+      <div>
+        <h4>For institutions</h4>
+        <a href="/apostles#populi">For Populi campuses</a>
+        <a href="/apostles#institutions">Why campuses keep it</a>
+        <a href="/apostles#fidelity">Confessional integrity</a>
+        <a href="/partners">Partner program</a>
+      </div>
+      <div>
+        <h4>Live apps</h4>
+        <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Apostles</a>
+        <a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">University Study Companion</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#studio">The studio</a>
+        <a href="#principles">How we build</a>
+        <a href="https://www.linkedin.com/in/travisdayton" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <span class="lang">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+        English (United States)
+      </span>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="mailto:travis.dayton@realtimedata.ai">Contact us</a>
+      <a href="/partners">Partners</a>
+      <span class="end">&copy; <span id="yr">2026</span> Realtime Data Solutions</span>
     </div>
   </div>
 </footer>
@@ -412,19 +809,133 @@
 <script>
 (function(){
   'use strict';
-  var mb=document.getElementById('menuBtn'),nl=document.getElementById('navlinks');
-  mb.addEventListener('click',function(){var open=nl.classList.toggle('open');mb.setAttribute('aria-expanded',open);});
-  nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');mb.setAttribute('aria-expanded',false);});});
-  document.getElementById('yr').textContent=(new Date()).getFullYear();
+  var $ = function(id){ return document.getElementById(id); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var hdr=document.getElementById('hdr');
-  window.addEventListener('scroll',function(){hdr.classList.toggle('scrolled',window.scrollY>40);},{passive:true});
-  hdr.classList.toggle('scrolled',window.scrollY>40);
+  /* year */
+  $('yr').textContent = (new Date()).getFullYear();
 
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-  },{threshold:0.16,rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el);});
+  /* promo strip */
+  $('promoX').addEventListener('click', function(){ $('promo').hidden = true; });
+
+  /* sticky header shadow */
+  var hdr = $('hdr');
+  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 4); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* mega panel */
+  var allBtn = $('allBtn'), mega = $('mega');
+  allBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = mega.classList.toggle('open');
+    allBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if (mega.classList.contains('open') && !mega.contains(e.target)){
+      mega.classList.remove('open'); allBtn.setAttribute('aria-expanded', false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ mega.classList.remove('open'); allBtn.setAttribute('aria-expanded', false); }
+  });
+
+  /* mobile menu */
+  var burger = $('burger'), navmain = $('navmain'), navend = $('navend');
+  burger.addEventListener('click', function(){
+    var open = navmain.classList.toggle('open');
+    navend.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  navmain.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navmain.classList.remove('open'); navend.classList.remove('open');
+      burger.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* ---------- ask box: opens a real email, no fake assistant ---------- */
+  var askForm = $('askForm'), ask = $('ask');
+  askForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var q = ask.value.trim();
+    if (!q){ ask.focus(); return; }
+    window.location.href = 'mailto:travis.dayton@realtimedata.ai'
+      + '?subject=' + encodeURIComponent('Question from realtimedata.ai')
+      + '&body=' + encodeURIComponent(q + '\n\n');
+  });
+  $('chips').addEventListener('click', function(e){
+    var c = e.target.closest('.chip');
+    if (!c) return;
+    ask.value = c.textContent.trim();
+    ask.focus();
+  });
+
+  /* ---------- carousel ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = $('dots'), idx = 0, timer = null, playing = !reduced;
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Slide ' + (i+1));
+    b.addEventListener('click', function(){ go(i); stop(); });
+    dots.appendChild(b);
+  });
+
+  function go(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function(s,n){ s.classList.toggle('on', n === idx); });
+    Array.prototype.forEach.call(dots.children, function(d,n){
+      d.setAttribute('aria-current', n === idx ? 'true' : 'false');
+    });
+    syncSeg();
+  }
+  function start(){ if (reduced) return; stop(); timer = setInterval(function(){ go(idx+1); }, 7000); playing = true; setPauseIcon(); }
+  function stop(){ if (timer) clearInterval(timer); timer = null; playing = false; setPauseIcon(); }
+  function setPauseIcon(){
+    var b = $('pause');
+    b.setAttribute('aria-label', playing ? 'Pause the carousel' : 'Play the carousel');
+    b.innerHTML = playing
+      ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1"/><rect x="8.3" y="2" width="3.2" height="10" rx="1"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 2l9 5-9 5z"/></svg>';
+  }
+  $('prev').addEventListener('click', function(){ go(idx-1); stop(); });
+  $('next').addEventListener('click', function(){ go(idx+1); stop(); });
+  $('pause').addEventListener('click', function(){ playing ? stop() : start(); });
+
+  /* ---------- audience segmented control ---------- */
+  var tabEdu = $('tab-edu'), tabOps = $('tab-ops'), kicker = $('kicker');
+  var COPY = {
+    edu: {
+      kicker: 'Software that helps students learn faster, and never invents a source',
+      chips: ['Can Apostles work with our campus?','How do you keep answers grounded?','What does a pilot semester look like?']
+    },
+    ops: {
+      kicker: 'Agents that carry your real procedures, and stop when they are not sure',
+      chips: ['Can an agent run our procedure?','How does fail closed actually work?','What would this cost to build?']
+    }
+  };
+  function setAudience(aud, jump){
+    tabEdu.setAttribute('aria-selected', aud === 'edu');
+    tabOps.setAttribute('aria-selected', aud === 'ops');
+    kicker.textContent = COPY[aud].kicker;
+    var chipEls = $('chips').querySelectorAll('.chip');
+    COPY[aud].chips.forEach(function(t,i){ if (chipEls[i]) chipEls[i].textContent = t; });
+    if (jump){
+      var target = slides.findIndex(function(s){ return s.dataset.aud === aud; });
+      if (target > -1 && slides[idx].dataset.aud !== aud){ go(target); stop(); }
+    }
+  }
+  function syncSeg(){
+    var aud = slides[idx].dataset.aud || 'edu';
+    if ((aud === 'edu') !== (tabEdu.getAttribute('aria-selected') === 'true')) setAudience(aud, false);
+  }
+  tabEdu.addEventListener('click', function(){ setAudience('edu', true); });
+  tabOps.addEventListener('click', function(){ setAudience('ops', true); });
+
+  go(0);
+  start();
 })();
 </script>
 </body>
