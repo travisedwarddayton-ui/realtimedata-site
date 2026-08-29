@@ -314,6 +314,22 @@
   .split .copy h2{margin-bottom:14px}
   .split .copy p{color:var(--text);max-width:52ch;font-size:16px}
   .split .copy .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  /* contact form: the only structured way a stranger becomes a lead */
+  .lead{margin-top:26px;display:grid;gap:14px;max-width:600px;position:relative}
+  .lead .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .lead label{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink)}
+  .lead input,.lead textarea{width:100%;margin-top:6px;border:1px solid #d1d1d1;border-radius:6px;
+    padding:11px 13px;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--text);background:#fff}
+  .lead input::placeholder,.lead textarea::placeholder{color:#9a9a9a}
+  .lead input:focus,.lead textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .lead textarea{resize:vertical;min-height:108px;line-height:1.5}
+  .lead .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  .lead button[disabled]{background:#c8c8c8;border-color:#c8c8c8;cursor:default}
+  .lead .note{margin:2px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
+  .lead .note.ok{color:#0b6a0b;font-weight:600}
+  .lead .note.bad{color:#a4262c;font-weight:600}
+  @media (max-width:760px){ .lead .pair{grid-template-columns:1fr} }
   .split .panel{background:var(--panel);padding:44px 40px;display:flex;align-items:center;justify-content:center}
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;max-width:460px;background:var(--line)}
   .stats div{background:#fff;padding:24px 20px;text-align:center}
@@ -530,7 +546,7 @@
       <button class="pipe" id="allBtn" aria-expanded="false" aria-controls="mega">All work
         <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <a href="mailto:travis.dayton@realtimedata.ai" style="display:inline-flex;align-items:center;gap:7px">Contact
+      <a href="#contact" style="display:inline-flex;align-items:center;gap:7px">Contact
         <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 6l7 4.5L17 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </a>
       <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px">Open the app
@@ -571,7 +587,7 @@
             <a href="#builds">What I have built</a>
             <a href="#principles">How we build</a>
             <a href="/partners">Partner program</a>
-            <a href="mailto:travis.dayton@realtimedata.ai">Talk to us</a>
+            <a href="#contact">Talk to us</a>
           </div>
         </div>
       </div>
@@ -584,7 +600,7 @@
   <!-- ======================= hero ======================= -->
   <div class="hero">
     <div class="wrap">
-      <h1 class="h-hero">Hi there, welcome to Realtime Data</h1>
+      <h1 class="h-hero">Twenty seven builds, and the decision behind each one</h1>
 
       <div class="seg" role="tablist" aria-label="Choose an audience">
         <button role="tab" id="tab-edu" aria-selected="true" aria-controls="slides">Education</button>
@@ -602,8 +618,9 @@
           </button>
         </form>
         <div class="chips" id="chips">
-          <button class="chip">A platform that predicts which claims get denied</button>
-          <button class="chip">A knowledge base our support team can trust</button>
+          <button class="chip">What is a LangGraph specification?</button>
+          <button class="chip">How do you stop an agent inventing an answer?</button>
+          <button class="chip">Why must every requirement name a function?</button>
           <button class="chip">I have the data, I do not know what to build</button>
         </div>
         <p class="fineprint" id="askFine">Describe what you want to build. You will be asked about the data behind it, what has to be true of the information, and what the business needs, then handed a requirements brief. You can see it think.</p>
@@ -925,7 +942,8 @@
     <div class="wrap">
       <div class="head">
         <h2 class="h-band">How the work gets built</h2>
-        <p>Requirements here are not a document that goes stale beside the code. They are the program. Every requirement is a node in a graph, decomposed until a leaf names exactly one function that has to exist, and agents build against that graph rather than against a brief.</p>
+        <p>Requirements here are not a document that goes stale beside the code. They are the program. The specification is itself a LangGraph: every requirement is a node, decomposed until a leaf names exactly one function that has to exist, and agents build against that graph rather than against a brief.</p>
+        <p>That is what a LangGraph specification is. The requirements, the order they run in, and the test that proves each one are a single executable graph, so the specification can be run, and can fail, in the same way the software can.</p>
       </div>
       <div class="method-grid">
         <div class="method-steps">
@@ -961,7 +979,7 @@
             <div class="method-num">5</div>
             <div>
               <h3>Let the agents execute against it</h3>
-              <p>Once the specification is machine readable and gated, the build is handed to agents. They have somewhere exact to aim, and the gate is what tells them, and me, the moment they are wrong.</p>
+              <p>Once the LangGraph specification is machine readable and gated, the build is handed to agents. They have somewhere exact to aim, and the gate is what tells them, and me, the moment they are wrong.</p>
             </div>
           </div>
         </div>
@@ -1061,7 +1079,7 @@
           <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
           <h3>Factory graph</h3>
           <p class="gal-use">Turn a market segment and its public reviews into a complete, sellable engagement package.</p>
-          <p class="gal-arch"><b>The architecture</b>A graph that manufactures other graphs. Quality is enforced by gates rather than by a reviewer, and a run that cannot pass escalates with the exact failure instead of shipping something plausible.</p>
+          <p class="gal-arch"><b>The architecture</b>A LangGraph that manufactures other LangGraphs. Quality is enforced by gates rather than by a reviewer, and a run that cannot pass escalates with the exact failure instead of shipping something plausible.</p>
         </article>
 
         <article class="gal-card">
@@ -1273,10 +1291,29 @@
         <div class="copy">
           <h2 class="h-sec">Commission the next build</h2>
           <p>If your institution, your operation, or your obsession deserves software this grounded, write. Tell us the world it lives in and you will get back something real: what it would take, what it would cost, and what it would do on day one.</p>
-          <div class="acts">
-            <a class="btn btn-primary" href="mailto:travis.dayton@realtimedata.ai?subject=Realtime%20Data%20enquiry">Email the studio</a>
-            <a class="btn btn-secondary" href="/partners">Partner program</a>
-          </div>
+          <form class="lead" id="leadForm" novalidate>
+            <div class="pair">
+              <label for="leadName">Name
+                <input id="leadName" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name">
+              </label>
+              <label for="leadEmail">Email
+                <input id="leadEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@yourdomain.com" required>
+              </label>
+            </div>
+            <label for="leadOrg">Organisation
+              <input id="leadOrg" name="organisation" type="text" autocomplete="organization" maxlength="160" placeholder="Where this would live">
+            </label>
+            <label for="leadMsg">What it has to do
+              <textarea id="leadMsg" name="message" rows="4" maxlength="4000" placeholder="The world it lives in, who it is for, and what it would have to do on day one." required></textarea>
+            </label>
+            <input class="hp" id="leadHp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="acts">
+              <button class="btn btn-primary" id="leadSend" type="submit">Send the enquiry</button>
+              <a class="btn btn-secondary" href="mailto:travis.dayton@realtimedata.ai?subject=Realtime%20Data%20enquiry">Email the studio</a>
+              <a class="btn btn-secondary" href="/partners">Partner program</a>
+            </div>
+            <p class="note" id="leadNote" role="status" aria-live="polite">A person reads every one of these and answers. Your details are kept for that answer and nothing else.</p>
+          </form>
         </div>
         <div class="panel">
           <div class="bars">
@@ -1354,7 +1391,7 @@
         English (United States)
       </span>
       <a href="/sitemap.xml">Sitemap</a>
-      <a href="mailto:travis.dayton@realtimedata.ai">Contact us</a>
+      <a href="#contact">Contact us</a>
       <a href="/partners">Partners</a>
       <span class="end">&copy; <span id="yr">2026</span> Realtime Data Solutions</span>
     </div>
@@ -1768,6 +1805,77 @@
   go(0);
   start();
 })();
+
+  /* ================= contact form (own scope) =================
+     This section used to be a mailto, which leaves no record of anyone who
+     wrote. The form posts to the studio service, which stores the enquiry as a
+     lead and puts it in front of a person. Every failure path still ends at the
+     address, so nobody is ever left with nothing. */
+  (function(){
+    'use strict';
+    var form = document.getElementById('leadForm');
+    if (!form) return;
+    var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+      ? 'http://127.0.0.1:8145' : 'https://ask.realtimedata.ai';
+    var STUDIO_EMAIL = 'travis.dayton@realtimedata.ai';
+    var send = document.getElementById('leadSend');
+    var note = document.getElementById('leadNote');
+    var email = document.getElementById('leadEmail');
+    var body = document.getElementById('leadMsg');
+    var EMAIL_RE = /^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/;
+
+    function say(text, cls){
+      note.textContent = text;
+      note.className = 'note' + (cls ? ' ' + cls : '');
+    }
+    function failed(){
+      say('It did not send. Write to ' + STUDIO_EMAIL + ' and it reaches a person.', 'bad');
+      send.disabled = false;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var addr = (email.value || '').trim();
+      var text = (body.value || '').trim();
+      if (!EMAIL_RE.test(addr)){
+        say('That email address does not look complete. Check it and send again.', 'bad');
+        email.focus(); return;
+      }
+      if (text.length < 10){
+        say('Tell us what it has to do, even in one sentence.', 'bad');
+        body.focus(); return;
+      }
+      send.disabled = true;
+      say('Sending.');
+      fetch(API + '/contact', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          name: (document.getElementById('leadName').value || '').trim(),
+          email: addr,
+          organisation: (document.getElementById('leadOrg').value || '').trim(),
+          message: text,
+          source: 'homepage',
+          website: (document.getElementById('leadHp').value || '')
+        })
+      }).then(function(r){
+        return r.json().then(function(j){ return {ok:r.ok, status:r.status, data:j}; },
+                             function(){ return {ok:false, status:r.status, data:{}}; });
+      }).then(function(res){
+        if (res.ok && res.data.ok){
+          form.querySelectorAll('input, textarea').forEach(function(el){ el.value = ''; });
+          say('Received. Your reference is ' + res.data.reference + ', and a person answers from ' + STUDIO_EMAIL + '.', 'ok');
+          send.disabled = false;
+        } else if (res.status === 429){
+          say('That is several enquiries from here in a short while. Try again shortly, or write to ' + STUDIO_EMAIL + '.', 'bad');
+          send.disabled = false;
+        } else {
+          failed();
+        }
+      }).catch(failed);
+    });
+  })();
+
 </script>
 <style>
 .wa-fab{position:fixed;right:24px;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));
@@ -1786,5 +1894,6 @@
    aria-label="Message Travis on WhatsApp" title="Message Travis on WhatsApp">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
 </a>
+
 </body>
 </html>
