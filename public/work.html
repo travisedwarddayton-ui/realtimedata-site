@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The work · Realtime Data</title>
+<meta name="description" content="Twenty seven production systems built in this studio, with the architectural decision behind each one: Apostles, the University Study Companion, the Agent Platform, Cigar Time and the private commissions behind them." />
+<meta name="keywords" content="Realtime Data, Travis Dayton, grounded AI, Apostles, student learning accelerator, agentic operations, applied AI studio" />
+<meta name="author" content="Realtime Data Solutions · Travis Dayton" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0078d4" />
+<link rel="canonical" href="https://realtimedata.ai/work" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="The work · Realtime Data" />
+<meta property="og:description" content="Twenty seven production systems, and the architectural decision that makes each one work where a general purpose assistant would not." />
+<meta property="og:url" content="https://realtimedata.ai/work" />
+<meta property="og:site_name" content="Realtime Data" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The work · Realtime Data" />
+<meta name="twitter:description" content="Twenty seven production systems, and the architectural decision that makes each one work where a general purpose assistant would not." />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffffff'/%3E%3Cg fill='%230078d4'%3E%3Crect x='4' y='18' width='4' height='10' rx='1'/%3E%3Crect x='11' y='12' width='4' height='16' rx='1'/%3E%3Crect x='18' y='6' width='4' height='22' rx='1'/%3E%3Ccircle cx='27' cy='8' r='3' fill='%2350c8f0'/%3E%3C/g%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     Realtime Data · house theme
+     Structure and palette follow the modern Fluent style of web:
+     white surfaces, one imperative blue, Segoe first in the stack.
+     ============================================================ */
+  :root{
+    --blue:#0078d4;          /* the only "do this" colour */
+    --blue-hover:#106ebe;
+    --blue-press:#005a9e;
+    --blue-link:#0067b8;
+    --blue-strip:#0067b8;
+
+    --ink:#0e1726;           /* headings */
+    --text:#262626;          /* body */
+    --muted:#616161;         /* secondary */
+    --navy:#17253d;
+
+    --chip-bg:#e6effd; --chip-line:#2a446f;
+    --surface:#fff;
+    --gray:#f2f2f2;          /* footer */
+    --panel:#f5f5f5;         /* image panels */
+    --tint:#eff6fb;          /* pale band */
+    --line:#e3e3e3;
+    --line-strong:#8a8886;
+
+    --r:8px;
+    --gutter:72px;
+    --maxw:1600px;
+    --shadow:0 1.6px 3.6px rgba(0,0,0,.08),0 .3px .9px rgba(0,0,0,.06);
+    --shadow-hi:0 6.4px 14.4px rgba(0,0,0,.11),0 1.2px 3.6px rgba(0,0,0,.07);
+
+    --sans:"Segoe UI Variable Text","Segoe UI",SegoeUI,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --display:"Segoe UI Variable Display","Segoe UI",SegoeUI,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{background:var(--surface);color:var(--text);font-family:var(--sans);
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  ::selection{background:rgba(0,120,212,.18)}
+  :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);font-weight:600}
+  .h-hero{font-size:clamp(34px,5vw,62px);font-weight:500;letter-spacing:-.0255em;line-height:1.1}
+  .h-sec{font-size:clamp(28px,3.4vw,48px);font-weight:500;letter-spacing:-.025em;line-height:1.14}
+  .h-band{font-size:clamp(24px,2.4vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+  .h-card{font-size:20px;font-weight:600;letter-spacing:-.025em;line-height:1.3}
+  p.muted{color:var(--muted)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:600;
+    padding:12px 17px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;
+    transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-hover)}
+  .btn-primary:active{background:var(--blue-press)}
+  .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn-secondary:hover{background:#f3f3f3;border-color:var(--ink)}
+  .btn-sm{padding:8px 16px}
+  .link{color:var(--blue-link);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+  .link:hover{text-decoration:underline}
+  .link .arw{transition:transform .18s ease}
+  .link:hover .arw{transform:translateX(3px)}
+
+  /* ---------- promo strip ---------- */
+  .promo{background:var(--blue-strip);color:#fff;font-size:14px;position:relative;z-index:60}
+  .promo .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;padding:9px 56px;text-align:center;flex-wrap:wrap}
+  .promo a{text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .promo a:hover{text-decoration-thickness:2px}
+  .promo .x{position:absolute;right:18px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;
+    cursor:pointer;font-size:17px;line-height:1;padding:8px;border-radius:4px}
+  .promo .x:hover{background:rgba(255,255,255,.16)}
+  .promo[hidden]{display:none}
+
+  /* ---------- header ---------- */
+  header.site{background:#fff;border-bottom:1px solid transparent;position:sticky;top:0;z-index:55}
+  header.site.stuck{border-bottom-color:var(--line);box-shadow:var(--shadow)}
+  header.site .wrap{display:flex;align-items:center;min-height:54px;gap:22px}
+  .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  .brand .mark{width:22px;height:22px;flex:0 0 auto}
+  .brand .word{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .brand .word b{font-weight:400}
+  .navmain{display:flex;align-items:center;gap:22px;flex:1 1 auto}
+  .navmain a,.navend a,.navend button{font-size:14px;color:var(--text);white-space:nowrap}
+  .navmain a{padding:6px 0;border-bottom:2px solid transparent}
+  .navmain a:hover{border-bottom-color:var(--ink)}
+  .navend{display:flex;align-items:center;gap:20px;flex:0 0 auto}
+  .navend .pipe{display:inline-flex;align-items:center;gap:7px;font-size:14px;background:none;border:0;
+    font-family:var(--sans);color:var(--text);cursor:pointer;padding:6px 0;border-bottom:2px solid transparent}
+  .navend .pipe:hover{border-bottom-color:var(--ink)}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;display:inline-flex;
+    align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:0 0 auto}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;margin-left:auto}
+  .burger span{display:block;width:18px;height:2px;background:var(--ink);margin:3px 0;border-radius:2px}
+
+  /* mega panel */
+  .mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:1px solid var(--line);
+    box-shadow:var(--shadow-hi);padding:26px 0 32px;display:none}
+  .mega.open{display:block}
+  .mega .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .mega h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+  .mega a{display:block;font-size:14px;color:var(--muted);padding:5px 0}
+  .mega a:hover{color:var(--blue-link);text-decoration:underline}
+
+  /* ---------- hero ---------- */
+  .hero{background:
+      radial-gradient(900px 420px at 78% 0%,rgba(255,236,222,.55),transparent 62%),
+      radial-gradient(900px 460px at 14% 6%,rgba(214,229,247,.6),transparent 60%),
+      linear-gradient(180deg,#f4f6fa 0%,#f7f9fc 55%,#fff 100%);
+    padding:54px 0 58px;text-align:center}
+  .hero .h-hero{max-width:1100px;margin:0 auto;text-wrap:balance}
+  .seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;margin:30px 0 26px;
+    box-shadow:var(--shadow);gap:2px}
+  .seg button{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);background:none;border:0;
+    padding:10px 26px;border-radius:999px;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+  .seg button[aria-selected="true"]{background:var(--navy);color:#fff}
+  .seg button:hover:not([aria-selected="true"]){background:#f0f0f0}
+  .hero .kicker{font-style:italic;color:var(--muted);font-size:15px;margin-bottom:16px}
+  .askbox{max-width:990px;margin:0 auto;position:relative}
+  .askbox form{display:flex;align-items:center;background:#fff;border:1px solid #d1d1d1;border-radius:8px;
+    padding:14px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .askbox form::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,#0078d4,#3ec3c9 55%,#7cd6a0)}
+  .askbox input{flex:1 1 auto;border:0;outline:0;font-family:var(--sans);font-size:16px;color:var(--text);background:none}
+  .askbox input::placeholder{color:#8d8d8d;font-style:italic}
+  .askbox form button{background:none;border:0;cursor:pointer;color:var(--blue-link);padding:4px 6px;border-radius:4px}
+  .askbox form button:hover{background:#eef5fc}
+  .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .chips .chip{background:var(--chip-bg);border:1px solid var(--chip-line);color:var(--chip-line);
+    border-radius:16px;padding:5px 14px;font-size:15px;font-family:var(--sans);cursor:pointer;line-height:1.4}
+  .chips .chip:hover{background:#d8e6fb}
+  .hero .fineprint{margin-top:14px;font-size:13px;color:var(--muted)}
+
+  /* ---------- requirements session ----------
+     The visible reasoning is the point of this panel, so the trace is a first
+     class element beside the answer, not a debug drawer hidden behind a toggle. */
+  .convo{max-width:990px;margin:26px auto 0;text-align:left;background:#fff;
+    border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-hi);overflow:hidden}
+  .convo[hidden]{display:none}
+  .convo-head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    padding:14px 20px;border-bottom:1px solid var(--line);background:#fbfcfe}
+  .convo-title{font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.02em}
+  .convo-title .live{display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:var(--blue);margin-right:8px;vertical-align:middle}
+  .cov{display:flex;gap:16px;flex-wrap:wrap}
+  .cov-item{font-size:11px;color:var(--muted);text-align:right;min-width:74px}
+  .cov-item b{display:block;font-size:11px;font-weight:600;color:var(--navy);
+    text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+  .cov-bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-top:4px}
+  .cov-bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s ease}
+
+  .thread{padding:6px 20px 4px;max-height:min(62vh,620px);overflow-y:auto}
+  .msg{padding:14px 0;border-bottom:1px solid #f0f0f0}
+  .msg:last-child{border-bottom:0}
+  .msg .who{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+    color:var(--muted);margin-bottom:6px}
+  .msg.you .who{color:var(--navy)}
+  .msg p{font-size:16px;color:var(--text);margin:0;white-space:pre-wrap}
+  .msg.you p{color:var(--ink);font-weight:600}
+
+  .trace{background:#f7f9fc;border:1px solid #e6ecf5;border-left:3px solid var(--blue);
+    border-radius:6px;padding:10px 14px;margin:0 0 12px}
+  .trace summary{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--navy);cursor:pointer;list-style:none;outline-offset:3px}
+  .trace summary::-webkit-details-marker{display:none}
+  .trace summary::before{content:"▾ ";color:var(--blue)}
+  .trace:not([open]) summary::before{content:"▸ "}
+  .step{display:grid;grid-template-columns:78px 1fr;gap:10px;margin-top:9px;font-size:13.5px;line-height:1.55}
+  .step b{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--muted);padding-top:3px}
+  .step-thought b{color:var(--blue-link)}
+  .step-action b{color:#8a5a00}
+  .step-observe b{color:#0a6b52}
+  .step span{color:var(--text);white-space:pre-wrap;word-break:break-word}
+  .step-action span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#5b4300}
+  .step-observe span{color:var(--muted)}
+  .cursor{display:inline-block;width:7px;height:15px;background:var(--blue);
+    vertical-align:-2px;margin-left:2px;animation:blink 1s steps(2,start) infinite}
+  @keyframes blink{to{visibility:hidden}}
+
+  .convo-input{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);
+    padding:12px 16px;background:#fbfcfe}
+  .convo-input input{flex:1 1 auto;border:1px solid #d1d1d1;border-radius:6px;padding:11px 13px;
+    font-family:var(--sans);font-size:15px;color:var(--text);background:#fff;outline:0}
+  .convo-input input:focus{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .convo-input button{background:var(--blue);border:0;color:#fff;border-radius:6px;padding:11px 18px;
+    font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer}
+  .convo-input button:hover{background:var(--blue-hover)}
+  .convo-input button[disabled]{background:#c8c8c8;cursor:default}
+
+  .convo-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    padding:11px 20px;border-top:1px solid var(--line)}
+  .btn-brief{background:none;border:1px solid var(--blue);color:var(--blue-link);border-radius:6px;
+    padding:8px 15px;font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer}
+  .btn-brief:hover{background:#eef5fc}
+  .btn-brief[disabled]{border-color:#d6d6d6;color:#9a9a9a;cursor:default;background:none}
+  .convo-note{font-size:12.5px;color:var(--muted)}
+  .convo-note a{color:var(--blue-link)}
+
+  .brief{padding:18px 20px;border-top:1px solid var(--line);background:#fcfdff}
+  .brief h1{font-size:20px;color:var(--ink);margin:0 0 10px}
+  .brief h2{font-size:15px;color:var(--navy);margin:18px 0 6px}
+  .brief p{font-size:14.5px;color:var(--text);margin:0 0 9px}
+  .brief em{color:var(--muted)}
+  .brief strong{color:var(--ink)}
+  .mailrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .mailrow input[type=email]{border:1px solid #d1d1d1;border-radius:6px;padding:9px 12px;
+    font-family:var(--sans);font-size:14px;min-width:240px;outline:0}
+  .mailrow label{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+
+  @media (max-width:700px){
+    .step{grid-template-columns:1fr;gap:2px}
+    .step b{padding-top:0}
+    .cov-item{min-width:62px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .cov-bar i{transition:none}
+    .cursor{animation:none}
+  }
+
+  /* ---------- feature carousel ---------- */
+  .feature{padding:22px 0 6px}
+  .slides{position:relative}
+  .slide{display:none;border-radius:var(--r);overflow:hidden;
+    grid-template-columns:1fr 1fr;align-items:center;min-height:430px}
+  .slide.on{display:grid}
+  .slide .copy{padding:56px 56px 56px 64px}
+  .slide .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:14px}
+  .slide .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);font-style:normal}
+  .slide h2{margin-bottom:14px;max-width:15ch}
+  .slide p{color:var(--text);max-width:46ch;font-size:16px}
+  .slide .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+  .slide .art{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:40px}
+  .slide .art svg{width:min(320px,72%);height:auto}
+  /* one continuous surface per banner, with a soft glow behind the emblem */
+  .slide .art::before{content:"";position:absolute;width:min(460px,84%);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(255,255,255,0) 68%)}
+  .slide .art{position:relative}
+  .slide .art svg{position:relative}
+  .sl-apostles{background:linear-gradient(115deg,#eff5fc 0%,#dce9f8 58%,#cddff4 100%)}
+  .sl-univ{background:linear-gradient(115deg,#f5f1fd 0%,#e8e1f9 58%,#ddd3f5 100%)}
+  .sl-ops{background:linear-gradient(115deg,#eff8f9 0%,#dbeff2 58%,#cbe6ea 100%)}
+  .sl-cigar{background:linear-gradient(115deg,#fdf5ee 0%,#f7e6d6 58%,#f1d8c0 100%)}
+  .carousel-bar{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0 4px;position:relative}
+  .cbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:#fff;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color .15s}
+  .cbtn:hover{background:#f0f0f0}
+  .dots{display:flex;gap:8px;align-items:center}
+  .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c7c7c7;cursor:pointer;padding:0}
+  .dots button[aria-current="true"]{background:var(--ink);width:22px;border-radius:5px}
+
+  /* ---------- quick links ---------- */
+  .quick{padding:34px 0 10px}
+  .quick ul{list-style:none;display:flex;justify-content:center;gap:52px;flex-wrap:wrap}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:9px;color:var(--text);font-size:13px}
+  .quick a span{border-bottom:1px solid var(--ink);padding-bottom:2px}
+  .quick a:hover span{border-bottom-width:2px}
+  .quick svg{color:var(--ink)}
+
+  /* ---------- card grid ---------- */
+  section{padding:44px 0}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+    display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+  .card:hover{box-shadow:var(--shadow-hi)}
+  .card .top{height:170px;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card .top svg{width:104px;height:104px}
+  .card .body{padding:20px 20px 24px;display:flex;flex-direction:column;flex:1 1 auto}
+  .card .body h3{margin-bottom:8px}
+  .card .body .kind{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-bottom:10px;
+    display:flex;align-items:center;gap:7px}
+  .card .body .kind i{width:7px;height:7px;border-radius:50%;font-style:normal}
+  .card .body p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .card .body .acts{margin-top:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .t-blue{background:linear-gradient(160deg,#eaf1fb,#dbe8f8)} .k-blue{background:#0078d4}
+  .t-violet{background:linear-gradient(160deg,#f1edfb,#e5ddf8)} .k-violet{background:#7e6bd4}
+  .t-teal{background:linear-gradient(160deg,#eaf6f7,#d9eff1)} .k-teal{background:#2ba3ad}
+  .t-peach{background:linear-gradient(160deg,#fbf1e8,#f6e2cf)} .k-peach{background:#c47a3c}
+
+  /* ---------- split feature cards ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);
+    overflow:hidden;background:#fff;margin-bottom:24px}
+  .split .copy{padding:52px 48px}
+  .split .copy h2{margin-bottom:14px}
+  .split .copy p{color:var(--text);max-width:52ch;font-size:16px}
+  .split .copy .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+  /* contact form: the only structured way a stranger becomes a lead */
+  .lead{margin-top:26px;display:grid;gap:14px;max-width:600px;position:relative}
+  .lead .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .lead label{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink)}
+  .lead input,.lead textarea{width:100%;margin-top:6px;border:1px solid #d1d1d1;border-radius:6px;
+    padding:11px 13px;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--text);background:#fff}
+  .lead input::placeholder,.lead textarea::placeholder{color:#9a9a9a}
+  .lead input:focus,.lead textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .lead textarea{resize:vertical;min-height:108px;line-height:1.5}
+  .lead .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  .lead button[disabled]{background:#c8c8c8;border-color:#c8c8c8;cursor:default}
+  .lead .note{margin:2px 0 0;font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--muted)}
+  .lead .note.ok{color:#0b6a0b;font-weight:600}
+  .lead .note.bad{color:#a4262c;font-weight:600}
+  @media (max-width:760px){ .lead .pair{grid-template-columns:1fr} }
+  .split .panel{background:var(--panel);padding:44px 40px;display:flex;align-items:center;justify-content:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:100%;max-width:460px;background:var(--line)}
+  .stats div{background:#fff;padding:24px 20px;text-align:center}
+  .stats b{display:block;font-family:var(--display);font-size:30px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+  .stats span{font-size:13px;color:var(--muted)}
+  .bars{width:100%;max-width:440px}
+  .bars .row{margin-bottom:16px}
+  .bars .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bars .lab b{color:var(--ink);font-weight:600}
+  .bars .track{height:8px;background:#e3e3e3;border-radius:4px;overflow:hidden}
+  .bars .fill{height:100%;background:var(--blue);border-radius:4px}
+  .split2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .split2 .split{margin-bottom:0;grid-template-columns:1fr}
+  .split2 .split .copy{padding:32px 36px 38px}
+  .split2 .split .panel{padding:30px;min-height:190px;order:-1}
+  .split2 .split .panel svg{width:132px;height:132px}
+
+  /* ---------- pale band ---------- */
+  .band{background:var(--tint);padding:60px 0 66px;margin-top:20px}
+  .band .head{text-align:center;margin-bottom:34px}
+  .band .head p{color:var(--muted);max-width:64ch;margin:12px auto 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .band .card{border-color:#dbe6ee}
+  .band .card .top{height:140px;background:linear-gradient(160deg,#ffffff,#e8f1f8)}
+  .band .card .top svg{width:76px;height:76px}
+
+  /* ---------- follow ---------- */
+  .follow{text-align:center;padding:46px 0 40px}
+  .follow h3{font-size:15px;font-weight:600;margin-bottom:16px}
+  .follow .row{display:flex;justify-content:center;gap:12px}
+  .follow a{width:36px;height:36px;border-radius:6px;background:var(--blue-link);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center}
+  .follow a:hover{background:var(--blue-press)}
+
+  .onramp{font-size:14px;color:var(--muted);background:var(--tint);
+    border-left:3px solid var(--blue);padding:12px 16px;margin:0 0 20px}
+  .onramp.done{background:#eef7f0;border-left-color:#0e6b3d;color:var(--text)}
+
+  /* ---------- footer ---------- */
+  footer.site{background:var(--gray);color:var(--muted);font-size:11px;padding:44px 0 0}
+  footer.site .cols{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;padding-bottom:34px}
+  footer.site h4{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:12px}
+  footer.site a{display:block;color:var(--muted);padding:4px 0;line-height:1.6}
+  footer.site a:hover{color:var(--ink);text-decoration:underline}
+  .footbar{border-top:1px solid #e0e0e0;padding:14px 0 34px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+  .footbar .lang{display:inline-flex;align-items:center;gap:7px;color:var(--muted)}
+  .footbar a{display:inline;padding:0}
+  .footbar .end{margin-left:auto}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1200px){
+    :root{--gutter:36px}
+    .navmain{gap:16px}
+    .navmain a,.navend a,.navend .pipe{font-size:13.5px}
+  }
+  @media(max-width:1040px){
+    .navmain,.navend{display:none}
+    .navmain.open{display:flex;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;
+      background:#fff;border-top:1px solid var(--line);box-shadow:var(--shadow-hi);padding:10px var(--gutter) 22px;gap:0}
+    .navmain.open a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+    .navend.open{display:flex;position:absolute;left:0;right:0;top:100%;margin-top:0;flex-direction:column;
+      align-items:flex-start;background:#fff;padding:0 var(--gutter) 24px;box-shadow:var(--shadow-hi);gap:14px}
+    .burger{display:block}
+    header.site .wrap{position:relative}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .slide.on{grid-template-columns:1fr}
+    .slide .copy{padding:38px 30px}
+    .slide .art{padding:26px;order:-1;min-height:230px}
+    .split,.split2{grid-template-columns:1fr}
+    .split .copy{padding:36px 28px}
+    .grid3{grid-template-columns:1fr}
+    footer.site .cols{grid-template-columns:repeat(2,1fr)}
+    .quick ul{gap:30px}
+  }
+  @media(max-width:620px){
+    :root{--gutter:20px}
+    .hero{padding:36px 0 42px}
+    .seg button{padding:9px 18px;font-size:14px}
+    .grid4{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .quick ul{gap:22px 26px}
+    footer.site .cols{grid-template-columns:1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+
+/* ---------- about the architect ---------- */
+.about{padding:76px 0 82px;background:var(--surface)}
+.about .wrap{display:grid;grid-template-columns:300px 1fr;gap:64px;align-items:start}
+.about-figure{position:sticky;top:96px}
+.about-shot{width:300px;height:300px;border-radius:50%;display:block;
+  object-fit:cover;object-position:center 22%;background:var(--panel);box-shadow:var(--shadow-hi)}
+.about-name{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.02em;
+  color:var(--ink);margin:22px 0 4px}
+.about-role{font-size:14px;color:var(--muted);line-height:1.5}
+.about-copy h2{margin-bottom:16px}
+.about-copy p{color:var(--text);font-size:16px;line-height:1.62;max-width:66ch;margin:0 0 16px}
+.about-lede{font-size:18px !important;color:var(--ink) !important}
+.about-copy{max-width:860px}
+.about-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:34px;
+  padding-top:30px;border-top:1px solid var(--line)}
+.about-meta h3{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--blue-link);margin:0 0 10px}
+.about-meta ul{list-style:none;margin:0;padding:0}
+.about-meta li{font-size:13.5px;color:var(--muted);line-height:1.55;padding-left:14px;position:relative}
+.about-meta li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;
+  border-radius:50%;background:var(--blue)}
+@media (max-width:900px){
+  .about{padding:56px 0 60px}
+  .about .wrap{grid-template-columns:1fr;gap:34px}
+  .about-figure{position:static;display:flex;flex-direction:column;align-items:center;text-align:center}
+  .about-shot{width:168px;height:168px}
+  .about-meta{grid-template-columns:1fr;gap:22px}
+}
+@media (prefers-reduced-motion:reduce){.about-figure{position:static}}
+
+/* ---------- how the work gets built ---------- */
+.method{padding:74px 0 80px;background:var(--surface);border-top:1px solid var(--line)}
+.method .head{max-width:70ch;margin-bottom:38px}
+.method .head p{color:var(--text);font-size:17px;line-height:1.6;margin-top:12px}
+.method-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start}
+.method-steps{display:grid;gap:0}
+.method-step{display:grid;grid-template-columns:38px 1fr;gap:18px;padding:20px 0;
+  border-bottom:1px solid var(--line)}
+.method-step:last-child{border-bottom:0}
+.method-num{width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--blue-link);
+  font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display)}
+.method-step h3{font-family:var(--display);font-size:16.5px;font-weight:600;color:var(--ink);
+  margin:4px 0 6px;letter-spacing:-.01em}
+.method-step p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0;max-width:52ch}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:26px 26px 22px;position:sticky;top:96px}
+.spec h3{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--blue-link);margin:0 0 16px}
+.spec svg{width:100%;height:auto;display:block;margin-bottom:18px}
+.spec-gate{border-top:1px solid var(--line);padding-top:16px;margin-top:2px}
+.spec-gate li{list-style:none;font-size:13.5px;color:var(--text);line-height:1.5;
+  padding:5px 0 5px 22px;position:relative}
+.spec-gate li::before{content:"";position:absolute;left:3px;top:9px;width:5px;height:9px;
+  border:2px solid var(--blue);border-left:0;border-top:0;transform:rotate(45deg)}
+.spec-note{font-size:12.5px;color:var(--muted);line-height:1.55;margin:14px 0 0;
+  padding-top:13px;border-top:1px solid var(--line)}
+@media (max-width:900px){
+  .method{padding:52px 0 56px}
+  .method-grid{grid-template-columns:1fr;gap:32px}
+  .spec{position:static}
+}
+
+/* ---------- build gallery ---------- */
+.gallery{padding:74px 0 82px;background:var(--tint)}
+.gallery .head{max-width:70ch;margin-bottom:34px}
+.gallery .head p{color:var(--text);font-size:17px;line-height:1.6;margin-top:12px}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.gal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px 24px 22px;display:flex;flex-direction:column;
+  transition:box-shadow .16s ease,transform .16s ease}
+.gal-card:hover{box-shadow:var(--shadow-hi);transform:translateY(-2px)}
+.gal-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.gal-pill{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;
+  padding:3px 9px;border-radius:20px;white-space:nowrap}
+.pill-live{background:#dff6e5;color:#0b6a2f}
+.pill-client{background:var(--chip-bg);color:var(--chip-line)}
+.pill-dev{background:var(--gray);color:var(--muted)}
+.gal-card h3{font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);
+  margin:0 0 8px;letter-spacing:-.015em;line-height:1.28}
+.gal-use{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 14px}
+.gal-arch{font-size:14px;color:var(--text);line-height:1.58;margin:0;padding-top:13px;
+  border-top:1px solid var(--line)}
+.gal-arch b{color:var(--ink);font-weight:600;display:block;font-size:10.5px;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--blue-link);margin-bottom:5px}
+.gal-card .link{margin-top:14px;font-size:14px}
+.gal-foot{margin-top:26px;font-size:14px;color:var(--muted);line-height:1.6;max-width:76ch}
+@media (max-width:900px){
+  .gallery{padding:52px 0 58px}
+  .gal-grid{grid-template-columns:1fr;gap:14px}
+  .gal-card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.gal-card{transition:none}.gal-card:hover{transform:none}}
+.pill-internal{background:#efe7fb;color:#4a2a86}
+</style>
+<style>
+  /* ---------- brand hero, free ladder, proof and FAQ ---------- */
+  .lede{max-width:66ch;margin:20px auto 0;font-size:19px;line-height:1.45;color:var(--ink)}
+  .proofline{max-width:78ch;margin:16px auto 0;font-size:14.5px;color:var(--muted)}
+  .heroacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .lab-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--blue-link);margin-bottom:12px}
+  .free{background:var(--tint);padding:62px 0 68px}
+  .free .head{text-align:center;margin-bottom:34px}
+  .free .head p{color:var(--muted);max-width:66ch;margin:12px auto 0}
+  .free .card{border-color:#dbe6ee}
+  .free .card .body{padding:26px 24px 28px}
+  .free .card .body h3{margin-bottom:10px}
+  .free .card .body p{color:var(--text);flex:1 1 auto}
+  .free .card .body .acts{margin-top:16px}
+  .free .n{font-family:var(--display);font-size:13px;font-weight:600;color:var(--blue-link);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;display:block}
+  .asktool{max-width:990px;margin:44px auto 0;text-align:center}
+  .asktool h3{font-family:var(--display);font-size:22px;font-weight:600;color:var(--ink);margin-bottom:6px}
+  .asktool .fineprint{margin-top:14px;font-size:13px;color:var(--muted)}
+  .proof{text-align:center}
+  .proof .h-band{max-width:24ch;margin:0 auto}
+  .proof p{max-width:70ch;margin:14px auto 0;color:var(--muted)}
+  .proof .stats{margin:34px auto 30px;max-width:820px;grid-template-columns:repeat(4,1fr)}
+  .faq{background:var(--panel)}
+  .faq .inner{max-width:860px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq details:first-of-type{border-top:1px solid var(--line)}
+  .faq summary{font-family:var(--display);font-size:17.5px;font-weight:600;color:var(--ink);
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary:after{content:"+";color:var(--blue-link);font-weight:600;font-size:20px;line-height:1}
+  .faq details[open] summary:after{content:"\2013"}
+  .faq details p{margin:12px 0 0;max-width:74ch;color:var(--text)}
+  .masthead-work{background:linear-gradient(180deg,#f4f6fa 0%,#fff 100%);padding:52px 0 10px;text-align:center}
+  /* the brand hero on the homepage stays the loudest line on the site */
+  .masthead-work .h-hero{font-size:clamp(30px,3.8vw,48px);max-width:24ch;margin:0 auto}
+  @media (max-width:900px){
+    .free .grid3{grid-template-columns:1fr}
+    .proof .stats{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= promo strip ======================= -->
+<div class="promo" id="promo">
+  <div class="wrap">
+    <span>Free: find out which phase your company is actually in. Fourteen questions at most, about six minutes, no sign up.</span>
+    <a href="/diagnostic">Start the diagnostic</a>
+    <button class="x" id="promoX" aria-label="Dismiss announcement">&#10005;</button>
+  </div>
+</div>
+
+<!-- ======================= header ======================= -->
+<header class="site" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Realtime Data home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <g fill="#0078d4"><rect x="2" y="18" width="5" height="11" rx="1.2"/><rect x="10" y="11" width="5" height="18" rx="1.2"/><rect x="18" y="4" width="5" height="25" rx="1.2"/></g>
+        <circle cx="28" cy="7" r="3.4" fill="#3ec3c9"/>
+      </svg>
+      <span class="word">Realtime<b> Data</b></span>
+    </a>
+
+    <nav class="navmain" id="navmain" aria-label="Main">
+      <a href="/diagnostic">Free diagnostic</a>
+      <a href="/roadmap">The roadmap</a>
+      <a href="/work">The work</a>
+      <a href="/#method">How I build</a>
+      <a href="/#about">About</a>
+      <a href="/#faq">Questions</a>
+    </nav>
+
+    <div class="navend" id="navend">
+      <button class="pipe" id="allBtn" aria-expanded="false" aria-controls="mega">Explore
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a href="/#contact" style="display:inline-flex;align-items:center;gap:7px">Contact
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.6" stroke="currentColor" stroke-width="1.4"/><path d="M3 6l7 4.5L17 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </a>
+      <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px">Open the app
+        <span class="avatar" aria-hidden="true">A</span>
+      </a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+
+    <!-- mega panel -->
+    <div class="mega" id="mega">
+      <div class="wrap">
+        <div class="cols">
+          <div>
+            <h4>Free</h4>
+            <a href="/diagnostic">The readiness diagnostic</a>
+            <a href="/roadmap">The data roadmap</a>
+            <a href="/#ask">The requirements interview</a>
+          </div>
+          <div>
+            <h4>The work</h4>
+            <a href="/work">All twenty seven builds</a>
+            <a href="/apostles">Apostles</a>
+            <a href="/work#university">University Study Companion</a>
+            <a href="/work#operations">Agent Platform</a>
+            <a href="/work#cigar">Cigar Time</a>
+          </div>
+          <div>
+            <h4>Live apps</h4>
+            <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Apostles</a>
+            <a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">University Study Companion</a>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <a href="/#about">About Travis</a>
+            <a href="/#method">How the work gets built</a>
+            <a href="/work#principles">The house rules</a>
+            <a href="/partners">Partner program</a>
+            <a href="/#contact">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ======================= masthead ======================= -->
+  <div class="masthead-work">
+    <div class="wrap">
+      <span class="lab-eyebrow">The work</span>
+      <h1 class="h-hero">Twenty seven builds, and the decision behind each one</h1>
+      <p class="lede">Two apps you can open right now, a private platform in service, one more in the workshop, and the full catalogue underneath.</p>
+      <div class="heroacts">
+        <a class="btn btn-primary" href="/#contact">Commission the next build</a>
+        <a class="btn btn-secondary" href="/diagnostic">Find my phase, free</a>
+      </div>
+    </div>
+  </div>
+
+<!-- ======================= feature carousel ======================= -->
+  <div class="feature">
+    <div class="wrap">
+      <div class="slides" id="slides" aria-live="polite">
+
+        <!-- slide 1 -->
+        <article class="slide sl-apostles on" data-aud="edu">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Apostles · Live today</span>
+            <h2 class="h-sec">A faithful study companion for every tradition</h2>
+            <p>A student signs in, syncs their real courses in one click, and gets help grounded in their own readings, their tradition's texts, and Scripture. Every claim carries its citation. When the sources do not answer, it says so.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="/apostles">See how it works</a>
+              <a class="link" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open the live app <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c5fa8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 26C41 19 27 19 20 24v50c7-5 21-5 30 2"/><path d="M50 26c9-7 23-7 30-2v50c-7-5-21-5-30 2"/><path d="M50 28v50"/>
+              <path d="M50 8v10M44 12l6-4 6 4" stroke="#3ec3c9"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 2 -->
+        <article class="slide sl-univ" data-aud="edu">
+          <div class="copy">
+            <span class="eyebrow"><i></i> University Study Companion · Live for NYU students</span>
+            <h2 class="h-sec">The same engine, cut for the NYU core</h2>
+            <p>Proof the accelerator travels. Built for NYU students working through the core curriculum, every answer is grounded in their own syllabus and this week's actual readings, with adaptive practice drawn from the course materials themselves.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">Open the live app</a>
+              <a class="link" href="#university">Read the detail <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#5a49a8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M50 16 14 34l36 18 36-18z"/><path d="M26 42v20c0 6 11 11 24 11s24-5 24-11V42"/><path d="M86 34v22" stroke="#8c7ad6"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 3 -->
+        <article class="slide sl-ops" data-aud="ops">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Agent Platform · Private commission</span>
+            <h2 class="h-sec">Agents that carry the procedure, not just the answer</h2>
+            <p>A working platform built to order for a single client: agents that execute real operational procedures across several lines of business, reporting to one dashboard. Built fail closed, so when anything is uncertain it stops and asks a human.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="/#contact">Commission a build</a>
+              <a class="link" href="#operations">See the shape of it <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c7f88" stroke-width="2.6" stroke-linecap="round">
+              <circle cx="50" cy="22" r="9"/><circle cx="20" cy="72" r="9"/><circle cx="50" cy="72" r="9"/><circle cx="80" cy="72" r="9"/>
+              <path d="M45 29 25 64M50 31v32M55 29l20 35"/><path d="M50 45h0" stroke="#3ec3c9" stroke-width="5"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- slide 4 -->
+        <article class="slide sl-cigar" data-aud="ops">
+          <div class="copy">
+            <span class="eyebrow"><i></i> Cigar Time · In the workshop</span>
+            <h2 class="h-sec">Connoisseur intelligence for the humidor</h2>
+            <p>A companion for the cigar world, distilled from one of the deepest private archives of reviews, ratings, and tasting lore in the hobby. Ask what a stick really is, how it smokes, and whether it is worth the band it wears.</p>
+            <div class="acts">
+              <a class="btn btn-primary" href="/#contact">Be first through the door</a>
+              <a class="link" href="#cigar">What is being built <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+          <div class="art" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#a8632c" stroke-width="2.6" stroke-linecap="round">
+              <rect x="12" y="54" width="62" height="15" rx="7.5"/><path d="M74 61.5h10" stroke-width="3.4"/><path d="M40 54v15M49 54v15"/>
+              <path d="M62 42c0-8 10-8 10-16M50 42c0-6 8-6 8-13" stroke="#c9955f"/>
+            </svg>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="carousel-bar">
+        <button class="cbtn" id="prev" aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dots" id="dots" role="tablist" aria-label="Choose a slide"></div>
+        <button class="cbtn" id="next" aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="cbtn" id="pause" aria-label="Pause the carousel" style="margin-left:14px">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1"/><rect x="8.3" y="2" width="3.2" height="10" rx="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+<!-- ======================= quick links ======================= -->
+  <div class="quick">
+    <div class="wrap">
+      <ul>
+        <li><a href="/apostles"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9.8 4.4 6.4 4.4 4 5.6v12C6.4 16.4 9.8 16.4 12 18M12 6c2.2-1.6 5.6-1.6 8-.4v12c-2.4-1.2-5.8-1.2-8 .4M12 6v12"/></svg><span>Explore Apostles</span></a></li>
+        <li><a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg><span>Open the live app</span></a></li>
+        <li><a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5z"/><path d="M6 11.5V17c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg><span>Study Companion</span></a></li>
+        <li><a href="#operations"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="2.6"/><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M10.6 8.2 6.4 15.6M13.4 8.2l4.2 7.4"/></svg><span>Agent Platform</span></a></li>
+        <li><a href="#library"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5a3 3 0 0 1 3 3v11a2.5 2.5 0 0 0-2.5-2H4zM20 5h-5a3 3 0 0 0-3 3v11a2.5 2.5 0 0 1 2.5-2H20z"/></svg><span>The Library</span></a></li>
+        <li><a href="/partners"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="8" r="3.2"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.6-3.4M15.6 5a3.2 3.2 0 0 1 0 6"/></svg><span>Partner with us</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+<!-- ======================= product cards ======================= -->
+  <section id="products">
+    <div class="wrap">
+      <div class="grid4">
+
+        <article class="card" id="apostles">
+          <div class="top t-blue">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c5fa8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 26C41 19 27 19 20 24v50c7-5 21-5 30 2"/><path d="M50 26c9-7 23-7 30-2v50c-7-5-21-5-30 2"/><path d="M50 28v50"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-blue"></i> Live today</span>
+            <h3 class="h-card">Apostles</h3>
+            <p>A student learning accelerator for Christian colleges and seminaries. Ready at 354 Populi powered campuses, backed by a research library of 611,789 indexed passages, with a Socratic coach that asks the questions and never writes the paper.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="/apostles">Learn more</a>
+              <a class="link" href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Open <span class="arw">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="university">
+          <div class="top t-violet">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#5a49a8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 16 14 34l36 18 36-18z"/><path d="M26 42v20c0 6 11 11 24 11s24-5 24-11V42"/><path d="M86 34v22"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-violet"></i> Live today · For NYU students</span>
+            <h3 class="h-card">University Study Companion</h3>
+            <p>Built for NYU students. The Apostles engine retuned for the NYU core curriculum: help that already knows the semester course by course, adaptive practice drawn from the course's own materials, and a writing coach that sharpens the argument instead of ghostwriting it.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">Open the app</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="operations">
+          <div class="top t-teal">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#1c7f88" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <circle cx="50" cy="24" r="9"/><circle cx="22" cy="70" r="9"/><circle cx="50" cy="70" r="9"/><circle cx="78" cy="70" r="9"/><path d="M45 31 27 62M50 33v28M55 31l18 31"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-teal"></i> Private commission</span>
+            <h3 class="h-card">Agent Platform</h3>
+            <p>Agents that execute real operational procedures across several lines of business, under human command and reporting to one dashboard. Built fail closed: when anything is uncertain it stops and asks, and every action is accounted for.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="/#contact">Talk to us</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="cigar">
+          <div class="top t-peach">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#a8632c" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <rect x="12" y="54" width="62" height="15" rx="7.5"/><path d="M74 61.5h10" stroke-width="4"/><path d="M40 54v15M49 54v15"/><path d="M62 42c0-8 10-8 10-16" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="body">
+            <span class="kind"><i class="k-peach"></i> In the workshop</span>
+            <h3 class="h-card">Cigar Time</h3>
+            <p>Decades of expert reviews, ratings, and tasting lore gathered in one place, then made answerable. Straight teardowns of what a cigar delivers against what it costs, built for collectors, lounges, and the trade.</p>
+            <div class="acts">
+              <a class="btn btn-primary btn-sm" href="/#contact">Get early access</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+<!-- ======================= the library ======================= -->
+  <section id="library">
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <h2 class="h-sec">A research library behind every answer</h2>
+          <p>Apostles does not reason from memory. It reasons from a theological research library indexed passage by passage, so a student can follow any claim back to the page it came from. The catalogue keeps growing while enrichment continues.</p>
+          <div class="acts">
+            <a class="btn btn-primary" href="/apostles#library">Tour the library</a>
+            <a class="link" href="/apostles#populi">For Populi campuses <span class="arw">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="stats">
+            <div><b>611,789</b><span>indexed passages</span></div>
+            <div><b>1,224</b><span>works catalogued</span></div>
+            <div><b>300+</b><span>authors</span></div>
+            <div><b>354</b><span>campuses ready</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split2">
+        <div class="split">
+          <div class="copy">
+            <h2 class="h-band">The coach that never writes the paper</h2>
+            <p>A Socratic writing coach that interrogates the argument, surfaces the weak link, and points at the source the student has not read yet. It will not hand over prose, because the point is the student learning to make the case.</p>
+            <div class="acts"><a class="link" href="/apostles#socratic">How the coach works <span class="arw">&rarr;</span></a></div>
+          </div>
+          <div class="panel">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0e1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 20h48a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H34L18 74V62h-4a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z" transform="translate(6,2)" stroke="#0078d4"/>
+              <path d="M42 36c0-5 4-8 9-8s9 3 9 8c0 6-8 6-9 12" /><path d="M51 60h0" stroke-width="5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="split" id="studio">
+          <div class="copy">
+            <h2 class="h-band">One studio behind every build</h2>
+            <p>Realtime Data Solutions is the practice of Travis Dayton, a data architect who ships production systems in regulated, high stakes domains, from patented financial controls infrastructure to document intelligence pipelines. Values we build by: integrity, stewardship, dignity.</p>
+            <div class="acts"><a class="link" href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai <span class="arw">&rarr;</span></a></div>
+          </div>
+          <div class="panel">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0e1726" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 78V44l32-22 32 22v34" stroke="#0078d4"/><path d="M10 46 50 18l40 28"/><path d="M40 78V58h20v20"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ======================= build gallery ======================= -->
+  <section class="gallery" id="builds">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-band">What has been built, and what makes each one different</h2>
+        <p>Every system below solves a named problem for a named kind of user. What is listed under each is the architectural decision that makes it work where a general purpose assistant would not.</p>
+      </div>
+      <div class="gal-grid">
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>Apostles</h3>
+          <p class="gal-use">A study companion for Christian higher education, pulling coursework, deadlines, email and calendar into one agentic interface.</p>
+          <p class="gal-arch"><b>The architecture</b>Canon access is isolated per confession and fails closed, so a college only ever reaches the corpus its own tradition entitles it to. The coach is Socratic by construction and cannot write a student's prose for them.</p>
+          <a class="link" href="https://apostles.realtimedata.ai">Open it <span class="arw">&rarr;</span></a>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>University Study Companion</h3>
+          <p class="gal-use">The same engine aimed at a large secular university, planning a student's week around the deadlines they actually have.</p>
+          <p class="gal-arch"><b>The architecture</b>Priority and urgency are reasoned by a model over the student's own graph, never by hardcoded date arithmetic, so the plan bends to the person instead of the calendar.</p>
+          <a class="link" href="https://nyu.realtimedata.ai">Open it <span class="arw">&rarr;</span></a>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-live">Live</span></div>
+          <h3>Requirements assistant</h3>
+          <p class="gal-use">The question box at the top of this page. Describe what you want to build and leave with a requirements brief.</p>
+          <p class="gal-arch"><b>The architecture</b>A ReAct interview whose full reasoning trace is a hard requirement rather than a debug view. It records what you stated separately from what it inferred, and hands you to a person rather than inventing an answer.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>Agentic operations platform</h3>
+          <p class="gal-use">An operator owner running several lines of business, where deposits have to be reconciled and posted against a ledger every single day.</p>
+          <p class="gal-arch"><b>The architecture</b>Every node that can move money sits behind gates that fail closed, and the robot driving the vendor console is grounded in a stored atlas of that interface rather than guessing at the screen in front of it.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>AI governance platform</h3>
+          <p class="gal-use">A group that has to show an auditor why its AI answered the way it did.</p>
+          <p class="gal-arch"><b>The architecture</b>One container carries the graph, the warehouse and the evidence trail together, so any answer can be walked back to the record it came from without leaving the perimeter.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Factory graph</h3>
+          <p class="gal-use">Turn a market segment and its public reviews into a complete, sellable engagement package.</p>
+          <p class="gal-arch"><b>The architecture</b>A LangGraph that manufactures other LangGraphs. Quality is enforced by gates rather than by a reviewer, and a run that cannot pass escalates with the exact failure instead of shipping something plausible.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Discovery to specification</h3>
+          <p class="gal-use">Turn the recording of a discovery call into engineering knowledge a team can build from.</p>
+          <p class="gal-arch"><b>The architecture</b>The pipeline reconstructs the information value chain out of speech, emits a structured dossier, then leaves the requirements themselves conversational so you can interrogate them afterwards.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Faithfulness gate</h3>
+          <p class="gal-use">Catch the grounded looking answer that the retrieved sources do not actually support.</p>
+          <p class="gal-arch"><b>The architecture</b>A scorer held resident on the card and shared by every application on the box. It is an independent second opinion, and by design it can only ever make a decision stricter, never looser.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Quote engine</h3>
+          <p class="gal-use">Turn a walkthrough video of a company's floor into a priced engagement quote.</p>
+          <p class="gal-arch"><b>The architecture</b>A local vision model describes what is genuinely happening in the frames, and every line of the quote must cite the observed activity it rests on, so a number cannot be invented.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Clinic front desk</h3>
+          <p class="gal-use">Patient intake for clinics: booking, messaging in the patient's language, reminders and billing questions.</p>
+          <p class="gal-arch"><b>The architecture</b>Built once and configured per clinic. Each node answers a specific complaint quoted from real reviews, so the architecture diagram doubles as the demonstration script.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>Real estate intelligence</h3>
+          <p class="gal-use">A private investor buying individual tenanted residential stock in Barcelona.</p>
+          <p class="gal-arch"><b>The architecture</b>One physical property is resolved across several portals that never quite agree, then joined to the public administrative record, so an asking price can be tested against what is actually registered.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Tax and accounting canon</h3>
+          <p class="gal-use">Self employed workers, immigrants and their accountants trying to know what the law actually allows.</p>
+          <p class="gal-arch"><b>The architecture</b>A bitemporal, citation aware corpus of the law sits beside a catalogue of legal levers, and the euro impact of each one is computed arithmetically rather than described by a model.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Market edge engine</h3>
+          <p class="gal-use">Price a probabilistic edge against a sportsbook and stake it under hard risk limits.</p>
+          <p class="gal-arch"><b>The architecture</b>A closed build, measure and learn loop. The system scores its own calibration and its closing line value, then recalibrates and promotes its own models on that evidence rather than on a hunch.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Cross session memory</h3>
+          <p class="gal-use">Let an assistant remember work done in sessions that have already closed.</p>
+          <p class="gal-arch"><b>The architecture</b>Every turn is chunked, embedded and written into a tenant of one lakehouse, so reasoning from months ago stays semantically searchable from any later session.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Live call transcription</h3>
+          <p class="gal-use">Transcribe a call while you are still in it, then summarise it and file it.</p>
+          <p class="gal-arch"><b>The architecture</b>The recorder only ever adds read streams to the audio server. It never creates a sink, moves a stream or changes a default, so capturing a call cannot disturb the call it is capturing.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Determinism overlay</h3>
+          <p class="gal-use">Explain, on stage and on camera, why an agent can be trusted with real work.</p>
+          <p class="gal-arch"><b>The architecture</b>A live illustration of the single idea beneath every build here: the model is a stochastic function, and the graph wrapped around it is the deterministic harness that makes its output checkable.</p>
+        </article>
+
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-client">Client build</span></div>
+          <h3>Virtual care platform</h3>
+          <p class="gal-use">A telehealth product covering the patient front door, the clinician surface, and the journey between them.</p>
+          <p class="gal-arch"><b>The architecture</b>The care journey is modelled as an explicit stepper from pre visit through to follow up, so every surface knows where the person actually is in their care instead of treating each screen as a separate application.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Architecture forensics</h3>
+          <p class="gal-use">Publish authority content that diagnoses why a business is actually failing, rather than what its marketing claims.</p>
+          <p class="gal-arch"><b>The architecture</b>It mines the whole of a company's public reviews and website, then produces a grounded architectural teardown. Identity is stripped by construction, and the report is never sent to the company it examines.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Corpus ontology engine</h3>
+          <p class="gal-use">Turn any large structured text corpus into a knowledge base that can genuinely be reasoned over.</p>
+          <p class="gal-arch"><b>The architecture</b>Embeddings at several resolutions sit beside a concept graph with hybrid retrieval and reranking. It only counts as working once it ingests a second, unrelated corpus with zero code changes.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Read only messaging tap</h3>
+          <p class="gal-use">Land business conversations in the warehouse without touching the account they came from.</p>
+          <p class="gal-arch"><b>The architecture</b>An extension reading an already open session, because vendor device linking now demands a passkey no headless server can produce. It never writes, and a gate refuses to start the service at all if it could.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Governance index harvest</h3>
+          <p class="gal-use">Get every published artifact of a continental governance index into one queryable place.</p>
+          <p class="gal-arch"><b>The architecture</b>A graph orchestrated harvester rather than a download script, because the portal scatters one dataset across workbooks, bundles, a codebook in four languages, reports and fifty four country profiles.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Property inventory crawler</h3>
+          <p class="gal-use">Build the full data inventory that matching, investor packs and comparables are later assembled from.</p>
+          <p class="gal-arch"><b>The architecture</b>A content addressed raw zone under a hard storage ceiling, so the same listing fetched twice costs nothing and a long crawl cannot quietly eat the disk.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Structured web extraction</h3>
+          <p class="gal-use">Give an agent a link and let it return named fields, or an entire site, as structured data.</p>
+          <p class="gal-arch"><b>The architecture</b>The HTML parser, the selector engine, the robots parser and the crawler are all written inside the package, so a tool an agent depends on carries no runtime dependency nobody has read.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-internal">Running here</span></div>
+          <h3>Local model gateway</h3>
+          <p class="gal-use">Run a third party client entirely against a model on hardware you own.</p>
+          <p class="gal-arch"><b>The architecture</b>Two containers and one boundary. Every call the client makes terminates in a local gateway, and the credentials that shipped inside the vendor's own application are never used, stored or referenced anywhere.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Reflective companion</h3>
+          <p class="gal-use">A premium ritual product whose real asset is the thinking companion behind it.</p>
+          <p class="gal-arch"><b>The architecture</b>The companion is exposed as a connector inside the assistants people already use, backed by workflows and a reflective graph, so it lives where the reflection actually happens rather than in one more app.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Voice avatar</h3>
+          <p class="gal-use">A speaking presence for live demonstration and recorded video.</p>
+          <p class="gal-arch"><b>The architecture</b>The face is a rendering surface on a virtual camera and the brain is a headless coding agent, so the thing on screen answers with the same reasoning that ships the work.</p>
+        </article>
+
+        <article class="gal-card">
+          <div class="gal-top"><span class="gal-pill pill-dev">In development</span></div>
+          <h3>Forensic visual language</h3>
+          <p class="gal-use">Produce investigation styled visual sequences for brand and campaign work.</p>
+          <p class="gal-arch"><b>The architecture</b>Every technique in the board traces to a researched claim that survived verification, and the ones that were refuted were dropped, so a look can be defended and repeated instead of art directed from nothing each time.</p>
+        </article>
+
+      </div>
+      <p class="gal-foot">Most of this work sits under client confidentiality, so each system is described by what it does and how it is built rather than by who it was built for. Where something is public, there is a link.</p>
+    </div>
+  </section>
+
+<!-- ======================= principles band ======================= -->
+  <div class="band" id="principles">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h-band">Get to know how every build is grounded</h2>
+        <p>Different worlds, from seminaries to operations floors, but every product is held to the same three house rules.</p>
+      </div>
+      <div class="grid3">
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16h42l14 14v54H22z"/><path d="M62 16v16h16"/><path d="M34 50h32M34 62h22"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">If it cannot cite it, it does not say it</h3>
+            <p>Every claim is traced to a real source the reader can open. Answers come from indexed material, never from a model's recollection, and a citation is part of the answer rather than a footnote bolted on afterwards.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M50 14 22 26v22c0 18 12 30 28 38 16-8 28-20 28-38V26z"/><path d="M38 50l9 9 17-19"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">Fail closed, and say so out loud</h3>
+            <p>When the sources do not settle a question, the honest answer is that they do not. Every system here stops and hands control back to a person rather than guessing, because a confident wrong answer costs more than a pause.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="top">
+            <svg viewBox="0 0 100 100" fill="none" stroke="#0078d4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="24" y="44" width="52" height="38" rx="6"/><path d="M36 44V32a14 14 0 0 1 28 0v12"/><path d="M50 58v10"/>
+            </svg>
+          </div>
+          <div class="body">
+            <h3 class="h-card">Private by default</h3>
+            <p>A student's work belongs to the student and a client's data belongs to the client. Formation and operations both stay behind the wall they were built in, and nothing leaks sideways into a leaderboard or a training set.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+
+<!-- ======================= follow ======================= -->
+  <div class="follow">
+    <h3>Follow Realtime Data</h3>
+    <div class="row">
+      <a href="https://www.linkedin.com/in/travisdayton" target="_blank" rel="noopener" aria-label="Travis Dayton on LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.45-2.2 2.96V21H9z"/></svg>
+      </a>
+      <a href="mailto:travis.dayton@realtimedata.ai" aria-label="Email Realtime Data">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ======================= footer ======================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Free</h4>
+        <a href="/diagnostic">The readiness diagnostic</a>
+        <a href="/roadmap">The data roadmap</a>
+        <a href="/roadmap/own-it">Phase 0 · Own it</a>
+        <a href="/roadmap/find-it">Phase 1 · Find it</a>
+        <a href="/roadmap/agree-it">Phase 2 · Agree it</a>
+        <a href="/roadmap/trace-it">Phase 3 · Trace it</a>
+        <a href="/roadmap/ship-it">Phase 4 · Ship it</a>
+      </div>
+      <div>
+        <h4>The work</h4>
+        <a href="/work">All twenty seven builds</a>
+        <a href="/apostles">Apostles</a>
+        <a href="/work#university">University Study Companion</a>
+        <a href="/work#operations">Agent Platform</a>
+        <a href="/work#cigar">Cigar Time</a>
+      </div>
+      <div>
+        <h4>For institutions</h4>
+        <a href="/apostles#populi">For Populi campuses</a>
+        <a href="/apostles#institutions">Why campuses keep it</a>
+        <a href="/apostles#fidelity">Confessional integrity</a>
+        <a href="/partners">Partner program</a>
+      </div>
+      <div>
+        <h4>Live apps</h4>
+        <a href="https://apostles.realtimedata.ai" target="_blank" rel="noopener">Apostles</a>
+        <a href="https://nyu.realtimedata.ai" target="_blank" rel="noopener">University Study Companion</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/#about">About Travis</a>
+        <a href="/#method">How the work gets built</a>
+        <a href="/#faq">Questions</a>
+        <a href="/work#principles">The house rules</a>
+        <a href="https://www.linkedin.com/in/travisdayton" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:travis.dayton@realtimedata.ai">travis.dayton@realtimedata.ai</a>
+      </div>
+    </div>
+
+    <div class="footbar">
+      <span class="lang">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+        English (United States)
+      </span>
+      <a href="/diagnostic">Free diagnostic</a>
+      <a href="/roadmap">The roadmap</a>
+      <a href="/work">The work</a>
+      <a href="/sitemap.xml">Sitemap</a>
+      <a href="/#contact">Contact us</a>
+      <span class="end">&copy; <span id="yr">2026</span> Realtime Data Solutions</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* year */
+  $('yr').textContent = (new Date()).getFullYear();
+
+  /* promo strip */
+  $('promoX').addEventListener('click', function(){ $('promo').hidden = true; });
+
+  /* sticky header shadow */
+  var hdr = $('hdr');
+  var onScroll = function(){ hdr.classList.toggle('stuck', window.scrollY > 4); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* mega panel */
+  var allBtn = $('allBtn'), mega = $('mega');
+  allBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = mega.classList.toggle('open');
+    allBtn.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('click', function(e){
+    if (mega.classList.contains('open') && !mega.contains(e.target)){
+      mega.classList.remove('open'); allBtn.setAttribute('aria-expanded', false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ mega.classList.remove('open'); allBtn.setAttribute('aria-expanded', false); }
+  });
+
+  /* mobile menu */
+  var burger = $('burger'), navmain = $('navmain'), navend = $('navend');
+  burger.addEventListener('click', function(){
+    var open = navmain.classList.toggle('open');
+    navend.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open);
+  });
+  navmain.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navmain.classList.remove('open'); navend.classList.remove('open');
+      burger.setAttribute('aria-expanded', false);
+    });
+  });
+
+  /* ---------- carousel ---------- */
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = $('dots'), idx = 0, timer = null, playing = !reduced;
+
+  slides.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label','Slide ' + (i+1));
+    b.addEventListener('click', function(){ go(i); stop(); });
+    dots.appendChild(b);
+  });
+
+  function go(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach(function(s,n){ s.classList.toggle('on', n === idx); });
+    Array.prototype.forEach.call(dots.children, function(d,n){
+      d.setAttribute('aria-current', n === idx ? 'true' : 'false');
+    });
+  }
+  function start(){ if (reduced) return; stop(); timer = setInterval(function(){ go(idx+1); }, 7000); playing = true; setPauseIcon(); }
+  function stop(){ if (timer) clearInterval(timer); timer = null; playing = false; setPauseIcon(); }
+  function setPauseIcon(){
+    var b = $('pause');
+    b.setAttribute('aria-label', playing ? 'Pause the carousel' : 'Play the carousel');
+    b.innerHTML = playing
+      ? '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2.5" y="2" width="3.2" height="10" rx="1"/><rect x="8.3" y="2" width="3.2" height="10" rx="1"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 2l9 5-9 5z"/></svg>';
+  }
+  $('prev').addEventListener('click', function(){ go(idx-1); stop(); });
+  $('next').addEventListener('click', function(){ go(idx+1); stop(); });
+  $('pause').addEventListener('click', function(){ playing ? stop() : start(); });
+
+  go(0);
+  start();
+})();
+</script>
+
+<style>
+.wa-fab{position:fixed;right:24px;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;
+  justify-content:center;z-index:70;box-shadow:0 4px 14px rgba(0,0,0,.22),0 1px 3px rgba(0,0,0,.16);
+  transition:transform .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+.wa-fab:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.26),0 2px 6px rgba(0,0,0,.18)}
+.wa-fab:focus-visible{outline:3px solid #0067b8;outline-offset:3px}
+.wa-fab svg{width:30px;height:30px;fill:#fff;display:block}
+@media (max-width:640px){.wa-fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:52px;height:52px}.wa-fab svg{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.wa-fab{transition:none}.wa-fab:hover{transform:none}}
+@media print{.wa-fab{display:none}}
+</style>
+<a class="wa-fab" href="https://wa.me/34695651093" target="_blank" rel="noopener noreferrer"
+   aria-label="Message Travis on WhatsApp" title="Message Travis on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+</a>
+</body>
+</html>
