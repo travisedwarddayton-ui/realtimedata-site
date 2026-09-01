@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ship it · The data roadmap · Realtime Data</title>
+<meta name="description" content="It reaches production and stays there. It passes review, and it survives the person who built it leaving.">
+<link rel="canonical" href="https://realtimedata.ai/roadmap/ship-it">
+<meta property="og:title" content="Ship it · The data roadmap · Realtime Data">
+<meta property="og:description" content="It reaches production and stays there. It passes review, and it survives the person who built it leaving.">
+<meta property="og:url" content="https://realtimedata.ai/roadmap/ship-it">
+<style>
+:root{
+  --blue:#0078d4; --blue-hover:#106ebe; --blue-press:#005a9e; --blue-link:#0067b8;
+  --ink:#0e1726; --text:#262626; --muted:#616161; --navy:#17253d;
+  --chip-bg:#e6effd; --chip-line:#2a446f;
+  --surface:#fff; --panel:#f5f5f5; --gray:#f2f2f2; --tint:#eff6fb;
+  --line:#e3e3e3; --line-strong:#8a8886;
+  --display:"Segoe UI Variable Display","Segoe UI",SegoeUI,Selawik,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Segoe UI Variable Text","Segoe UI",SegoeUI,Selawik,"Open Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;border-radius:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface);color:var(--text);
+  font-family:var(--sans);font-size:16px;line-height:1.5;letter-spacing:-.03em}
+h1,h2,h3,h4{font-family:var(--display);color:var(--ink);letter-spacing:-.02em;margin:0}
+a{color:var(--blue-link)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+.topbar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:20}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.brand{font-family:var(--display);font-weight:600;color:var(--ink);text-decoration:none;font-size:15px}
+.brand span{color:var(--blue)}
+.topbar nav{margin-left:auto;font-size:14px;display:flex;gap:18px}
+.topbar nav a{color:var(--muted);text-decoration:none}
+.topbar nav a:hover{color:var(--blue-link)}
+
+.rule4{display:flex;height:5px}
+.rule4 i{flex:1}
+
+.masthead{text-align:center;padding:44px 0 30px}
+.masthead .eyebrow{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-link);margin-bottom:12px}
+.masthead h1{font-size:42px;line-height:1.1;font-weight:600;display:inline-block}
+.masthead h1:after{content:"";display:block;height:3px;background:var(--blue);margin:14px auto 0;width:64px}
+.masthead p{max-width:62ch;margin:16px auto 0;color:var(--text);font-size:17px}
+
+.cols{display:grid;grid-template-columns:250px minmax(0,1fr) 280px;gap:32px;align-items:start;padding-bottom:56px}
+
+/* left rail, the whole ladder visible on every page */
+.rail{background:var(--ink);padding:8px 0;position:sticky;top:72px}
+.rail a{display:block;padding:12px 18px;color:#c6d2e2;text-decoration:none;font-size:14.5px;border-left:3px solid transparent}
+.rail a:hover{background:#1b2942;color:#fff}
+.rail a.on{background:var(--blue);color:#fff;font-weight:600;border-left-color:#fff}
+.rail a small{display:block;color:#8fa4c0;font-size:12px;font-weight:400;margin-top:2px}
+.rail a.on small{color:#d6e6f7}
+.rail .sep{height:1px;background:#2a3b58;margin:8px 18px}
+
+.body h2{font-size:23px;font-weight:600;margin:34px 0 6px}
+.body h2:first-child{margin-top:0}
+.body h2 .bar{display:block;width:36px;height:3px;background:var(--blue);margin-bottom:10px}
+.body p{margin:0 0 12px;max-width:66ch}
+.lede{font-size:19px;line-height:1.4;color:var(--ink)}
+
+.signals{background:var(--tint);border:1px solid #cfe0fa;padding:18px 22px;margin:6px 0 4px}
+.signals .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--chip-line);margin-bottom:10px}
+.signals ul{margin:0;padding-left:20px}
+.signals li{margin-bottom:7px}
+.signals li:last-child{margin-bottom:0}
+
+.move{border-left:3px solid var(--line);padding:0 0 20px 20px;position:relative}
+.move:last-child{padding-bottom:4px}
+.move .n{position:absolute;left:-13px;top:0;width:23px;height:23px;background:var(--blue);color:#fff;
+  font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.move h3{font-size:17px;font-weight:600;margin:0 0 6px}
+.move p{margin:0 0 8px}
+.move .dw{font-size:14px;color:var(--muted)}
+.move .dw b{color:var(--text)}
+
+.warn{border-left:3px solid #a8522c;background:#fdf6f3;padding:16px 20px;margin:6px 0}
+.warn .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#a8522c;margin-bottom:6px}
+.warn p{margin:0}
+.done{border-left:3px solid var(--blue);background:var(--panel);padding:16px 20px;margin:6px 0}
+.done .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--blue-link);margin-bottom:6px}
+.done p{margin:0}
+
+.causes{border:1px solid var(--line);padding:16px 20px;margin:10px 0}
+.causes .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.causes li{margin-bottom:5px}
+.causes ul{margin:0;padding-left:20px}
+
+/* right rail */
+.aside{position:sticky;top:72px}
+.cta{background:var(--ink);color:#c6d2e2;padding:22px}
+.cta h3{color:#fff;font-size:18px;margin-bottom:8px}
+.cta p{font-size:14px;margin:0 0 16px}
+.btn{display:block;text-align:center;font-family:var(--sans);font-size:15px;font-weight:600;
+  background:var(--blue);color:#fff;border:1px solid var(--blue);padding:12px 18px;text-decoration:none}
+.btn:hover{background:var(--blue-hover);border-color:var(--blue-hover);color:#fff}
+.res{border:1px solid var(--line);padding:16px 18px;margin-top:16px}
+.res .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.res a{display:block;font-size:14.5px;margin-bottom:8px;text-decoration:none}
+.res a:hover{text-decoration:underline}
+
+.pager{display:flex;gap:12px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+.pager a{flex:1;text-decoration:none;border:1px solid var(--line);padding:14px 16px}
+.pager a:hover{border-color:var(--blue)}
+.pager small{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.pager b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-top:3px}
+.pager .next{text-align:right}
+
+/* index page */
+.ladder{display:grid;gap:14px;margin:8px 0 0}
+.rung{border:1px solid var(--line);padding:20px 24px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:20px;align-items:start;text-decoration:none}
+.rung:hover{border-color:var(--blue);background:var(--tint)}
+.rung .num{font-family:var(--display);font-size:30px;font-weight:600;color:var(--blue);line-height:1}
+.rung h3{font-size:19px;font-weight:600;margin-bottom:5px}
+.rung p{margin:0;color:var(--text);font-size:15px;max-width:70ch}
+.rung .go{color:var(--blue-link);font-size:14px;font-weight:600;white-space:nowrap;align-self:center}
+
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:13px;color:var(--muted)}
+footer a{color:var(--muted)}
+
+@media(max-width:1000px){
+  .cols{grid-template-columns:1fr;gap:26px}
+  .rail,.aside{position:static}
+  .rail{display:flex;flex-wrap:wrap;padding:6px}
+  .rail a{border-left:0;border-bottom:3px solid transparent;padding:9px 13px}
+  .rail a small{display:none}
+  .rail .sep{display:none}
+  .masthead h1{font-size:31px}
+  .rung{grid-template-columns:40px minmax(0,1fr);gap:14px}
+  .rung .go{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap">
+  <a class="brand" href="/">Realtime<span>Data</span></a>
+  <nav><a href="/roadmap">The roadmap</a><a href="/diagnostic">Free diagnostic</a><a href="/">All work</a></nav>
+</div></header>
+<div class="rule4"><i style="background:#F25022"></i><i style="background:#7FBA00"></i><i style="background:#00A4EF"></i><i style="background:#FFB900"></i></div>
+<div class="wrap"><div class="masthead"><div class="eyebrow">The data roadmap · step 5 of 5</div><h1>Ship it</h1><p>It reaches production and stays there. It passes review, and it survives the person who built it leaving.</p></div><div class="cols"><nav class="rail"><a href="/roadmap">Start here<small>The whole ladder</small></a><div class="sep"></div><a href="/roadmap/own-it">Phase 0 · Own it<small>Progress becomes measurable.</small></a><a href="/roadmap/find-it">Phase 1 · Find it<small>Work can start without an archaeology expedition.</small></a><a href="/roadmap/agree-it">Phase 2 · Agree it<small>Numbers stop being negotiable.</small></a><a href="/roadmap/trace-it">Phase 3 · Trace it<small>The real process, exceptions included, leaves a record.</small></a><a href="/roadmap/ship-it" class="on">Phase 4 · Ship it<small>It reaches production and stays there.</small></a><div class="sep"></div><a href="/diagnostic">Find your phase<small>Free, six minutes</small></a></nav><main class="body"><div class="signals"><div class="lab">You are in this phase if</div><ul><li>A security, legal or procurement review has stalled it.</li><li>There is no written answer to where the data goes or who can see it.</li><li>If the person who built it left, it would stop.</li></ul></div><h2><span class="bar"></span>What this phase buys you</h2><p class="lede">It reaches production and stays there. It passes review, and it survives the person who built it leaving.</p><div class="done"><div class="lab">You are done when</div><p>Security and legal have signed it off against a written answer, and more than one person can keep it running.</p></div><div class="warn"><div class="lab">What skipping it costs</div><p>A demo that is permanently two weeks from production, and a rebuild proposed within eighteen months.</p></div><h2><span class="bar"></span>What you actually do</h2><p>Four moves. None of them needs a platform, and none of them is glamorous. That is the point: this is the work that gets skipped, which is why so many companies are stuck a phase earlier than they think.</p><div class="move"><span class="n">1</span><h3>Write the answer before you are asked</h3><p>Four pages: what data flows where, who can see it, how long it is kept, and what the audit trail contains. Written once, reused every time.</p><div class="dw"><b>Done when:</b> You could hand it to a reviewer without preparing anything else.</div></div><div class="move"><span class="n">2</span><h3>Decide who owns it in production</h3><p>Not who built it. Who keeps it running, and how much of their week that is. Responsibility on top of a full job is not ownership.</p><div class="dw"><b>Done when:</b> The time is in someone&#x27;s week, not on top of it.</div></div><div class="move"><span class="n">3</span><h3>Get a second pair of hands in</h3><p>A system one person can run is a system with a leaving date. Someone else has to have changed it, at least once, before you call it live.</p><div class="dw"><b>Done when:</b> Two people have deployed a change.</div></div><div class="move"><span class="n">4</span><h3>Agree what would make you turn it off</h3><p>The conditions under which it stops. Agreeing them while everyone is calm is much easier than during the incident.</p><div class="dw"><b>Done when:</b> The rule is written and both sides have read it.</div></div><h2><span class="bar"></span>The usual mistake</h2><p>Treating review as paperwork at the end. The questions are knowable in advance, and answering them late is what turns two weeks into six months.</p><div class="causes"><div class="lab">Problems that live in this phase</div><ul><li><b>It cannot get approved.</b> The thing works and cannot ship. Security, legal, procurement or a regulator wants an answer that has never been written down, about where data goes, who can see it, or how a decision is evidenced.
+</li><li><b>Nobody can keep it running.</b> It was built by a vendor or by one person, and there is no one whose job includes maintaining it. It works until the first change and then quietly stops being used.
+</li></ul></div><div class="pager"><a href="/roadmap/trace-it"><small>Previous</small><b>Phase 3 · Trace it</b></a><a class="next" href="/diagnostic"><small>Last phase</small><b>Find out where you actually are</b></a></div></main><div class="aside"><div class="cta"><h3>Which phase are you in?</h3><p>Reading a phase and recognising yourself is not the same as being sure. The diagnostic asks the questions that tell the phases apart.</p><a class="btn" href="/diagnostic">Get my roadmap position</a></div><div class="res"><div class="lab">Relevant resources</div><a href="/diagnostic">The readiness diagnostic</a><a href="/roadmap">All five phases</a><a href="/#contact">Talk to us about execution</a></div></div></div></div>
+<footer><div class="wrap">
+  Realtime Data Solutions · Barcelona ·
+  <a href="/roadmap">The roadmap</a> ·
+  <a href="/diagnostic">Free diagnostic</a> ·
+  <a href="/#contact">Contact</a>
+</div></footer>
+</body></html>

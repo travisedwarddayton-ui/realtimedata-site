@@ -200,7 +200,7 @@
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="/">Realtime<span>Data</span></a>
-    <nav><a href="/">All work</a></nav>
+    <nav><a href="/roadmap" style="margin-right:18px">The roadmap</a><a href="/">All work</a></nav>
   </div>
 </header>
 
@@ -456,14 +456,18 @@
     var h = '<div class="road"><h3>Where you are on the roadmap</h3>';
     h += '<p class="sub">These five phases are the same for every company. The order is a ' +
          'property of the work, not of your business: each phase is what makes the next one ' +
-         'hold. What is specific to you is which phase you are in.</p>';
+         'hold. What is specific to you is which phase you are in. ' +
+         '<a href="/roadmap">Read the whole roadmap</a>, or open any phase below.</p>';
     if (r.headline) h += '<div class="headline">' + esc(r.headline) + "</div>";
     r.phases.forEach(function (p) {
       var label = p.status === "cleared" ? "Behind you"
                 : p.status === "current" ? "You are here" : "Ahead";
       h += '<div class="ph ' + esc(p.status) + '"><span class="dot"></span>';
       h += '<div class="status">' + label + "</div>";
-      h += "<h4>" + esc(p.name) + "</h4>";
+      h += p.slug
+        ? '<h4><a style="text-decoration:none" href="/roadmap/' + esc(p.slug) + '">' +
+          esc(p.name) + " &rsaquo;</a></h4>"
+        : "<h4>" + esc(p.name) + "</h4>";
       h += "<p>" + esc(p.becomes_possible) + "</p>";
       h += '<div class="meta"><b>Done when:</b> ' + esc(p.exit_condition) + "</div>";
       if (p.status !== "cleared") {
