@@ -150,6 +150,37 @@
   .spin{display:inline-block;width:13px;height:13px;border:2px solid #cfe0fa;border-top-color:var(--blue);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
   @keyframes sp{to{transform:rotate(360deg)}}
 
+
+  /* ---------- roadmap ---------- */
+  .road{margin:28px 0}
+  .road h3{font-size:17px;font-weight:600;margin-bottom:6px}
+  .road p.sub{font-size:13.5px;color:var(--muted);margin:0 0 18px;max-width:66ch}
+  .ph{border-left:3px solid var(--line);padding:0 0 22px 20px;position:relative}
+  .ph:last-child{padding-bottom:0}
+  .ph.current{border-left-color:var(--blue)}
+  .ph.cleared{border-left-color:#cfe0fa}
+  .ph .dot{position:absolute;left:-7px;top:3px;width:11px;height:11px;background:var(--line);border:2px solid #fff}
+  .ph.current .dot{background:var(--blue);width:15px;height:15px;left:-9px}
+  .ph.cleared .dot{background:#cfe0fa}
+  .ph .status{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .ph.current .status{color:var(--blue-link)}
+  .ph h4{font-family:var(--display);font-size:17px;font-weight:600;color:var(--ink);margin:2px 0 6px;letter-spacing:-.02em}
+  .ph.current h4{color:var(--blue-link)}
+  .ph p{margin:0 0 8px;max-width:62ch;font-size:15px}
+  .ph .meta{font-size:13px;color:var(--muted);margin:0 0 6px;max-width:64ch}
+  .ph .meta b{color:var(--text)}
+  .ph .yours{background:var(--tint);border:1px solid #cfe0fa;padding:12px 15px;margin-top:10px;font-size:14.5px;max-width:64ch}
+  .ph .yours b{color:var(--ink)}
+  .road .headline{
+    font-family:var(--display);font-size:21px;line-height:1.35;color:var(--ink);font-weight:600;
+    border-left:3px solid var(--blue);padding-left:16px;margin:0 0 16px;max-width:52ch;letter-spacing:-.02em
+  }
+
+  /* ---------- download ---------- */
+  .grab{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 4px}
+  .grab .hint{font-size:13px;color:var(--muted);max-width:44ch}
+  a.btn{text-decoration:none;display:inline-block}
+
   footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--muted)}
   footer a{color:var(--muted)}
 
@@ -419,6 +450,40 @@
     return s + "</svg>";
   }
 
+
+  function roadmap(r) {
+    if (!r || !r.phases || !r.phases.length) return "";
+    var h = '<div class="road"><h3>Where you are on the roadmap</h3>';
+    h += '<p class="sub">These five phases are the same for every company. The order is a ' +
+         'property of the work, not of your business: each phase is what makes the next one ' +
+         'hold. What is specific to you is which phase you are in.</p>';
+    if (r.headline) h += '<div class="headline">' + esc(r.headline) + "</div>";
+    r.phases.forEach(function (p) {
+      var label = p.status === "cleared" ? "Behind you"
+                : p.status === "current" ? "You are here" : "Ahead";
+      h += '<div class="ph ' + esc(p.status) + '"><span class="dot"></span>';
+      h += '<div class="status">' + label + "</div>";
+      h += "<h4>" + esc(p.name) + "</h4>";
+      h += "<p>" + esc(p.becomes_possible) + "</p>";
+      h += '<div class="meta"><b>Done when:</b> ' + esc(p.exit_condition) + "</div>";
+      if (p.status !== "cleared") {
+        h += '<div class="meta"><b>Skipping it costs:</b> ' + esc(p.skipping_costs) + "</div>";
+      }
+      if (p.causes && p.causes.length) {
+        h += '<div class="yours"><b>Showing in your answers:</b> ' +
+             p.causes.map(function (c) {
+               return esc(c.name) + " (" + Math.round(c.probability * 100) + "%)";
+             }).join("; ");
+        if (p.causes[0].first_move) {
+          h += "<br><b>Start with:</b> " + esc(p.causes[0].first_move);
+        }
+        h += "</div>";
+      }
+      h += "</div>";
+    });
+    return h + "</div>";
+  }
+
   function renderVerdict(d) {
     hide(el("interview"));
     var v = d.verdict, p = v.primary, co = v.co_travelling, c = v.cost_value;
@@ -438,6 +503,14 @@
            "%. Problems rarely arrive alone, and these two usually share a root.</p>";
     }
     h += "</div>";
+
+    h += '<div class="grab">' +
+         '<a class="btn" href="' + API + "/report/" + encodeURIComponent(sessionId) +
+         '.pdf">Download the full report</a>' +
+         '<span class="hint">A four page PDF with the roadmap, the arithmetic and every ' +
+         'answer you gave. Made to be forwarded.</span></div>';
+
+    h += roadmap(v.roadmap);
 
     h += '<div class="move"><div class="kicker">The first move</div><p>' +
          esc(p.first_move) + "</p></div>";
@@ -477,7 +550,9 @@
          "<p>A three week fixed fee assessment that tests this against your real systems, " +
          "data and documents, and ends in a ninety day plan you own whether or not we carry on. " +
          "If it turns out we are wrong about the cause, you will find that out in week one.</p>" +
-         '<a class="btn" href="/#contact">Talk to us about the assessment</a></div>';
+         '<a class="btn" href="/#contact">Talk to us about the assessment</a> ' +
+         '<a class="btn ghost" style="margin-left:10px;background:transparent;color:#fff;border-color:#4a6382" href="' +
+         API + "/report/" + encodeURIComponent(sessionId) + '.pdf">Download the PDF</a></div>';
 
     var r = el("result");
     r.innerHTML = h;
