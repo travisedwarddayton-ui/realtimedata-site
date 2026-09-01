@@ -536,11 +536,22 @@
          ". This is a hypothesis built from what you told us about yourselves, which is the " +
          "least reliable kind of evidence there is. Confirming it means looking at the actual systems.</p>";
 
-    h += '<div class="cta"><h3>The next step, if you want it confirmed</h3>' +
+    var handoff = "/?from=diagnostic" +
+      "&ref=" + encodeURIComponent(d.reference || "") +
+      "&cause=" + encodeURIComponent(p.name) +
+      "&pct=" + pct +
+      "&phase=" + encodeURIComponent((v.roadmap && v.roadmap.current_name) || "") +
+      "&sid=" + encodeURIComponent(sessionId) +
+      "#contact";
+
+    h += '<div class="cta"><h3>Commission the next build</h3>' +
          "<p>A three week fixed fee assessment that tests this against your real systems, " +
          "data and documents, and ends in a ninety day plan you own whether or not we carry on. " +
          "If it turns out we are wrong about the cause, you will find that out in week one.</p>" +
-         '<a class="btn" href="/#contact">Talk to us about the assessment</a> ' +
+         "<p style=\"font-size:14px;color:#9db2cc\">The enquiry arrives written for you. " +
+         "Everything you just told us is carried over, so the only thing left to add is an " +
+         "address to answer to.</p>" +
+         '<a class="btn" href="' + handoff + '">Commission it</a> ' +
          '<a class="btn ghost" style="margin-left:10px;background:transparent;color:#fff;border-color:#4a6382" href="' +
          API + "/report/" + encodeURIComponent(sessionId) + '.pdf">Download the PDF</a></div>';
 
