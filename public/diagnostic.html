@@ -328,18 +328,56 @@
     el("free").value = "";
   }
 
+  // Average advance width of the Segoe stack at 11.5px, used only to decide
+  // where to break a line. SVG cannot wrap text, so this is done by hand.
+  var CHAR_W = 5.7;
+
+  function wrapText(text, maxChars, maxLines) {
+    var words = String(text || "").split(/\s+/), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var next = cur ? cur + " " + words[i] : words[i];
+      if (next.length <= maxChars || !cur) { cur = next; continue; }
+      lines.push(cur);
+      cur = words[i];
+      if (lines.length === maxLines) { cur = ""; break; }
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    // Trim only if the name genuinely does not fit in the lines allowed.
+    var shown = lines.join(" ").replace(/…$/, "");
+    if (shown.length < String(text).replace(/\s+/g, " ").length) {
+      lines[lines.length - 1] = lines[lines.length - 1].slice(0, maxChars - 1) + "…";
+    }
+    return lines;
+  }
+
   function quadrant(causes, primaryId) {
-    // Left margin fits "DOWNSTREAM" at 10.5px with 1.2 letter spacing; the
-    // height fits four causes in one cell without spilling past its border.
-    var W = 560, H = 380, mx = 116, my = 36;
+    // Left margin fits "DOWNSTREAM" at 10.5px with 1.2 letter spacing.
+    var W = 620, mx = 116, my = 36;
+    var cw = (W - mx) / 2;
+    // Cell height is measured from the content rather than assumed, so a
+    // catalogue with short names does not leave half the box empty and one
+    // with long names does not clip.
+    var maxChars = Math.floor((cw - 42) / CHAR_W);
+    var tallest = 0;
+    ["upstream", "downstream"].forEach(function (L) {
+      ["organisational", "technical"].forEach(function (D) {
+        var need = 22;
+        causes.filter(function (h) { return h.layer === L && h.domain === D; })
+              .slice(0, 4).forEach(function (h) {
+          need += wrapText(h.name, maxChars, 2).length * 14 + 16;
+        });
+        tallest = Math.max(tallest, need);
+      });
+    });
+    var ch = Math.max(96, tallest + 8);
+    var H = my + ch * 2;
     var cells = [
       { layer: "upstream", domain: "organisational", x: 0, y: 0 },
       { layer: "upstream", domain: "technical", x: 1, y: 0 },
       { layer: "downstream", domain: "organisational", x: 0, y: 1 },
       { layer: "downstream", domain: "technical", x: 1, y: 1 }
     ];
-    var cw = (W - mx) / 2, ch = (H - my) / 2;
-    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="min-width:520px" ' +
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="min-width:560px" ' +
             'role="img" aria-label="Causes plotted by whether they are upstream or downstream, organisational or technical">';
     s += '<text x="' + (mx + cw / 2) + '" y="16" text-anchor="middle" font-size="10.5" font-weight="600" ' +
          'letter-spacing="1.2" fill="#616161">ORGANISATIONAL</text>';
@@ -360,18 +398,22 @@
       s += '<rect x="' + x + '" y="' + y + '" width="' + cw + '" height="' + ch + '" fill="' +
            (hot ? "#eff6fb" : "#fff") + '" stroke="' + (hot ? "#0078d4" : "#e3e3e3") +
            '" stroke-width="' + (hot ? 2 : 1) + '"/>';
-      here.slice(0, 4).forEach(function (h, i) {
+      // Cause names wrap rather than truncate; maxChars came from the cell width.
+      var ty = y + 22;
+      here.slice(0, 4).forEach(function (h) {
         var isP = h.id === primaryId;
-        var ty = y + 22 + i * 30;
+        var lines = wrapText(h.name, maxChars, 2);
         var r = 3 + Math.round(h.probability * 9);
         s += '<circle cx="' + (x + 16) + '" cy="' + (ty - 4) + '" r="' + r + '" fill="' +
              (isP ? "#0078d4" : "#c8c6c4") + '"/>';
-        var name = h.name.length > 26 ? h.name.slice(0, 25) + "…" : h.name;
-        s += '<text x="' + (x + 32) + '" y="' + ty + '" font-size="11.5" fill="' +
-             (isP ? "#0e1726" : "#616161") + '" font-weight="' + (isP ? 600 : 400) + '">' +
-             esc(name) + '</text>';
-        s += '<text x="' + (x + 32) + '" y="' + (ty + 13) + '" font-size="10" fill="#9a9a9a">' +
-             Math.round(h.probability * 100) + '%</text>';
+        lines.forEach(function (ln, li) {
+          s += '<text x="' + (x + 32) + '" y="' + (ty + li * 14) + '" font-size="11.5" fill="' +
+               (isP ? "#0e1726" : "#616161") + '" font-weight="' + (isP ? 600 : 400) + '">' +
+               esc(ln) + '</text>';
+        });
+        s += '<text x="' + (x + 32) + '" y="' + (ty + lines.length * 14) +
+             '" font-size="10" fill="#9a9a9a">' + Math.round(h.probability * 100) + '%</text>';
+        ty += lines.length * 14 + 16;
       });
     });
     return s + "</svg>";
