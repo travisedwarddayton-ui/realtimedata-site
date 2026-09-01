@@ -28,13 +28,23 @@ enquiry.
 
 ## The decisions Travis made, so they are not relitigated
 
-1. **H1 is the positioning already on file**, `job-search/fractional_cto_profile.md`
-   section "The positioning", set 2026-08-03 and not diluted since:
-   *AI that clears an auditor*. Two alternatives were offered and declined: a
-   Hormozi style qualifying question, and the narrower life sciences validation
-   sentence from `PRODUCTISATION_STRATEGY_2026-08-27.md`. The narrow one was
-   declined because it turns away CAO, Molist, Beta and every non regulated
-   visitor the catalogue attracts.
+1. **H1 is the outcome, not the gate.** The hero shipped first as *AI that clears
+   an auditor*, the wedge on file in `job-search/fractional_cto_profile.md` since
+   2026-08-03, and Travis replaced it the same day, in his own words: "AI that
+   reaches production. A five-phase system for companies whose AI works in a demo
+   and dies before it goes live. Twenty-seven production systems shipped, most of
+   them where shipping is hardest. NOT 'AI that clears an auditor'."
+
+   The auditor line names the gate that stops you. The production line names what
+   the buyer wanted in the first place, and it is the same promise the five phase
+   roadmap and the diagnostic already make, so the hero, the free block and the
+   call to action now say one thing instead of three. The regimes are not gone,
+   they carry the About section, which is where a proof list belongs.
+
+   Also offered and declined at the same time: a Hormozi style qualifying question,
+   and the narrower life sciences validation sentence from
+   `PRODUCTISATION_STRATEGY_2026-08-27.md`, which turns away CAO, Molist, Beta and
+   every non regulated visitor the catalogue attracts.
 2. **Free ladder only, then apply.** The roadmap, the diagnostic and the
    requirements interview are on the page. No price appears anywhere, and the
    paid ladder is not named. The 12,000 assessment already circulates in four
@@ -49,6 +59,9 @@ enquiry.
 | The requirements interview, which sat inside the hero | The free block on the apex, `#ask` |
 | Audience segmented control, Education and Operations | Deleted. It drove the carousel, which is no longer on the page |
 | Nav: four product anchors | Nav: Free diagnostic, The roadmap, The work, How I build, About, Questions |
+
+The build count is written **twenty-seven** everywhere on the site. Compound
+hyphens are allowed under the no dashes rule; em dashes and bars are not.
 
 ## Things that will bite the next person
 
