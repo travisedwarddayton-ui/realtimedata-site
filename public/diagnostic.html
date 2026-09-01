@@ -338,10 +338,9 @@
       box.appendChild(b);
     });
 
-    el("why").innerHTML = q.kind === "valuation"
-      ? "This one feeds the cost estimate, not the diagnosis."
-      : "Expected information gain <code>" + (d.expected_gain || 0).toFixed(3) +
-        "</code> bits. Of everything we could ask next, this separates the possible causes most.";
+    el("why").textContent = q.kind === "valuation"
+      ? "This one feeds the cost estimate."
+      : "Each answer changes what we ask next, which is why this is short.";
     el("free").value = "";
   }
 
