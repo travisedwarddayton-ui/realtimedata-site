@@ -1,0 +1,129 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0078d4;--blue-link:#0067b8;--ink:#0e1726;--text:#262626;--muted:#616161;--teal:#3ec3c9;--tint:#eff6fb;--line:#e3e3e3;--panel:#f5f5f5;
+--shadow:0 1.6px 3.6px rgba(0,0,0,.08),0 .3px .9px rgba(0,0,0,.06);--shadow-hi:0 6.4px 14.4px rgba(0,0,0,.11),0 1.2px 3.6px rgba(0,0,0,.07);
+--sans:"Segoe UI Variable Text","Segoe UI","Open Sans",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{width:1200px;height:900px;font-family:var(--sans);color:var(--text);position:relative;overflow:hidden}
+.page{position:absolute;inset:0;padding:40px 56px 0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px}
+.brand .word{font-size:22px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.brand .word b{font-weight:400}
+.top .where{font-size:15px;color:var(--muted)}
+.top .where span{color:#b3b3b3;margin:0 8px}
+.hero{display:grid;grid-template-columns:430px 1fr;gap:40px;align-items:center;margin-top:26px}
+h1{font-size:40px;line-height:1.12;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+h1 em{font-style:normal;color:var(--blue)}
+.hero p{margin-top:14px;font-size:16.5px;line-height:1.45;color:var(--text)}
+.hero .chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;font-weight:600;color:#2a446f;background:#e6effd;border-radius:999px;padding:5px 11px}
+.flow{background:var(--tint);border-radius:8px;padding:18px 20px 14px;box-shadow:var(--shadow)}
+.flow .cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.flow .cap b{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.02em;text-transform:uppercase}
+.flow .cap span{font-size:12.5px;color:var(--muted)}
+.flow svg{width:100%;display:block}
+.sec{margin-top:26px}
+.sec h2{font-size:17px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:10px}
+.sec h2::before{content:"";width:4px;height:18px;background:var(--blue);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 14px 13px;box-shadow:var(--shadow);min-height:118px}
+.tile .ic{width:26px;height:26px;color:var(--blue);margin-bottom:8px}
+.tile .ic svg{width:26px;height:26px}
+.tile h3{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.tile p{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:5px}
+.tile.cta{background:var(--blue);border-color:var(--blue)}
+.tile.cta .ic,.tile.cta h3{color:#fff}.tile.cta p{color:#dbe9f7}
+.foot{position:absolute;left:0;right:0;bottom:0;height:8px;background:var(--blue-link)}
+.foot2{position:absolute;left:56px;right:56px;bottom:20px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+</style></head><body><div class="page">
+<div class="top">
+  <div class="brand"><svg viewBox="0 0 32 32"><g fill="#0078d4"><rect x="2" y="18" width="5" height="11" rx="1.2"/><rect x="10" y="11" width="5" height="18" rx="1.2"/><rect x="18" y="4" width="5" height="25" rx="1.2"/></g><circle cx="28" cy="7" r="3.4" fill="#3ec3c9"/></svg><span class="word">Realtime<b> Data</b></span></div>
+  <div class="where">AI consultancy<span>·</span>Barcelona<span>·</span>Alanya<span>·</span>Remote across the EU</div>
+</div>
+
+<div class="hero">
+  <div>
+    <h1>Trustworthy, grounded AI that <em>runs your operations.</em></h1>
+    <p>Agentic workflows that find the data, cite the source, and stop to ask a person when they are not certain. Every step leaves a record an auditor can read.</p>
+    <div class="chips"><span class="chip">Cites its sources</span><span class="chip">Refuses to invent</span><span class="chip">Runs inside your perimeter</span><span class="chip">Twenty seven systems in production</span></div>
+  </div>
+  <div class="flow">
+    <div class="cap"><b>How an agentic workflow runs</b><span>enquiry, document or booking in · action out</span></div>
+    <svg viewBox="0 0 640 250" font-family="Open Sans, Segoe UI, Arial, sans-serif">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0078d4"/></marker>
+        <marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8886"/></marker>
+        <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".10"/></filter>
+      </defs>
+      <!-- inputs -->
+      <g font-size="11.5" fill="#262626">
+        <rect x="8" y="22" width="92" height="30" rx="6" fill="#fff" stroke="#e3e3e3" filter="url(#sh)"/><text x="54" y="41" text-anchor="middle">Enquiry</text>
+        <rect x="8" y="62" width="92" height="30" rx="6" fill="#fff" stroke="#e3e3e3" filter="url(#sh)"/><text x="54" y="81" text-anchor="middle">Document</text>
+        <rect x="8" y="102" width="92" height="30" rx="6" fill="#fff" stroke="#e3e3e3" filter="url(#sh)"/><text x="54" y="121" text-anchor="middle">Booking</text>
+      </g>
+      <path d="M100 37 H118 V77 H136" fill="none" stroke="#0078d4" stroke-width="1.6"/>
+      <path d="M100 77 H136" fill="none" stroke="#0078d4" stroke-width="1.6" marker-end="url(#ar)"/>
+      <path d="M100 117 H118 V77" fill="none" stroke="#0078d4" stroke-width="1.6"/>
+      <!-- agent steps -->
+      <g font-size="12" font-weight="600" fill="#fff">
+        <rect x="138" y="59" width="104" height="36" rx="7" fill="#0078d4" filter="url(#sh)"/><text x="190" y="81" text-anchor="middle">Find the data</text>
+        <rect x="266" y="59" width="104" height="36" rx="7" fill="#0078d4" filter="url(#sh)"/><text x="318" y="81" text-anchor="middle">Check meaning</text>
+        <rect x="392" y="59" width="100" height="36" rx="7" fill="#0078d4" filter="url(#sh)"/><text x="442" y="81" text-anchor="middle">Cite the source</text>
+      </g>
+      <path d="M242 77 H264" fill="none" stroke="#0078d4" stroke-width="1.6" marker-end="url(#ar)"/>
+      <path d="M370 77 H390" fill="none" stroke="#0078d4" stroke-width="1.6" marker-end="url(#ar)"/>
+      <!-- gate -->
+      <g transform="translate(556 77)">
+        <path d="M0 -34 L58 0 L0 34 L-58 0 z" fill="#fff" stroke="#3ec3c9" stroke-width="2" filter="url(#sh)"/>
+        <text x="0" y="-3" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0e1726">Grounded</text>
+        <text x="0" y="11" text-anchor="middle" font-size="11" fill="#616161">and certain?</text>
+      </g>
+      
+      <!-- yes branch: down to act -->
+      <path d="M556 111 V150" fill="none" stroke="#0078d4" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="563" y="135" font-size="11" font-weight="600" fill="#0078d4">yes</text>
+      <g font-size="12" font-weight="600" fill="#0e1726">
+        <rect x="480" y="152" width="152" height="36" rx="7" fill="#fff" stroke="#0078d4" stroke-width="1.6" filter="url(#sh)"/><text x="556" y="174" text-anchor="middle">Act: reply, book, report</text>
+      </g>
+      <!-- no branch: to a person -->
+      <path d="M614 77 H634 V208 H420" fill="none" stroke="#8a8886" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arg)"/>
+      <text x="618" y="70" font-size="11" font-weight="600" fill="#616161">no</text>
+      <g font-size="12" font-weight="600" fill="#0e1726">
+        <rect x="266" y="190" width="152" height="36" rx="7" fill="#fff" stroke="#8a8886" stroke-width="1.4" filter="url(#sh)"/><text x="342" y="212" text-anchor="middle">Stop and ask a person</text>
+      </g>
+      <!-- evidence trail -->
+      <rect x="8" y="152" width="234" height="74" rx="7" fill="#fff" stroke="#e3e3e3" filter="url(#sh)"/>
+      <text x="22" y="172" font-size="11.5" font-weight="600" fill="#0e1726">Evidence trail, every step</text>
+      <g font-size="10.5" fill="#616161">
+        <text x="22" y="190">source · definition used · confidence</text>
+        <text x="22" y="205">who approved · time · outcome</text>
+        <text x="22" y="220">kept inside your perimeter</text>
+      </g>
+      <path d="M190 95 V150" fill="none" stroke="#3ec3c9" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M318 95 V115 H200 V150" fill="none" stroke="#3ec3c9" stroke-width="1.4" stroke-dasharray="3 3"/>
+      <path d="M442 95 V125 H210 V150" fill="none" stroke="#3ec3c9" stroke-width="1.4" stroke-dasharray="3 3"/>
+    </svg>
+  </div>
+</div>
+
+<div class="sec">
+  <h2>Services, from Barcelona and Alanya</h2>
+  <div class="grid">
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4" fill="currentColor"/></svg></div><h3>AI readiness diagnostic and data roadmap</h3><p>Fourteen questions, six minutes, free. Names why your AI is not paying off and what to fix first.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></div><h3>AI audit and consultation</h3><p>Where the hours leak and the three places AI pays off first. Free for businesses in Alanya.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></div><h3>Requirements and specification</h3><p>A written brief a build can be checked against, before anything is built.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7 11l3-4M7 13l3 4M14 7l3 4M14 17l3-4"/></svg></div><h3>Production AI systems</h3><p>Agentic systems that run real operations, cite sources, and stop to ask when uncertain.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></svg></div><h3>Data governance and data platforms</h3><p>Someone owns each dataset, definitions are agreed, and the real process leaves a record. GDPR built in.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>AI governance and audit readiness</h3><p>Systems that can show a regulator or an auditor why they answered the way they did.</p></div>
+    <div class="tile"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></div><h3>Fractional data and AI leadership</h3><p>An architect on retainer for part of the week. CTO level data and AI decisions without the full time seat.</p></div>
+    <div class="tile cta"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><h3>Start free</h3><p>Take the six minute diagnostic at realtimedata.ai, or write in English or Russian. Every engagement is scoped in writing after it.</p></div>
+  </div>
+</div>
+</div>
+<div class="foot2"><span>realtimedata.ai</span><span>Castelldefels, Barcelona · Oba, Alanya · Remote across the EU</span></div>
+<div class="foot"></div>
+</body></html>
