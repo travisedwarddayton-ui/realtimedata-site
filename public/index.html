@@ -588,6 +588,9 @@
   .board ul{margin:0;padding-left:16px}
   .board li.none{list-style:none;margin-left:-16px;color:var(--muted)}
   .board .heard q{color:var(--muted);font-style:italic}
+  .gather p{margin:0 0 8px;font-size:13.5px;color:var(--text)}
+  .meter{display:block;height:6px;background:#e9eef5;border-radius:3px;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--blue);transition:width .3s ease}
   .options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
   .convo-count{font-size:12px;color:var(--muted)}
   .verdict{border:1px solid var(--blue);padding:18px 20px;margin-top:14px;background:var(--tint)}
@@ -869,7 +872,7 @@
           <div class="body">
             <span class="n">Live on this page</span>
             <h3 class="h-card">The diagnosis conversation</h3>
-            <p>Describe what is not working with your data or your AI, in your own words. It keeps eight competing explanations in view, records only what your words support, asks the one question that separates them most, and shows you the evidence against its own conclusion.</p>
+            <p>Describe what is not working with your data or your AI, in your own words. It records only what your words support, asks the one question that separates eight competing explanations most, and names none of them until there is enough evidence. Then it shows you the evidence against its own conclusion.</p>
             <div class="acts">
               <a class="btn btn-primary btn-sm" href="#ask">Start the conversation</a>
             </div>
@@ -894,7 +897,7 @@
           <button class="chip">Legal and security stopped our pilot</button>
           <button class="chip">The person who built it left and it stopped working</button>
         </div>
-        <p class="fineprint" id="askFine">Eight competing explanations, one conversation. It records only what your words support, asks the question that separates the explanations most, and shows the evidence against its own conclusion. Fourteen questions at most. Nothing you type is stored, only the readings.</p>
+        <p class="fineprint" id="askFine">One conversation, eight competing explanations held back until there is enough evidence. It records only what your words support, asks the question that separates the explanations most, and shows the evidence against its own conclusion. Fourteen questions at most. Nothing you type is stored, only the readings.</p>
 
         <section class="convo" id="convo" hidden aria-label="Diagnosis conversation">
           <div class="convo-head">
@@ -903,13 +906,20 @@
           </div>
           <div class="ach">
             <div class="thread" id="thread" aria-live="polite" aria-atomic="false"></div>
-            <aside class="board" id="board" aria-label="Competing hypotheses">
-              <div class="lab">Competing explanations</div>
-              <ol class="hyps" id="hyps"></ol>
-              <div class="lab">Argues against the leader</div>
-              <ul class="against" id="against"><li class="none">Nothing yet</li></ul>
-              <div class="lab">Would change the conclusion</div>
-              <ul class="would" id="would"><li class="none">Nothing yet</li></ul>
+            <aside class="board" id="board" aria-label="Evidence and competing hypotheses">
+              <div class="gather" id="gather">
+                <div class="lab">Gathering evidence</div>
+                <p id="gatherNote">No explanation is shown until there is enough to go on.</p>
+                <span class="meter" id="meter"><i style="width:0%"></i></span>
+              </div>
+              <div id="explain" hidden>
+                <div class="lab">Competing explanations</div>
+                <ol class="hyps" id="hyps"></ol>
+                <div class="lab">Argues against the leader</div>
+                <ul class="against" id="against"><li class="none">Nothing yet</li></ul>
+                <div class="lab">Would change the conclusion</div>
+                <ul class="would" id="would"><li class="none">Nothing yet</li></ul>
+              </div>
               <div class="lab">Heard so far</div>
               <ul class="heard" id="heard"><li class="none">Nothing yet</li></ul>
             </aside>
@@ -1324,6 +1334,7 @@
   var convoForm = $('convoForm'), convoAsk = $('convoAsk'), convoSend = $('convoSend');
   var note = $('convoNote'), options = $('options'), verdictOut = $('verdictOut');
   var hyps = $('hyps'), against = $('against'), would = $('would'), heard = $('heard');
+  var gather = $('gather'), gatherNote = $('gatherNote'), meter = $('meter'), explain = $('explain');
   if (!askForm || !convo) return;
 
   var sessionId = null, seq = 0, busy = false, finished = false, budget = 14;
@@ -1348,6 +1359,12 @@
         + '<span class="pc">' + pct(h.probability) + arrow + '</span>';
       hyps.appendChild(li);
     });
+  }
+  function renderGathering(ev){
+    var have = ev.readings || 0, need = ev.needed || 6;
+    gather.hidden = false; explain.hidden = true;
+    gatherNote.textContent = have + ' of at least ' + need + ' readings before any explanation is shown.';
+    meter.querySelector('i').style.width = Math.min(100, Math.round(100 * have / need)) + '%';
   }
   function renderList(el, items, fmt){
     el.innerHTML = '';
@@ -1404,7 +1421,7 @@
       var j = await r.json();
       sessionId = j.session_id; budget = j.budget || 14; seq = 0;
       convo.hidden = false; askForm.hidden = true; chips.hidden = true; askFine.hidden = true;
-      renderHyps(j.hypotheses || [], (j.hypotheses || [{}])[0].id);
+      renderGathering({readings: 0, needed: j.needed || 6});
       bubble('rd', j.opener);
       renderOptions(j.question);
       busy = false;
@@ -1436,9 +1453,13 @@
           var ev; try { ev = JSON.parse(line.slice(6)); } catch (e){ continue; }
           if (ev.type === 'evidence'){ heardItems.push(ev); renderHeard(); }
           else if (ev.type === 'hypotheses'){
-            renderHyps(ev.ranked || [], ev.leader);
-            renderList(against, ev.against_leader, function(a){ return esc(a.label); });
-            renderList(would, ev.would_change, function(w){ return esc(w.prompt); });
+            if (!ev.ready){ renderGathering(ev); }
+            else {
+              gather.hidden = true; explain.hidden = false;
+              renderHyps(ev.ranked || [], ev.leader);
+              renderList(against, ev.against_leader, function(a){ return esc(a.label); });
+              renderList(would, ev.would_change, function(w){ return esc(w.prompt); });
+            }
           }
           else if (ev.type === 'question'){ renderOptions(ev); count.textContent = 'Question ' + (ev.asked + 1) + ' of at most ' + (ev.budget || budget); }
           else if (ev.type === 'reply'){ bubble('rd', ev.text); }
