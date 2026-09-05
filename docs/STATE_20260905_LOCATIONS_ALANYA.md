@@ -101,8 +101,14 @@ apex and /roadmap before any edit).
   for 9 months. ⚠️ The lease's use clause reads "Для проживания (без
   использования в коммерческих целях)": residential, no commercial use. Travis:
   "its okay. i work remotely from there", so it is where he works remotely,
-  not a commercial premises, and the full address stays published. Barcelona stays city level:
-  no Barcelona address exists on the box.
+  not a commercial premises, and the full address stays published. Barcelona address (Travis: "my bcn address is
+  found in my protonmail pg de la marina 132"): read via Bridge IMAP from the
+  lease thread "DLL 180/26 draft Contrat Marina 132 2do 1ra" (Sent, 28 Apr 2026,
+  to dulmar@dulmar.es) and the agency notices naming "PASEO MARINA 132,
+  CASTELLDEFELS, BARCELONA (08860)": Passeig de la Marina 132, 2º 1ª, 08860
+  Castelldefels, Barcelona. OpenStreetMap resolves the house number at
+  41.2677, 1.9769. Castelldefels, not Barcelona city; the card keeps the
+  "Barcelona" name and shows the town in the address.
 - The Russian page says enquiries in Russian are welcome and the schema lists
   `availableLanguage: ru, en`. Nothing on the box says whether Travis reads
   Russian; the pages avoid claiming spoken Russian meetings.
