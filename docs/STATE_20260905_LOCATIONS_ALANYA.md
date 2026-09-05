@@ -114,3 +114,29 @@ apex and /roadmap before any edit).
   Russian; the pages avoid claiming spoken Russian meetings.
 - Phone +34 695 651 093 is the public consulting number from
   `reference_travis_contact`, used for both offices and the WhatsApp links.
+
+## Later the same day (all live)
+
+- Portrait on /alanya is the homepage circle (300px, 168px on phones).
+- Citations removed from /alanya at Travis's request ("remove the citations"); the
+  figures stay, one attribution line remains, the research file keeps every source.
+  ⚠️ The first attempt used a global " ." tidy that ate the space in every CSS
+  descendant selector; the page was rebuilt from the pre-citation version.
+- "What an office changes" removed from /locations (Travis: adds no value).
+- Hormozi audit: `docs/AUDIT_HORMOZI_2026-09-05.md`.
+- WhatsApp: the homepage floating button and a green icon button now on /locations
+  and /alanya. Instagram `@real_time_data_solutions` (found in Instagram security
+  mail to his Gmail, profile verified live) in the follow row, footers and schema.
+- Indexability: the catch-all rewrite now covers only `/v/**`; unknown paths are
+  real 404s (`public/404.html`, noindex); `index.consultancy.bak.html` no longer
+  deploys; /partners in the sitemap; og:image card `public/img/og-realtimedata.png`
+  on the main pages; Organization + Person + WebSite JSON-LD on the homepage.
+  The 334 `/colleges/*` pages stay out of the sitemap and unlinked (orphans by
+  design, near-duplicate partner landing pages).
+- Sector images on /alanya now match the industries (round 2 credits in
+  `docs/alanya/CREDITS_round2.md`): Kemal Bay resort at Konaklı, Mahmutlar towers,
+  banana plantation at Syedra, Obaköy market, and, labelled as such, the Anadolu
+  private hospital in Side because no Alanya clinic exists under a free licence.
+- Traffic: Cloudflare has nothing on the apex. Our beacon, 2 to 5 Sep: 24 views
+  from 2 people, 23 of them one Spanish DuckDuckGo phone (almost certainly Travis),
+  no /v/ landings yet. Not enough to inform anything.
