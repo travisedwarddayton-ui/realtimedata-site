@@ -15,14 +15,10 @@ Google's instruction (Ads > Goals > Conversions > Google tag > Install manually,
 immediately after the <head> element. Don't add more than one Google tag to each
 page."
 
-What differs from the snippet Google hands out: a Consent Mode v2 default that
-denies cookies for visitors in the EEA, the UK and Switzerland, called before the
-tag loads, which is the order Google's own guide requires. The site has no cookie
-banner, so without that default the tag would set advertising cookies on Spanish
-and EU visitors with no consent. With it, the tag still fires cookieless pings and
-Google models the conversions. Visitors elsewhere get the tag as Google ships it.
-Drop the region list from CONSENT_REGIONS to apply the denial everywhere, or empty
-the block to remove it, then re-run --install.
+The block is Google's snippet verbatim (Travis re-pasted it 2026-09-05 after a
+Consent Mode variant was proposed; the verbatim form is his decision). The site
+has no cookie banner, so the tag sets advertising cookies on every visitor,
+EU included; a consent default or a banner is a separate, later change.
 
 The roadmap generator in ai-readiness-diagnostic calls --install after it writes
 its pages, as it does for the beacon and the buttons, so regenerated pages never
@@ -39,33 +35,17 @@ PUBLIC = Path(__file__).resolve().parent.parent / "public"
 TAG_ID = "AW-326386370"
 MARK_OPEN, MARK_CLOSE = "<!--google-tag-->", "<!--/google-tag-->"
 
-# EU 27, then the three other EEA states, then the UK and Switzerland.
-CONSENT_REGIONS = [
-    "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
-    "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES",
-    "SE", "IS", "LI", "NO", "GB", "CH",
-]
-
 
 def block() -> str:
-    regions = ", ".join(f"'{r}'" for r in CONSENT_REGIONS)
     return (
         f"{MARK_OPEN}\n"
         "<!-- Google tag (gtag.js) -->\n"
+        f'<script async src="https://www.googletagmanager.com/gtag/js?id={TAG_ID}"></script>\n'
         "<script>\n"
         "  window.dataLayer = window.dataLayer || [];\n"
         "  function gtag(){dataLayer.push(arguments);}\n"
-        "  gtag('consent', 'default', {\n"
-        "    'ad_storage': 'denied',\n"
-        "    'ad_user_data': 'denied',\n"
-        "    'ad_personalization': 'denied',\n"
-        "    'analytics_storage': 'denied',\n"
-        f"    'region': [{regions}]\n"
-        "  });\n"
-        "</script>\n"
-        f'<script async src="https://www.googletagmanager.com/gtag/js?id={TAG_ID}"></script>\n'
-        "<script>\n"
         "  gtag('js', new Date());\n"
+        "\n"
         f"  gtag('config', '{TAG_ID}');\n"
         "</script>\n"
         f"{MARK_CLOSE}\n"
