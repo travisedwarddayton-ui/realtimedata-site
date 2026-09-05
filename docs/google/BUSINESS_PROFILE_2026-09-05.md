@@ -39,7 +39,7 @@ website, the domain email).
 |---|---|
 | Address (hidden) | Passeig de la Marina 132, 2º 1ª, 08860 Castelldefels, Barcelona, Spain |
 | Service areas | Castelldefels; Barcelona; Gavà; Viladecans; El Prat de Llobregat; L'Hospitalet de Llobregat; Sant Cugat del Vallès; Sitges; Province of Barcelona |
-| Description (EN, 745 chars) | Realtime Data Solutions builds AI that reaches production. A five phase method for companies whose AI works in a demo and dies before it goes live: someone owns the outcome, the data is found, the definitions are agreed, the real process leaves a record, and only then does anything ship. Twenty-seven production systems delivered, most of them in regulated settings: pharma and life sciences, aerospace, energy, healthcare and higher education. Systems cite their sources, refuse rather than invent, and run on hardware we own so client data does not have to leave the perimeter. Start with the free readiness diagnostic and the free data roadmap. Barcelona studio, in person across Catalonia, remote across the EU. |
+| Description (EN, 716 chars) | Realtime Data Solutions builds AI that reaches production. A five phase method for companies whose AI works in a demo and dies before it goes live: someone owns the outcome, the data is found, the definitions are agreed, the real process leaves a record, and only then does anything ship. Twenty-seven production systems delivered, most of them in regulated settings: pharma and life sciences, aerospace, energy, healthcare and higher education. Systems cite their sources, refuse rather than invent, and run on hardware we own so client data does not have to leave the perimeter. Start with the free readiness diagnostic and the free data roadmap. Barcelona studio, in person across Catalonia, remote across the EU. |
 
 ### Location 2: Alanya
 
@@ -47,7 +47,7 @@ website, the domain email).
 |---|---|
 | Address (hidden) | Best Home 34 The Eden Valley, A Blok, Daire 12, Yüzbaşıoğlu Sokak, Oba Mahallesi, 07400 Alanya, Antalya, Türkiye |
 | Service areas | Alanya; Oba; Mahmutlar; Kestel; Avsallar; Gazipaşa; Manavgat; Side; Antalya |
-| Description (EN + RU, 748 chars) | Bringing AI to Alanya. We help the city's agencies and businesses, real estate first, then hotels, farms, retail and clinics, adopt and adapt AI to drive revenue and efficiency. The first step is a free audit and consultation: where AI pays off first, what it needs, and what to do next. Twenty-seven production systems built. Enquiries in English or Russian. Приводим ИИ в Аланью. Помогаем агентствам недвижимости, отелям, хозяйствам, торговле и клиникам внедрить ИИ так, чтобы росла выручка и уходила рутина. Первый шаг бесплатный: аудит и консультация. Пишите по-русски. |
+| Description (EN + RU, 573 chars) | Bringing AI to Alanya. We help the city's agencies and businesses, real estate first, then hotels, farms, retail and clinics, adopt and adapt AI to drive revenue and efficiency. The first step is a free audit and consultation: where AI pays off first, what it needs, and what to do next. Twenty-seven production systems built. Enquiries in English or Russian. Приводим ИИ в Аланью. Помогаем агентствам недвижимости, отелям, хозяйствам, торговле и клиникам внедрить ИИ так, чтобы росла выручка и уходила рутина. Первый шаг бесплатный: аудит и консультация. Пишите по-русски. |
 
 Both descriptions are under Google's 750 character limit and contain no URL, which
 Google rejects in the description field. A Turkish local number would raise trust
