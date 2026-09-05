@@ -90,8 +90,18 @@ apex and /roadmap before any edit).
 
 ## Unverified assumptions, for Travis
 
-- "Alyana" was read as Alanya (Antalya province). No street address exists for
-  either office anywhere on the box, so both JSON-LD addresses are city level.
+- "Alyana" was read as Alanya (Antalya province); Travis confirmed.
+- **Alanya address (added the same day, Travis: "find the contract for the
+  apartment in alanya and use that address")**: taken from the bilingual lease
+  `~/Downloads/Договор Аренды rusça türkçe kira (копия).docx` (three identical
+  copies, md5 faa7aaab…): Best Home 34 The Eden Valley, A Blok, Daire 12,
+  Yüzbaşıoğlu Sokak, Oba Mahallesi, Alanya. Postal code 07400 from PTT derived
+  lookups (NTV, postakod.com.tr, pkodu.com.tr); OpenStreetMap geocodes the street
+  at 36.5417, 32.0407 (street centroid, used as `geo`). Lease starts 2 Sep 2026
+  for 9 months. ⚠️ The lease's use clause reads "Для проживания (без
+  использования в коммерческих целях)": residential, no commercial use. Travis
+  chose to publish it as the office address anyway. Barcelona stays city level:
+  no Barcelona address exists on the box.
 - The Russian page says enquiries in Russian are welcome and the schema lists
   `availableLanguage: ru, en`. Nothing on the box says whether Travis reads
   Russian; the pages avoid claiming spoken Russian meetings.
