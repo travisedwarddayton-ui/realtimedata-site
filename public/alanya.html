@@ -98,7 +98,7 @@ img{max-width:100%;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 
 .topbar{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:20}
-.topbar .wrap{display:flex;align-items:center;gap:16px;height:56px}
+.topbar.wrap{display:flex;align-items:center;gap:16px;height:56px}
 .brand{font-family:var(--display);font-weight:600;color:var(--ink);text-decoration:none;font-size:15px}
 .brand span{color:var(--blue)}
 .topbar nav{margin-left:auto;font-size:14px;display:flex;gap:18px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
@@ -106,34 +106,34 @@ img{max-width:100%;display:block}
 .topbar nav a{color:var(--muted);text-decoration:none}
 .topbar nav a:hover{color:var(--blue-link)}
 .topbar nav a.on{color:var(--ink);font-weight:600}
-.topbar nav a .short{display:none}
-@media(max-width:600px){.topbar nav{gap:13px;font-size:13.5px}.topbar nav a.m-hide{display:none}.topbar nav a .full{display:none}.topbar nav a .short{display:inline}}
+.topbar nav a.short{display:none}
+@media(max-width:600px){.topbar nav{gap:13px;font-size:13.5px}.topbar nav a.m-hide{display:none}.topbar nav a.full{display:none}.topbar nav a.short{display:inline}}
 .rule4{display:flex;height:5px}
 .rule4 i{flex:1}
 
 .hero{position:relative;background:var(--ink);color:#fff;overflow:hidden}
 .hero img{width:100%;height:min(62vh,560px);object-fit:cover;object-position:center 60%;opacity:.92}
-.hero .over{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,20,.15) 0%,rgba(7,13,20,.35) 45%,rgba(7,13,20,.86) 100%)}
-.hero .text{position:absolute;left:0;right:0;bottom:0;padding:0 0 38px}
-.hero .eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9fc4ee;margin-bottom:10px}
+.hero.over{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,13,20,.15) 0%,rgba(7,13,20,.35) 45%,rgba(7,13,20,.86) 100%)}
+.hero.text{position:absolute;left:0;right:0;bottom:0;padding:0 0 38px}
+.hero.eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#9fc4ee;margin-bottom:10px}
 .hero h1{color:#fff;font-size:44px;line-height:1.08;font-weight:600;max-width:26ch}
 .hero p{max-width:62ch;margin:16px 0 0;font-size:17.5px;line-height:1.45;color:#dfe7f1}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.hero .credit{position:absolute;right:12px;top:10px;font-size:11px;color:rgba(255,255,255,.75)}
-.hero .credit a{color:inherit}
+.hero.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hero.credit{position:absolute;right:12px;top:10px;font-size:11px;color:rgba(255,255,255,.75)}
+.hero.credit a{color:inherit}
 
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:600;padding:11px 17px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:15px;font-weight:600;padding:11px 17px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color.15s ease,border-color.15s ease,color.15s ease}
 .btn-primary{background:var(--blue);color:#fff}
 .btn-primary:hover{background:var(--blue-hover);color:#fff}
 .btn-primary:active{background:var(--blue-press)}
 .btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}
 .btn-secondary:hover{background:#f3f3f3;border-color:var(--ink)}
-.hero .btn-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
-.hero .btn-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
+.hero.btn-secondary{color:#fff;border-color:rgba(255,255,255,.55)}
+.hero.btn-secondary:hover{background:rgba(255,255,255,.12);border-color:#fff;color:#fff}
 
 section{padding:52px 0 8px}
 .sec-head{max-width:70ch;margin-bottom:22px}
-.sec-head .bar{display:block;width:36px;height:3px;background:var(--blue);margin-bottom:12px}
+.sec-head.bar{display:block;width:36px;height:3px;background:var(--blue);margin-bottom:12px}
 .sec-head h2{font-size:30px;line-height:1.15;font-weight:600}
 .sec-head p{margin:10px 0 0;font-size:17px;color:var(--text)}
 .sec-head p.lede{font-size:19px;color:var(--ink);line-height:1.4}
@@ -150,44 +150,44 @@ section{padding:52px 0 8px}
 
 .sectors{display:grid;gap:34px;margin-top:8px}
 .sector{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line)}
-.sector:nth-child(even) .pic{order:2}
-.sector .pic{position:relative;min-height:300px}
-.sector .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.sector .pic .credit{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(7,13,20,.55);padding:2px 7px}
-.sector .pic .credit a{color:#fff}
-.sector .txt{padding:26px 28px 24px}
-.sector .kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-link);margin-bottom:6px}
+.sector:nth-child(even).pic{order:2}
+.sector.pic{position:relative;min-height:300px}
+.sector.pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.sector.pic.credit{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(7,13,20,.55);padding:2px 7px}
+.sector.pic.credit a{color:#fff}
+.sector.txt{padding:26px 28px 24px}
+.sector.kicker{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-link);margin-bottom:6px}
 .sector h3{font-size:24px;font-weight:600;line-height:1.15;margin-bottom:10px}
 .sector p{margin:0 0 10px}
-.sector .lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.sector.lab{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
 .sector ul{margin:0;padding-left:18px}
 .sector li{margin-bottom:6px}
-.sector .out{margin-top:14px;border-left:3px solid var(--blue);background:var(--panel);padding:10px 14px;font-size:15px}
-.sector .out b{color:var(--ink)}
+.sector.out{margin-top:14px;border-left:3px solid var(--blue);background:var(--panel);padding:10px 14px;font-size:15px}
+.sector.out b{color:var(--ink)}
 
 .audit3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
-.audit3 .a{border:1px solid var(--line);padding:20px 22px 18px;background:#fff}
-.audit3 .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--blue);line-height:1}
+.audit3.a{border:1px solid var(--line);padding:20px 22px 18px;background:#fff}
+.audit3.n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--blue);line-height:1}
 .audit3 h3{font-size:18px;font-weight:600;margin:8px 0 6px}
 .audit3 p{margin:0;font-size:15px}
 .audit-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .phases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px}
 .phase{border:1px solid var(--line);padding:18px 18px 16px;background:#fff}
-.phase .n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--blue);line-height:1}
+.phase.n{font-family:var(--display);font-size:30px;font-weight:600;color:var(--blue);line-height:1}
 .phase h3{font-size:17px;font-weight:600;margin:8px 0 6px}
 .phase p{margin:0;font-size:14px}
-.phase .dw{margin-top:10px;font-size:13.5px;color:var(--blue-link);font-weight:600}
+.phase.dw{margin-top:10px;font-size:13.5px;color:var(--blue-link);font-weight:600}
 
 .arch{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
 /* The portrait is the same circle as the homepage: 300px, 50% radius, face at 22%. */
 .arch img{width:300px;height:300px;border-radius:50%;display:block;object-fit:cover;object-position:center 22%;background:var(--panel);box-shadow:0 6.4px 14.4px rgba(0,0,0,.11),0 1.2px 3.6px rgba(0,0,0,.07)}
 .arch h3{font-size:22px;font-weight:600;margin-bottom:2px}
-.arch .role{color:var(--muted);margin:0 0 12px;font-size:15px}
+.arch.role{color:var(--muted);margin:0 0 12px;font-size:15px}
 .arch p{margin:0 0 12px;max-width:70ch}
-.arch .meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
-.arch .meta h4{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.arch .meta ul{margin:0;padding-left:18px;font-size:14.5px}
-.arch .meta li{margin-bottom:4px}
+.arch.meta{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.arch.meta h4{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.arch.meta ul{margin:0;padding-left:18px;font-size:14.5px}
+.arch.meta li{margin-bottom:4px}
 
 .free3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .free3 a{border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:var(--text);display:block}
@@ -204,25 +204,25 @@ section{padding:52px 0 8px}
 .faq details p{margin:8px 0 0;max-width:70ch}
 
 .contact{background:var(--ink);color:#c6d2e2;padding:56px 0 60px;margin-top:52px}
-.contact .two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
+.contact.two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:start}
 .contact h2{color:#fff;font-size:30px;font-weight:600;line-height:1.15}
-.contact .sec-head p{color:#c6d2e2}
-.contact .sec-head .bar{background:#fff}
+.contact.sec-head p{color:#c6d2e2}
+.contact.sec-head.bar{background:#fff}
 .lead{margin-top:20px;display:grid;gap:14px;max-width:600px;position:relative}
-.lead .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lead.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .lead label{display:block;font-family:var(--sans);font-size:13px;font-weight:600;color:#fff}
 .lead input,.lead textarea{width:100%;margin-top:6px;border:1px solid #3a4a66;padding:11px 13px;font-family:var(--sans);font-size:15px;font-weight:400;color:var(--text);background:#fff}
 .lead input::placeholder,.lead textarea::placeholder{color:#9a9a9a}
 .lead input:focus,.lead textarea:focus{outline:0;border-color:#9fc4ee;box-shadow:0 0 0 1px #9fc4ee}
 .lead textarea{resize:vertical;min-height:108px;line-height:1.5}
-.lead .hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.lead.hp{position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .lead button[disabled]{background:#c8c8c8;border-color:#c8c8c8;cursor:default}
-.lead .note{margin:2px 0 0;font-size:13px;line-height:1.5;color:#aebbcd}
-.lead .note.ok{color:#8fe3a1;font-weight:600}
-.lead .note.bad{color:#ff9b9b;font-weight:600}
-.lead .acts{display:flex;flex-wrap:wrap;gap:10px}
-.contact .btn-secondary{color:#fff;border-color:#5a6b85}
-.contact .btn-secondary:hover{background:#1b2942;border-color:#fff;color:#fff}
+.lead.note{margin:2px 0 0;font-size:13px;line-height:1.5;color:#aebbcd}
+.lead.note.ok{color:#8fe3a1;font-weight:600}
+.lead.note.bad{color:#ff9b9b;font-weight:600}
+.lead.acts{display:flex;flex-wrap:wrap;gap:10px}
+.contact.btn-secondary{color:#fff;border-color:#5a6b85}
+.contact.btn-secondary:hover{background:#1b2942;border-color:#fff;color:#fff}
 .office{border:1px solid #2a3b58;padding:22px}
 .office h3{color:#fff;font-size:18px;margin-bottom:10px}
 .office dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:14.5px}
@@ -234,35 +234,35 @@ section{padding:52px 0 8px}
 
 footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:13px;color:var(--muted)}
 footer a{color:var(--muted)}
-footer .src{margin-top:18px}
+footer.src{margin-top:18px}
 footer h4{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 footer ol{margin:0;padding-left:20px}
 footer li{margin-bottom:4px;line-height:1.45}
 
 @media(max-width:1000px){
-  .stats{grid-template-columns:1fr 1fr}
-  .phases{grid-template-columns:1fr 1fr 1fr}
-  .audit3{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}
+.phases{grid-template-columns:1fr 1fr 1fr}
+.audit3{grid-template-columns:1fr}
 }
 @media(max-width:820px){
-  .hero h1{font-size:30px;max-width:none}
-  .hero img{height:250px;opacity:1}
-  .hero .over{display:none}
-  .hero .text{position:static;padding:22px 0 30px}
-  .hero p{font-size:16px}
-  .hero .credit{top:228px;right:8px;background:rgba(7,13,20,.55);padding:2px 7px}
-  .sector{grid-template-columns:1fr}
-  .sector:nth-child(even) .pic{order:0}
-  .sector .pic{min-height:220px}
-  .sector .pic img{position:static;height:220px}
-  .phases{grid-template-columns:1fr}
-  .arch{grid-template-columns:1fr;gap:24px}
-  .arch img{width:168px;height:168px;margin:0 auto}
-  .arch h3,.arch .role{text-align:center}
-  .free3{grid-template-columns:1fr}
-  .contact .two{grid-template-columns:1fr}
-  .lead .pair{grid-template-columns:1fr}
-  .sec-head h2{font-size:25px}
+.hero h1{font-size:30px;max-width:none}
+.hero img{height:250px;opacity:1}
+.hero.over{display:none}
+.hero.text{position:static;padding:22px 0 30px}
+.hero p{font-size:16px}
+.hero.credit{top:228px;right:8px;background:rgba(7,13,20,.55);padding:2px 7px}
+.sector{grid-template-columns:1fr}
+.sector:nth-child(even).pic{order:0}
+.sector.pic{min-height:220px}
+.sector.pic img{position:static;height:220px}
+.phases{grid-template-columns:1fr}
+.arch{grid-template-columns:1fr;gap:24px}
+.arch img{width:168px;height:168px;margin:0 auto}
+.arch h3,.arch.role{text-align:center}
+.free3{grid-template-columns:1fr}
+.contact.two{grid-template-columns:1fr}
+.lead.pair{grid-template-columns:1fr}
+.sec-head h2{font-size:25px}
 }
 @media(max-width:520px){.stats{grid-template-columns:1fr}}
 </style>
@@ -295,19 +295,19 @@ footer li{margin-bottom:4px;line-height:1.45}
       <span class="bar"></span>
       <h2>Аланья в цифрах</h2>
       <p class="lede">Город, который растёт на туризме, недвижимости и сельском хозяйстве, и в котором русскоязычный бизнес давно не гость.</p>
-      <p>Все цифры ниже взяты из официальных публикаций Турецкого статистического института (TÜİK), Министерства культуры и туризма, Торгово-промышленной палаты Аланьи (ALTSO) и провинциального управления сельского хозяйства, либо из агентских сообщений, которые их цитируют. Номер у каждой цифры ведёт к источнику внизу страницы. Проверено 5 сентября 2026 года.</p>
+      <p>Данные TÜİK, Министерства культуры и туризма Турции, Торгово-промышленной палаты Аланьи (ALTSO) и провинциального управления сельского хозяйства, 2024 и 2025 годы.</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>371&#8239;547</b><span>жителей Аланьи на конец 2025 года, плюс 9&#8239;674 человека за один год</span><small><a href="#src-1">Источник 1</a></small></div>
-      <div class="stat"><b>38&#8239;563</b><span>иностранцев живут в Аланье постоянно, из 78 стран. Граждан России 11&#8239;396, Украины 6&#8239;000, Казахстана 2&#8239;369</span><small><a href="#src-2">Источник 2</a></small></div>
-      <div class="stat"><b>16,0 млн</b><span>иностранных туристов приняла провинция Анталья в 2025 году, 30% всего въезда в Турцию</span><small><a href="#src-3">Источник 3</a></small></div>
-      <div class="stat"><b>4,04 млн</b><span>въездов граждан России через пункты пропуска Антальи в 2025 году, каждый четвёртый турист провинции</span><small><a href="#src-4">Источник 4</a></small></div>
-      <div class="stat"><b>8,15 млн</b><span>заездов в лицензированные отели Аланьи в 2024 году. 604 объекта размещения, 176&#8239;008 мест</span><small><a href="#src-5">Источник 5</a></small></div>
-      <div class="stat"><b>7&#8239;118</b><span>объектов жилья купили иностранцы в провинции Анталья в 2025 году, второе место в Турции. Россияне первые среди покупателей по стране</span><small><a href="#src-6">Источник 6</a></small></div>
-      <div class="stat"><b>46% и 55%</b><span>доля провинции Анталья в турецком урожае бананов и авокадо в 2024 году. В Аланье 25&#8239;980 декаров теплиц</span><small><a href="#src-8">Источник 8</a>, <a href="#src-5">5</a></small></div>
-      <div class="stat"><b>7,5%</b><span>турецких компаний от 10 сотрудников используют хотя бы одну технологию ИИ в 2025 году. Среди компаний с 10 до 49 сотрудниками 6,6%</span><small><a href="#src-9">Источник 9</a></small></div>
+      <div class="stat"><b>371&#8239;547</b><span>жителей Аланьи на конец 2025 года, плюс 9&#8239;674 человека за один год</span></div>
+      <div class="stat"><b>38&#8239;563</b><span>иностранцев живут в Аланье постоянно, из 78 стран. Граждан России 11&#8239;396, Украины 6&#8239;000, Казахстана 2&#8239;369</span></div>
+      <div class="stat"><b>16,0 млн</b><span>иностранных туристов приняла провинция Анталья в 2025 году, 30% всего въезда в Турцию</span></div>
+      <div class="stat"><b>4,04 млн</b><span>въездов граждан России через пункты пропуска Антальи в 2025 году, каждый четвёртый турист провинции</span></div>
+      <div class="stat"><b>8,15 млн</b><span>заездов в лицензированные отели Аланьи в 2024 году. 604 объекта размещения, 176&#8239;008 мест</span></div>
+      <div class="stat"><b>7&#8239;118</b><span>объектов жилья купили иностранцы в провинции Анталья в 2025 году, второе место в Турции. Россияне первые среди покупателей по стране</span></div>
+      <div class="stat"><b>46% и 55%</b><span>доля провинции Анталья в турецком урожае бананов и авокадо в 2024 году. В Аланье 25&#8239;980 декаров теплиц</span></div>
+      <div class="stat"><b>7,5%</b><span>турецких компаний от 10 сотрудников используют хотя бы одну технологию ИИ в 2025 году. Среди компаний с 10 до 49 сотрудниками 6,6%</span></div>
     </div>
-    <p class="factline">В Аланье зарегистрировано 1&#8239;362 компании с иностранным капиталом из 62 стран, а в торгово-промышленной палате города 14&#8239;404 члена.<sup><a href="#src-5">5</a></sup> При этом только 56,5% турецких компаний от 10 сотрудников имеют сайт,<sup><a href="#src-12">12</a></sup> и больше девяти из десяти не используют ИИ вообще.<sup><a href="#src-9">9</a></sup> Это не отставание. Это фора для тех, кто начнёт правильно.</p>
+    <p class="factline">В Аланье зарегистрировано 1&#8239;362 компании с иностранным капиталом из 62 стран, а в торгово-промышленной палате города 14&#8239;404 члена. При этом только 56,5% турецких компаний от 10 сотрудников имеют сайт, и больше девяти из десяти не используют ИИ вообще. Это не отставание. Это фора для тех, кто начнёт правильно.</p>
   </div>
 </section>
 
@@ -350,7 +350,7 @@ footer li{margin-bottom:4px;line-height:1.45}
         <div class="txt">
           <div class="kicker">Агентства недвижимости и застройщики</div>
           <h3>Каждый запрос виден от первого сообщения до ключей</h3>
-          <p>В 2025 году иностранцы купили в провинции Анталья 7&#8239;118 объектов жилья, второе место в Турции после Стамбула, а россияне первые среди покупателей по всей стране.<sup><a href="#src-6">6</a></sup> Аланья при этом район номер один у российских покупателей: 1&#8239;662 сделки за 2025 год и 15&#8239;225 с 2022 года.<sup><a href="#src-7">7</a></sup> Запросы приходят через WhatsApp, Telegram, порталы и знакомых, на трёх языках, и растворяются в десяти чатах. Документы сделки на турецком, сроки жёсткие, а покупатель далеко.</p>
+          <p>В 2025 году иностранцы купили в провинции Анталья 7&#8239;118 объектов жилья, второе место в Турции после Стамбула, а россияне первые среди покупателей по всей стране. Аланья при этом район номер один у российских покупателей: 1&#8239;662 сделки за 2025 год и 15&#8239;225 с 2022 года. Запросы приходят через WhatsApp, Telegram, порталы и знакомых, на трёх языках, и растворяются в десяти чатах. Документы сделки на турецком, сроки жёсткие, а покупатель далеко.</p>
           <div class="lab">Что строим</div>
           <ul>
             <li>Квалификация входящих запросов: бюджет, район, срок, цель покупки, в одном журнале вместо переписки, которую никто не читает целиком.</li>
@@ -369,7 +369,7 @@ footer li{margin-bottom:4px;line-height:1.45}
         <div class="txt">
           <div class="kicker">Отели и туризм</div>
           <h3>Загрузка, которую можно предсказать, и гость, которому отвечают точно</h3>
-          <p>В 2024 году лицензированные отели Аланьи приняли 8,15 млн гостей, из них 7,07 млн иностранцев из 186 стран. Граждане России дали 1,45 млн заездов, это второй рынок после Германии.<sup><a href="#src-5">5</a></sup> Гость пишет на русском, немецком, английском или турецком, в мессенджере и в три часа ночи, и ждёт ответа о цене, трансфере и условиях отмены. Ответ «примерно» стоит брони.</p>
+          <p>В 2024 году лицензированные отели Аланьи приняли 8,15 млн гостей, из них 7,07 млн иностранцев из 186 стран. Граждане России дали 1,45 млн заездов, это второй рынок после Германии. Гость пишет на русском, немецком, английском или турецком, в мессенджере и в три часа ночи, и ждёт ответа о цене, трансфере и условиях отмены. Ответ «примерно» стоит брони.</p>
           <div class="lab">Что строим</div>
           <ul>
             <li>Прогноз загрузки и спроса по вашим собственным данным бронирований за прошлые сезоны, а не по «рынку в целом».</li>
@@ -388,7 +388,7 @@ footer li{margin-bottom:4px;line-height:1.45}
         <div class="txt">
           <div class="kicker">Сельское хозяйство и экспорт</div>
           <h3>Цифры по теплицам, которые совпадают с тем, что уехало с поля</h3>
-          <p>Провинция Анталья даёт 46% турецких бананов и 55% авокадо.<sup><a href="#src-8">8</a></sup> В Аланье 25&#8239;980 декаров теплиц,<sup><a href="#src-5">5</a></sup> а площадь под авокадо выросла до 16&#8239;500 декаров, и урожай за пять лет поднялся с 1&#8239;260 до 17&#8239;000 тонн.<sup><a href="#src-10">10</a></sup> Урожай считают в тетради и в голосовых сообщениях, цена меняется каждую неделю, а экспортные документы собираются в последний момент.</p>
+          <p>Провинция Анталья даёт 46% турецких бананов и 55% авокадо. В Аланье 25&#8239;980 декаров теплиц, а площадь под авокадо выросла до 16&#8239;500 декаров, и урожай за пять лет поднялся с 1&#8239;260 до 17&#8239;000 тонн. Урожай считают в тетради и в голосовых сообщениях, цена меняется каждую неделю, а экспортные документы собираются в последний момент.</p>
           <div class="lab">Что строим</div>
           <ul>
             <li>Учёт урожая и партий по теплицам и участкам: сбор, сортировка, отгрузка, в одной записи вместо бумаги и мессенджера.</li>
@@ -407,7 +407,7 @@ footer li{margin-bottom:4px;line-height:1.45}
         <div class="txt">
           <div class="kicker">Торговля, рестораны, туры и трансферы</div>
           <h3>Закупка по фактическим продажам, а не по памяти</h3>
-          <p>Через пункты пропуска Антальи в 2025 году въехало 16,0 млн иностранных туристов,<sup><a href="#src-3">3</a></sup> а в самой Аланье постоянно живут 38&#8239;563 иностранца из 78 стран.<sup><a href="#src-2">2</a></sup> Сезон длится полгода, персонал меняется, гости говорят на пяти языках, а данные кассы и бронирований лежат мёртвым грузом.</p>
+          <p>Через пункты пропуска Антальи в 2025 году въехало 16,0 млн иностранных туристов, а в самой Аланье постоянно живут 38&#8239;563 иностранца из 78 стран. Сезон длится полгода, персонал меняется, гости говорят на пяти языках, а данные кассы и бронирований лежат мёртвым грузом.</p>
           <div class="lab">Что строим</div>
           <ul>
             <li>Данные кассы и бронирований превращаются в закупки и остатки: что заканчивается, что не продаётся, что заказать к выходным.</li>
@@ -426,7 +426,7 @@ footer li{margin-bottom:4px;line-height:1.45}
         <div class="txt">
           <div class="kicker">Клиники и медицинский туризм</div>
           <h3>Пациент получает точный ответ, а у клиники каждый документ на месте</h3>
-          <p>Турция приняла 1,4 млн иностранных пациентов в 2025 году, а выручка медицинского туризма составила 3,02 млрд долларов.<sup><a href="#src-11">11</a></sup> В Аланье 4 больницы, 724 койки, 854 врача и 220 стоматологов.<sup><a href="#src-5">5</a></sup> Пациент из другой страны спрашивает о процедуре, сроках и подготовке на своём языке, а ошибка в ответе здесь дороже, чем где бы то ни было. Медицинские данные не должны покидать клинику.</p>
+          <p>Турция приняла 1,4 млн иностранных пациентов в 2025 году, а выручка медицинского туризма составила 3,02 млрд долларов. В Аланье 4 больницы, 724 койки, 854 врача и 220 стоматологов. Пациент из другой страны спрашивает о процедуре, сроках и подготовке на своём языке, а ошибка в ответе здесь дороже, чем где бы то ни было. Медицинские данные не должны покидать клинику.</p>
           <div class="lab">Что строим</div>
           <ul>
             <li>Приём обращений и запись на русском и английском с ответами строго по утверждённым описаниям процедур и правилам клиники.</li>
@@ -564,23 +564,6 @@ footer li{margin-bottom:4px;line-height:1.45}
   <a href="/roadmap" hreflang="en">Дорожная карта</a> ·
   <a href="/diagnostic" hreflang="en">Диагностика</a> ·
   <a href="/locations" hreflang="en">English</a>
-  <div class="src">
-    <h4>Источники цифр</h4>
-    <ol>
-      <li id="src-1">Gerçek Alanya, «Alanya'nın nüfusu arttı», 09.02.2026, по данным TÜİK ADNKS (адресная система учёта населения) за 2025 год. <a href="https://www.gercekalanya.com/alanyanin-nufusu-artti-iste-alanyanin-yeni-nufusu" target="_blank" rel="noopener">gercekalanya.com</a></li>
-      <li id="src-2">Manşet Alanya, «Bir şehir 78 millet», 15.07.2026, сводка данных TÜİK на конец 2025 года. <a href="https://www.mansetalanya.com/bir-sehir-78-millet-iste-alanyanin-uluslararasi-nufus-haritasi" target="_blank" rel="noopener">mansetalanya.com</a></li>
-      <li id="src-3">Министерство культуры и туризма Турции, Sınır Bülteni, Aralık 2025, лист «İl ve Taşıt (Küm)». <a href="https://yigm.ktb.gov.tr/TR-393711/2025.html" target="_blank" rel="noopener">yigm.ktb.gov.tr</a></li>
-      <li id="src-4">Министерство культуры и туризма Турции, 2025 Yılı Sınır Giriş-Çıkış İstatistikleri, таблица 8 (по гражданству и пунктам пропуска). <a href="https://yigm.ktb.gov.tr/TR-249709/yillik-bultenler.html" target="_blank" rel="noopener">yigm.ktb.gov.tr</a></li>
-      <li id="src-5">ALTSO, Торгово-промышленная палата Аланьи, Alanya Ekonomik Rapor 2024 (PDF, 2025). <a href="https://www.altso.org.tr/yayinlarimiz/alanya-ekonomik-rapor/alanya-ekonomik-rapor-2024/" target="_blank" rel="noopener">altso.org.tr</a></li>
-      <li id="src-6">TÜİK, Konut Satış İstatistikleri, Aralık 2025, бюллетень 58350, 20.01.2026. <a href="https://veriportali.tuik.gov.tr/tr/press/58350" target="_blank" rel="noopener">veriportali.tuik.gov.tr</a></li>
-      <li id="src-7">DHA, «Ruslar konut için en çok Alanya'yı tercih etti», 11.06.2026, по данным TÜİK по районам. <a href="https://www.dha.com.tr/gundem/ruslar-konut-icin-en-cok-alanyayi-tercih-etti-2889324" target="_blank" rel="noopener">dha.com.tr</a></li>
-      <li id="src-8">Antalya İl Tarım ve Orman Müdürlüğü, брошюра 2025 (PDF), таблица «Meyve Üretimi (2024)». <a href="https://antalya.tarimorman.gov.tr/Belgeler/Antalya%20%C4%B0l%20Tar%C4%B1m%20ve%20Orman%20M%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC_2025K.pdf" target="_blank" rel="noopener">antalya.tarimorman.gov.tr</a></li>
-      <li id="src-9">TÜİK, Yapay Zeka İstatistikleri 2025, бюллетень 57945, 01.10.2025. <a href="https://veriportali.tuik.gov.tr/tr/press/57945" target="_blank" rel="noopener">veriportali.tuik.gov.tr</a></li>
-      <li id="src-10">Anadolu Ajansı, «Alanya'da avokado üretim alanı 12 yılda 66 kat arttı», 12.04.2024, слова главы районного управления сельского хозяйства. <a href="https://www.aa.com.tr/tr/ekonomi/alanyada-avokado-uretim-alani-12-yilda-66-kat-artti/3188998" target="_blank" rel="noopener">aa.com.tr</a></li>
-      <li id="src-11">Anadolu Ajansı, «Türkiye sağlık turizminde yılın ilk çeyreğinde 761,5 milyon dolar gelir elde etti», 15.07.2026, по данным USHAŞ. <a href="https://www.aa.com.tr/tr/ekonomi/turkiye-saglik-turizminde-yilin-ilk-ceyreginde-761-5-milyon-dolar-gelir-elde-etti/3998615" target="_blank" rel="noopener">aa.com.tr</a></li>
-      <li id="src-12">TÜİK, Girişimlerde Bilişim Teknolojileri Kullanım Araştırması 2025, бюллетень 54012, 11.09.2025. <a href="https://veriportali.tuik.gov.tr/tr/press/54012" target="_blank" rel="noopener">veriportali.tuik.gov.tr</a></li>
-    </ol>
-  </div>
   <div class="src">
     <h4>Фотографии</h4>
     <ol>
