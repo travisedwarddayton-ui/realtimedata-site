@@ -3,7 +3,7 @@
 Rename the campaign column in google_ads_import.csv to the exact name of the existing campaign before importing, or import as is to create a new one.
 
 ## Ad group: AI agents and automation
-Final URL: https://realtimedata.ai/  Path: Automation / Barcelona
+Final URL: https://realtimedata.ai/ai-agents  Path: Automation / Barcelona
 
 ### Keywords (phrase match)
 ```
@@ -56,7 +56,7 @@ Barcelona studio, remote across the EU. Scoped in writing after the free diagnos
 ```
 
 ## Ad group: Customer service automation
-Final URL: https://realtimedata.ai/  Path: Customer / Service
+Final URL: https://realtimedata.ai/ai-customer-service  Path: Customer / Service
 
 ### Keywords (phrase match)
 ```
@@ -100,7 +100,7 @@ Barcelona studio, remote across the EU. Scoped in writing after the free diagnos
 ```
 
 ## Ad group: IT and operations automation
-Final URL: https://realtimedata.ai/  Path: Workflow / Automation
+Final URL: https://realtimedata.ai/workflow-automation  Path: Workflow / Automation
 
 ### Keywords (phrase match)
 ```
@@ -144,7 +144,7 @@ Barcelona studio, remote across the EU. Scoped in writing after the free diagnos
 ```
 
 ## Ad group: Finance and back office
-Final URL: https://realtimedata.ai/  Path: Finance / Automation
+Final URL: https://realtimedata.ai/finance-automation  Path: Finance / Automation
 
 ### Keywords (phrase match)
 ```
@@ -188,7 +188,7 @@ Barcelona studio, remote across the EU. Scoped in writing after the free diagnos
 ```
 
 ## Ad group: Healthcare and clinics
-Final URL: https://realtimedata.ai/locations  Path: Healthcare / AI
+Final URL: https://realtimedata.ai/ai-for-clinics  Path: Healthcare / AI
 
 ### Keywords (phrase match)
 ```
@@ -230,7 +230,7 @@ Barcelona studio, remote across the EU. Scoped in writing after the free diagnos
 ```
 
 ## Ad group: Real estate agencies
-Final URL: https://realtimedata.ai/locations  Path: Real-Estate / AI
+Final URL: https://realtimedata.ai/ai-for-real-estate  Path: Real-Estate / AI
 
 ### Keywords (phrase match)
 ```
