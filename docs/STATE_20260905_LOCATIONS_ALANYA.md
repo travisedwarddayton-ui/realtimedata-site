@@ -99,8 +99,9 @@ apex and /roadmap before any edit).
   lookups (NTV, postakod.com.tr, pkodu.com.tr); OpenStreetMap geocodes the street
   at 36.5417, 32.0407 (street centroid, used as `geo`). Lease starts 2 Sep 2026
   for 9 months. ⚠️ The lease's use clause reads "Для проживания (без
-  использования в коммерческих целях)": residential, no commercial use. Travis
-  chose to publish it as the office address anyway. Barcelona stays city level:
+  использования в коммерческих целях)": residential, no commercial use. Travis:
+  "its okay. i work remotely from there", so it is where he works remotely,
+  not a commercial premises, and the full address stays published. Barcelona stays city level:
   no Barcelona address exists on the box.
 - The Russian page says enquiries in Russian are welcome and the schema lists
   `availableLanguage: ru, en`. Nothing on the box says whether Travis reads
