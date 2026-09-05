@@ -15,7 +15,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AI agents and automation for your business · Realtime Data</title>
-<meta name="description" content="AI agents and automation for your business. Grounded, trustworthy AI that cites its sources, passes audit and reaches production. Twenty-seven production systems shipped. Free readiness diagnostic and data roadmap from Travis Dayton, Barcelona." />
+<meta name="description" content="AI agents and automation for your business. Grounded AI that cites its sources, passes audit and reaches production. Free readiness assessment, Barcelona." />
 <meta name="keywords" content="AI agents, AI automation, AI consulting Barcelona, grounded AI, trustworthy AI, Realtime Data, Travis Dayton" />
 <meta name="author" content="Realtime Data Solutions · Travis Dayton" />
 <meta name="robots" content="index, follow" />
@@ -40,7 +40,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
 <style>
   /* ============================================================
@@ -292,7 +293,7 @@
     display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color .15s}
   .cbtn:hover{background:#f0f0f0}
   .dots{display:flex;gap:8px;align-items:center}
-  .dots button{width:9px;height:9px;border-radius:50%;border:0;background:#c7c7c7;cursor:pointer;padding:0}
+  .dots button{width:24px;height:24px;border-radius:50%;border:6px solid transparent;background:#c7c7c7;background-clip:padding-box;cursor:pointer;padding:0}
   .dots button[aria-current="true"]{background:var(--ink);width:22px;border-radius:5px}
 
   /* ---------- quick links ---------- */
@@ -761,7 +762,7 @@
 <!-- ======================= header ======================= -->
 <header class="site" id="hdr">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Realtime Data home">
+    <a class="brand" href="/">
       <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
         <g fill="#0078d4"><rect x="2" y="18" width="5" height="11" rx="1.2"/><rect x="10" y="11" width="5" height="18" rx="1.2"/><rect x="18" y="4" width="5" height="25" rx="1.2"/></g>
         <circle cx="28" cy="7" r="3.4" fill="#3ec3c9"/>
@@ -974,8 +975,8 @@
     <div class="wrap">
       <div class="about-figure">
         <picture>
-          <source srcset="/img/travis-dayton.webp" type="image/webp">
-          <img class="about-shot" src="/img/travis-dayton.jpg" width="560" height="560"
+          <source srcset="/img/travis-dayton-336.webp 336w, /img/travis-dayton.webp 560w" sizes="168px" type="image/webp">
+          <img class="about-shot" src="/img/travis-dayton.jpg" srcset="/img/travis-dayton-336.jpg 336w, /img/travis-dayton.jpg 560w" sizes="168px" width="560" height="560"
                loading="lazy" decoding="async" alt="Travis Dayton">
         </picture>
         <p class="about-name">Travis Dayton</p>
