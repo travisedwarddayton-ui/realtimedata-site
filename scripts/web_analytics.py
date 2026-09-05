@@ -14,7 +14,8 @@ token changed, in which case the token is corrected in place.
     scripts/web_analytics.py --remove              # take it all out again
 
 The Cloudflare API token comes from ~/.config/cloudflare/apostles.env and needs
-Account > Account Analytics > Edit for --create. Installing a token you paste in
+Account > Account Settings > Edit for --create (checked 2026-09-05: the token
+in that file does not have it, and the call answers "Authentication error"). Installing a token you paste in
 needs no API access at all.
 """
 
@@ -83,8 +84,9 @@ def create_site() -> str:
 
     listing = cf_call("GET", f"/accounts/{account}/rum/site_info/list?per_page=50", api)
     if not listing.get("success"):
-        sys.exit("The API token cannot read Web Analytics. It needs "
-                 "Account > Account Analytics > Edit.\n"
+        sys.exit("The API token cannot read Web Analytics. It needs the "
+                 "permission Account > Account Settings > Edit "
+                 "(the RUM endpoints are gated on Account Settings Write).\n"
                  f"Cloudflare said: {listing.get('errors')}")
     for site in listing.get("result") or []:
         if site.get("ruleset", {}).get("zone_tag") == zone_tag:
