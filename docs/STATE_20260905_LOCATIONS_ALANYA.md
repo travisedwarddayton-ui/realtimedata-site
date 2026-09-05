@@ -140,3 +140,23 @@ apex and /roadmap before any edit).
 - Traffic: Cloudflare has nothing on the apex. Our beacon, 2 to 5 Sep: 24 views
   from 2 people, 23 of them one Spanish DuckDuckGo phone (almost certainly Travis),
   no /v/ landings yet. Not enough to inform anything.
+
+## Google, evening of 2026-09-05
+
+- Search Console access from the box: ADC for travisedwarddayton@gmail.com with the
+  webmasters + siteverification scopes (`~/bin/google-search-login`; in this gcloud
+  the `--scopes` flag belongs to `application-default login`; with Claude Code the
+  `!` prompt has no stdin, so a background driver held gcloud open and the code was
+  read off a phone screenshot sent by Taildrop). Credential also in Proton Pass.
+  Search Console and Site Verification APIs enabled on our-dominion-405118.
+- `sc-domain:realtimedata.ai` already existed with this account as owner (the two
+  google-site-verification TXT records), so no DNS verification was needed.
+- Sitemap submitted 12:17 UTC, downloaded by Google the same minute, 0 errors.
+- Index status at submission: only `/` is indexed (crawled 2026-08-21); /work,
+  /apostles, /partners, /alanya are "Discovered, currently not indexed"; /roadmap,
+  /diagnostic, /locations unknown. 90 days of search: 124 impressions, 0 clicks,
+  all on brand-like queries ("real time data services", "realtime data") at
+  positions 20 to 100. Google search sends nothing today.
+- `scripts/search_console.py` reprints all of this; `--submit` resubmits.
+- Google has no API to request indexing of ordinary pages; the "Request indexing"
+  button in Search Console is the only lever, one URL at a time.
