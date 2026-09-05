@@ -67,3 +67,31 @@ Cloudflare API), submit `https://realtimedata.ai/sitemap.xml`, and read index
 coverage for `/locations` and `/alanya`. Google has no API that requests indexing
 for ordinary pages, so the two new pages get found through the sitemap and the
 links already on the homepage.
+
+## C. Verification, checked against Google's help pages 2026-09-05 (evening)
+
+Sources: "Verify your business with a video recording"
+(support.google.com/business/answer/14271705), "Verification methods"
+(support.google.com/business/answer/7107242), "Guidelines for representing your
+business" (support.google.com/business/answer/3038177).
+
+- Google chooses which methods it offers a given profile; the list is phone or
+  SMS, email, live video call, video recording, postcard. Expect video for a new
+  service-area profile. Live video calls are only offered inside the profile's
+  stated business hours, so set hours before verifying.
+- Video recording: "recorded and uploaded from a mobile device through your
+  Business Profile", at least 30 seconds, "an unedited, unique, and complete
+  recording with no breaks", captured live (pre-recorded files are refused).
+  Review "can take up to 5 business days". A rejection allows a resubmission.
+- What the video must show for a service-area business: (1) where you operate,
+  "street signs, nearby landmarks, or other identifiers"; for a home-based
+  business Google says "you can record landmarks and signs in your immediate
+  neighborhood to verify the address"; (2) that the business is real, the
+  workspace and tools; (3) that you manage it, "performing a service or accessing
+  business-only assets".
+- Address: the guideline is explicit, "if you're a service-area business, you
+  should hide your business address from customers ... if you run your business
+  from your residential address, clear the address from your Business Profile."
+  The address is still entered privately for verification.
+- Assets ready in this folder: `logo-720.png` (mark and wordmark, white),
+  `mark-720.png` (mark only). Owner photo: `public/img/travis-dayton.jpg`, 560 x 560.
