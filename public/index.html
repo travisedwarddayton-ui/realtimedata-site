@@ -539,6 +539,15 @@
   .heroacts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
   .lab-eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;
     text-transform:uppercase;color:var(--blue-link);margin-bottom:12px}
+  .segs{padding:54px 0 10px}
+  .segs .head{max-width:760px;margin:0 auto 26px;text-align:center}
+  .segs .head p{color:var(--text);margin-top:10px}
+  .seggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .segcard{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-decoration:none;color:var(--text);box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
+  .segcard:hover{border-color:var(--blue);box-shadow:var(--shadow-hi)}
+  .segcard b{display:block;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:4px}
+  .segcard span{font-size:14px;color:var(--muted)}
+  @media(max-width:900px){.seggrid{grid-template-columns:1fr}}
   .free{background:var(--tint);padding:62px 0 68px}
   .free .head{text-align:center;margin-bottom:34px}
   .free .head p{color:var(--muted);max-width:66ch;margin:12px auto 0}
@@ -805,6 +814,15 @@
             <a href="/#ask">The diagnosis conversation</a>
           </div>
           <div>
+            <h4>What we build</h4>
+            <a href="/ai-agents">AI agents and automation</a>
+            <a href="/ai-customer-service">AI customer service</a>
+            <a href="/workflow-automation">Workflow and IT automation</a>
+            <a href="/finance-automation">Finance and back office</a>
+            <a href="/ai-for-clinics">Clinics and healthcare</a>
+            <a href="/ai-for-real-estate">Real estate agencies</a>
+          </div>
+          <div>
             <h4>The work</h4>
             <a href="/work">All twenty-seven builds</a>
             <a href="/apostles">Apostles</a>
@@ -846,6 +864,25 @@
       </div>
     </div>
   </div>
+
+  <!-- ======================= what we build ======================= -->
+  <section class="segs" id="build" aria-labelledby="segs-h">
+    <div class="wrap">
+      <div class="head">
+        <span class="lab-eyebrow">What we build</span>
+        <h2 class="h-band" id="segs-h">AI agents and automation, by the work they do</h2>
+        <p>Six kinds of work we put agents on. Each page names what gets built, the systems on the work page that prove it, and how it stays trustworthy.</p>
+      </div>
+      <div class="seggrid">
+        <a class="segcard" href="/ai-agents"><b>AI agents and automation</b><span>Operations agents, document intelligence, assistants that cite.</span></a>
+        <a class="segcard" href="/ai-customer-service"><b>AI customer service</b><span>Enquiries, AI receptionist, bookings and calls, from your own records.</span></a>
+        <a class="segcard" href="/workflow-automation"><b>Workflow and IT automation</b><span>Beyond RPA: agents behind gates that fail closed.</span></a>
+        <a class="segcard" href="/finance-automation"><b>Finance and back office</b><span>Invoices, accounts payable and bookkeeping an auditor can follow.</span></a>
+        <a class="segcard" href="/ai-for-clinics"><b>Clinics and healthcare</b><span>Scheduling, intake and reminders in the patient's language.</span></a>
+        <a class="segcard" href="/ai-for-real-estate"><b>Real estate agencies</b><span>Enquiries, viewings and listing intelligence. Barcelona and Alanya.</span></a>
+      </div>
+    </div>
+  </section>
 
   <!-- ======================= the free ladder ======================= -->
   <section class="free" id="free">
@@ -1229,6 +1266,15 @@
         <a href="/roadmap/agree-it">Phase 2 · Agree it</a>
         <a href="/roadmap/trace-it">Phase 3 · Trace it</a>
         <a href="/roadmap/ship-it">Phase 4 · Ship it</a>
+      </div>
+      <div>
+        <h4>What we build</h4>
+        <a href="/ai-agents">AI agents and automation</a>
+        <a href="/ai-customer-service">AI customer service</a>
+        <a href="/workflow-automation">Workflow and IT automation</a>
+        <a href="/finance-automation">Finance and back office</a>
+        <a href="/ai-for-clinics">Clinics and healthcare</a>
+        <a href="/ai-for-real-estate">Real estate agencies</a>
       </div>
       <div>
         <h4>The work</h4>
