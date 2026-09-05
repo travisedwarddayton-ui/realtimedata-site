@@ -106,6 +106,8 @@ img{max-width:100%;display:block}
 .topbar nav a{color:var(--muted);text-decoration:none}
 .topbar nav a:hover{color:var(--blue-link)}
 .topbar nav a.on{color:var(--ink);font-weight:600}
+.topbar nav a .short{display:none}
+@media(max-width:600px){.topbar nav{gap:13px;font-size:13.5px}.topbar nav a.m-hide{display:none}.topbar nav a .full{display:none}.topbar nav a .short{display:inline}}
 .rule4{display:flex;height:5px}
 .rule4 i{flex:1}
 
@@ -266,7 +268,7 @@ footer li{margin-bottom:4px;line-height:1.45}
 <body>
 <header class="topbar"><div class="wrap">
   <a class="brand" href="/">Realtime<span>Data</span></a>
-  <nav><a href="#audit">Бесплатный аудит</a><a href="#sectors">Отрасли</a><a href="#method">Метод</a><a href="#architect">Архитектор</a><a href="#contact">Написать</a><a href="/locations" lang="en" hreflang="en">English</a></nav>
+  <nav><a href="#audit"><span class="full">Бесплатный аудит</span><span class="short">Аудит</span></a><a href="#sectors">Отрасли</a><a href="#method" class="m-hide">Метод</a><a href="#architect" class="m-hide">Архитектор</a><a href="#contact">Написать</a><a href="/locations" lang="en" hreflang="en">English</a></nav>
 </div></header>
 <div class="rule4"><i style="background:#F25022"></i><i style="background:#7FBA00"></i><i style="background:#00A4EF"></i><i style="background:#FFB900"></i></div>
 

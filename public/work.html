@@ -391,7 +391,9 @@
       background:#fff;border-top:1px solid var(--line);box-shadow:var(--shadow-hi);padding:10px var(--gutter) 22px;gap:0}
     .navmain.open a{width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
     .navend.open{display:flex;position:absolute;left:0;right:0;top:100%;margin-top:0;flex-direction:column;
-      align-items:flex-start;background:#fff;padding:0 var(--gutter) 24px;box-shadow:var(--shadow-hi);gap:14px}
+      align-items:flex-start;background:#fff;padding:14px var(--gutter) 24px;box-shadow:var(--shadow-hi);gap:14px}
+    .navend.open .pipe{display:none}
+    .navmain.open{z-index:2}
     .burger{display:block}
     header.site .wrap{position:relative}
     .grid4{grid-template-columns:repeat(2,1fr)}
@@ -582,6 +584,7 @@
       <a href="/diagnostic">Free diagnostic</a>
       <a href="/roadmap">The roadmap</a>
       <a href="/work">The work</a>
+      <a href="/locations">Offices</a>
       <a href="/#method">How I build</a>
       <a href="/#about">About</a>
       <a href="/#faq">Questions</a>
@@ -1264,6 +1267,8 @@
   burger.addEventListener('click', function(){
     var open = navmain.classList.toggle('open');
     navend.classList.toggle('open', open);
+    // Both panels hang off the header bottom; stack the second under the first.
+    navend.style.top = open ? 'calc(100% + ' + navmain.offsetHeight + 'px)' : '';
     burger.setAttribute('aria-expanded', open);
   });
   navmain.querySelectorAll('a').forEach(function(a){
