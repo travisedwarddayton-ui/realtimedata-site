@@ -570,6 +570,37 @@
     .free .grid3{grid-template-columns:1fr}
     .proof .stats{grid-template-columns:1fr 1fr}
   }
+
+  /* ---------- diagnosis conversation board ---------- */
+  .ach{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+  .board{border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#fff;font-size:13.5px}
+  .board .lab{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
+  .board .lab:first-child{margin-top:0}
+  .hyps{list-style:none;margin:0;padding:0}
+  .hyps li{display:grid;grid-template-columns:minmax(0,1fr) 64px 46px;gap:8px;align-items:center;padding:3px 0}
+  .hyps li.lead .nm{font-weight:600;color:var(--ink)}
+  .hyps .nm small{display:block;color:var(--muted);font-size:11px;font-weight:400}
+  .hyps .bar{height:6px;background:#e9eef5;border-radius:3px;overflow:hidden}
+  .hyps .bar i{display:block;height:100%;background:var(--blue)}
+  .hyps .pc{text-align:right;font-variant-numeric:tabular-nums}
+  .hyps .pc i{font-style:normal;font-size:9px;margin-left:3px}
+  .hyps .pc .up{color:#0b6a0b}.hyps .pc .dn{color:#a4262c}
+  .board ul{margin:0;padding-left:16px}
+  .board li.none{list-style:none;margin-left:-16px;color:var(--muted)}
+  .board .heard q{color:var(--muted);font-style:italic}
+  .options{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .convo-count{font-size:12px;color:var(--muted)}
+  .verdict{border:1px solid var(--blue);padding:18px 20px;margin-top:14px;background:var(--tint)}
+  .verdict .lab{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--chip-line);margin:10px 0 4px}
+  .verdict h4{font-size:20px;margin:0 0 6px}
+  .verdict h4 .pc{font-weight:400;color:var(--muted);font-size:15px}
+  .verdict p{margin:0 0 8px}
+  .verdict .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0}
+  .verdict ul{margin:0;padding-left:18px}
+  .verdict .muted{color:var(--muted)}
+  .verdict .acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+  .verdict .fineprint{font-size:12px;color:var(--muted);margin:0}
+  @media (max-width:900px){.ach{grid-template-columns:1fr}.verdict .cols{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {
@@ -756,7 +787,7 @@
             <h4>Free</h4>
             <a href="/diagnostic">The readiness diagnostic</a>
             <a href="/roadmap">The data roadmap</a>
-            <a href="/#ask">The requirements interview</a>
+            <a href="/#ask">The diagnosis conversation</a>
           </div>
           <div>
             <h4>The work</h4>
@@ -837,10 +868,10 @@
         <article class="card">
           <div class="body">
             <span class="n">Live on this page</span>
-            <h3 class="h-card">The requirements interview</h3>
-            <p>Describe the thing you want built and it interviews you about it: the data behind it, what has to be true of the information, and what the business needs from it. Then it writes the brief. You can watch every step of its reasoning as it goes.</p>
+            <h3 class="h-card">The diagnosis conversation</h3>
+            <p>Describe what is not working with your data or your AI, in your own words. It keeps eight competing explanations in view, records only what your words support, asks the one question that separates them most, and shows you the evidence against its own conclusion.</p>
             <div class="acts">
-              <a class="btn btn-primary btn-sm" href="#ask">Start the interview</a>
+              <a class="btn btn-primary btn-sm" href="#ask">Start the conversation</a>
             </div>
           </div>
         </article>
@@ -848,39 +879,51 @@
       </div>
 
       <div class="asktool" id="ask">
-        <h3>Describe what you want built</h3>
+        <h3>Tell it what is not working</h3>
       <div class="askbox">
         <form id="askForm" autocomplete="off">
-          <label for="ask" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Ask a question</label>
-          <input id="ask" name="ask" type="text" placeholder="Ask a question" />
-          <button type="submit" aria-label="Send your question">
+          <label for="askInput" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">What is not working</label>
+          <input id="askInput" name="ask" type="text" maxlength="2000" placeholder="What is not working with your data or your AI?" />
+          <button type="submit" aria-label="Send">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.6 11.9 20 4l-7.9 16.4-2-6.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
           </button>
         </form>
         <div class="chips" id="chips">
-          <button class="chip">What is a LangGraph specification?</button>
-          <button class="chip">How do you stop an agent inventing an answer?</button>
-          <button class="chip">Why must every requirement name a function?</button>
-          <button class="chip">I have the data, I do not know what to build</button>
+          <button class="chip">We bought an AI tool and nobody can say what it changed</button>
+          <button class="chip">Two reports disagree and it takes days to settle which is right</button>
+          <button class="chip">Legal and security stopped our pilot</button>
+          <button class="chip">The person who built it left and it stopped working</button>
         </div>
-        <p class="fineprint" id="askFine">Describe what you want to build. You will be asked about the data behind it, what has to be true of the information, and what the business needs, then handed a requirements brief. You can see it think.</p>
+        <p class="fineprint" id="askFine">Eight competing explanations, one conversation. It records only what your words support, asks the question that separates the explanations most, and shows the evidence against its own conclusion. Fourteen questions at most. Nothing you type is stored, only the readings.</p>
 
-        <section class="convo" id="convo" hidden aria-label="Requirements session">
+        <section class="convo" id="convo" hidden aria-label="Diagnosis conversation">
           <div class="convo-head">
-            <span class="convo-title"><span class="live"></span>Requirements session</span>
-            <div class="cov" id="cov"></div>
+            <span class="convo-title"><span class="live"></span>Diagnosis conversation</span>
+            <span class="convo-count" id="convoCount"></span>
           </div>
-          <div class="thread" id="thread" aria-live="polite" aria-atomic="false"></div>
+          <div class="ach">
+            <div class="thread" id="thread" aria-live="polite" aria-atomic="false"></div>
+            <aside class="board" id="board" aria-label="Competing hypotheses">
+              <div class="lab">Competing explanations</div>
+              <ol class="hyps" id="hyps"></ol>
+              <div class="lab">Argues against the leader</div>
+              <ul class="against" id="against"><li class="none">Nothing yet</li></ul>
+              <div class="lab">Would change the conclusion</div>
+              <ul class="would" id="would"><li class="none">Nothing yet</li></ul>
+              <div class="lab">Heard so far</div>
+              <ul class="heard" id="heard"><li class="none">Nothing yet</li></ul>
+            </aside>
+          </div>
+          <div class="options" id="options"></div>
           <form class="convo-input" id="convoForm" autocomplete="off">
             <label class="sr" for="convoAsk" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your answer</label>
-            <input id="convoAsk" type="text" placeholder="Your answer" />
+            <input id="convoAsk" type="text" maxlength="2000" placeholder="Your answer, in your own words" />
             <button type="submit" id="convoSend">Send</button>
           </form>
           <div class="convo-foot">
-            <button type="button" class="btn-brief" id="briefBtn" disabled>Write my requirements brief</button>
             <span class="convo-note" id="convoNote"></span>
           </div>
-          <div id="briefOut"></div>
+          <div id="verdictOut"></div>
         </section>
       </div>
       </div>
@@ -1265,296 +1308,154 @@
     });
   });
 
-  /* ================= requirements session (own scope) =================
-     Kept in a private IIFE so nothing here can collide with, or be
-     shadowed by, declarations elsewhere in the page script. */
+  /* ================= diagnosis conversation (own scope) =================
+     Analysis of Competing Hypotheses over the studio's catalogue, streamed from
+     the diagnostic service. The page renders what the engine emits and never
+     computes a probability itself. Every failure path lands on a person. */
   (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* ---------- requirements session ----------
-       Streams a ReAct interview from the studio's own model. Every failure path
-       lands back on the email to a person: the box never invents an answer and
-       never leaves someone with nothing. */
-    var STUDIO_EMAIL = 'travis.dayton@realtimedata.ai';
-    var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-      ? 'http://127.0.0.1:8145' : 'https://ask.realtimedata.ai';
+  var STUDIO_EMAIL = 'travis.dayton@realtimedata.ai';
+  var API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://127.0.0.1:8146' : 'https://diagnostic.realtimedata.ai';
 
-    var askForm = $('askForm'), ask = $('ask'), askFine = $('askFine');
-    var convo = $('convo'), thread = $('thread'), cov = $('cov');
-    var convoForm = $('convoForm'), convoAsk = $('convoAsk'), convoSend = $('convoSend');
-    var briefBtn = $('briefBtn'), convoNote = $('convoNote'), briefOut = $('briefOut');
+  var askForm = $('askForm'), askInput = $('askInput'), askFine = $('askFine'), chips = $('chips');
+  var convo = $('convo'), thread = $('thread'), count = $('convoCount');
+  var convoForm = $('convoForm'), convoAsk = $('convoAsk'), convoSend = $('convoSend');
+  var note = $('convoNote'), options = $('options'), verdictOut = $('verdictOut');
+  var hyps = $('hyps'), against = $('against'), would = $('would'), heard = $('heard');
+  if (!askForm || !convo) return;
 
-    var sessionId = null, busy = false;
+  var sessionId = null, seq = 0, busy = false, finished = false, budget = 14;
+  var heardItems = [];
 
-    var DIMS = [['mission','Mission'],['business','Business'],['data','Data'],
-                ['information','Information']];
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function say(text, cls){ note.innerHTML = text; note.className = 'convo-note' + (cls ? ' ' + cls : ''); }
+  function mailto(){ return 'mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent('Diagnosis conversation'); }
+  function bubble(role, text){
+    var m = document.createElement('div'); m.className = 'msg' + (role === 'you' ? ' you' : '');
+    m.innerHTML = '<span class="who">' + (role === 'you' ? 'You' : 'Realtime Data') + '</span><p></p>';
+    m.querySelector('p').textContent = text; thread.appendChild(m); thread.scrollTop = thread.scrollHeight; return m;
+  }
+  function pct(p){ return Math.round(100 * p) + '%'; }
+  function renderHyps(ranked, leader){
+    hyps.innerHTML = '';
+    ranked.forEach(function(h){
+      var li = document.createElement('li'); if (h.id === leader) li.className = 'lead';
+      var d = h.delta || 0, arrow = d > 0.005 ? '<i class="up">&#9650;</i>' : d < -0.005 ? '<i class="dn">&#9660;</i>' : '';
+      li.innerHTML = '<span class="nm">' + esc(h.name) + ' <small>phase ' + esc(h.phase) + '</small></span>'
+        + '<span class="bar"><i style="width:' + Math.max(2, Math.round(100 * h.probability)) + '%"></i></span>'
+        + '<span class="pc">' + pct(h.probability) + arrow + '</span>';
+      hyps.appendChild(li);
+    });
+  }
+  function renderList(el, items, fmt){
+    el.innerHTML = '';
+    if (!items || !items.length){ el.innerHTML = '<li class="none">Nothing yet</li>'; return; }
+    items.forEach(function(it){ var li = document.createElement('li'); li.innerHTML = fmt(it); el.appendChild(li); });
+  }
+  function renderHeard(){
+    renderList(heard, heardItems, function(e){
+      return '<b>' + esc(e.label) + '</b>' + (e.quote ? ' <q>' + esc(e.quote) + '</q>' : e.unknown ? ' <small>recorded as not known</small>' : '');
+    });
+  }
+  function renderOptions(q){
+    options.innerHTML = '';
+    if (!q || !q.options) return;
+    q.options.forEach(function(o){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = o.label;
+      b.addEventListener('click', function(){ send(o.label); });
+      options.appendChild(b);
+    });
+  }
+  function handoff(p, cur){
+    var q = '?from=diagnostic&cause=' + encodeURIComponent(p.name || '') + '&pct=' + Math.round(100 * (p.probability || 0))
+      + '&phase=' + encodeURIComponent(cur ? cur.name : '') + '&sid=' + encodeURIComponent(sessionId || '');
+    return '/' + q + '#contact';
+  }
+  function renderVerdict(v){
+    var p = v.primary || {}, co = v.co_travelling, rm = v.roadmap || {}, cur = null;
+    (rm.phases || []).forEach(function(ph){ if (ph.status === 'current') cur = ph; });
+    var ag = (v.ach && v.ach.against_leader) || [], wc = (v.ach && v.ach.would_change) || [];
+    var cost = v.cost_value || {};
+    var html = '<div class="verdict">'
+      + '<div class="lab">Most likely cause</div><h4>' + esc(p.name) + ' <span class="pc">' + pct(p.probability || 0) + '</span></h4>'
+      + '<p>' + esc((p.summary || '').replace(/\s+/g, ' ')) + '</p>'
+      + (co ? '<p class="co">Tends to travel with: <b>' + esc(co.name) + '</b> (' + pct(co.probability || 0) + ')</p>' : '')
+      + '<div class="cols">'
+      + '<div><div class="lab">Argued against it</div>' + (ag.length ? '<ul>' + ag.map(function(a){ return '<li>' + esc(a.label) + '</li>'; }).join('') + '</ul>' : '<p class="muted">No answer argued against it. Judge that for yourself.</p>') + '</div>'
+      + '<div><div class="lab">Would change it</div>' + (wc.length ? '<ul>' + wc.map(function(w){ return '<li>' + esc(w.prompt) + '</li>'; }).join('') + '</ul>' : '<p class="muted">Nothing left to ask that would.</p>') + '</div>'
+      + '</div>'
+      + (cur ? '<p class="phase">You are in <b>' + esc(cur.name) + '</b>. ' + esc((cur.becomes_possible || '').replace(/\s+/g, ' ')) + '</p>' : '')
+      + (p.first_move ? '<p class="move"><b>First move:</b> ' + esc(p.first_move.replace(/\s+/g, ' ')) + '</p>' : '')
+      + (cost.complete ? '<p class="cost">What the symptoms cost you: about ' + esc(String(cost.total_low)) + ' to ' + esc(String(cost.total_high)) + ' ' + esc(cost.currency || 'EUR') + ' a year.</p>' : '')
+      + '<div class="acts"><a class="btn btn-primary btn-sm" href="' + handoff(p, cur) + '">Take this into an enquiry</a>'
+      + '<a class="btn btn-secondary btn-sm" href="/roadmap">See the roadmap</a></div>'
+      + '<p class="fineprint">These probabilities are the studio\'s authored priors updated by your answers. They are a hypothesis, not a measurement.</p>'
+      + '</div>';
+    verdictOut.innerHTML = html;
+  }
 
-    function mailtoFor(q){
-      return 'mailto:' + STUDIO_EMAIL
-        + '?subject=' + encodeURIComponent('Question from realtimedata.ai')
-        + '&body=' + encodeURIComponent((q || '') + '\n\n');
+  async function start(first){
+    busy = true; say('Starting.');
+    try {
+      var r = await fetch(API + '/chat/session', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({})});
+      if (!r.ok) throw new Error('session ' + r.status);
+      var j = await r.json();
+      sessionId = j.session_id; budget = j.budget || 14; seq = 0;
+      convo.hidden = false; askForm.hidden = true; chips.hidden = true; askFine.hidden = true;
+      renderHyps(j.hypotheses || [], (j.hypotheses || [{}])[0].id);
+      bubble('rd', j.opener);
+      renderOptions(j.question);
+      busy = false;
+      await send(first);
+    } catch (e){
+      busy = false;
+      say('The conversation could not start. <a href="' + mailto() + '">Write to a person</a> instead.', 'bad');
+      askForm.hidden = false;
     }
+  }
 
-    function note(html){ convoNote.innerHTML = html; }
-
-    function fallback(q, why){
-      note((why || 'The session could not be reached.') + ' '
-         + '<a href="' + mailtoFor(q) + '">Send it to a person instead</a>.');
-    }
-
-    function el(tag, cls, text){
-      var n = document.createElement(tag);
-      if (cls) n.className = cls;
-      if (text != null) n.textContent = text;
-      return n;
-    }
-
-    function scrollThread(){ thread.scrollTop = thread.scrollHeight; }
-
-    function addVisitor(text){
-      var m = el('div','msg you');
-      m.appendChild(el('div','who','You'));
-      m.appendChild(el('p', null, text));
-      thread.appendChild(m); scrollThread();
-    }
-
-    /* one assistant turn: a trace block, then the reply it produced */
-    function newTurn(){
-      var m = el('div','msg');
-      m.appendChild(el('div','who','Requirements assistant'));
-      var details = document.createElement('details');
-      details.className = 'trace'; details.open = true;
-      details.appendChild(el('summary', null, 'Thinking'));
-      m.appendChild(details);
-      var p = el('p'); m.appendChild(p);
-      thread.appendChild(m); scrollThread();
-      return {trace:details, body:p, span:null};
-    }
-
-    function step(turn, kind, label){
-      var row = el('div','step step-' + kind);
-      row.appendChild(el('b', null, label));
-      var s = el('span');
-      row.appendChild(s);
-      turn.trace.appendChild(row); scrollThread();
-      return s;
-    }
-
-    function renderCoverage(data){
-      cov.innerHTML = '';
-      DIMS.forEach(function(pair){
-        var d = data.dimensions[pair[0]];
-        if (!d) return;
-        var item = el('div','cov-item');
-        item.appendChild(el('b', null, pair[1]));
-        item.appendChild(el('span', null, d.pct + '%'));
-        var bar = el('div','cov-bar'); var fill = el('i');
-        fill.style.width = d.pct + '%';
-        bar.appendChild(fill); item.appendChild(bar);
-        cov.appendChild(item);
-      });
-      briefBtn.disabled = !(data.confirmed || data.proposed);
-    }
-
-    function setBusy(on){
-      busy = on;
-      convoSend.disabled = on;
-      convoSend.textContent = on ? 'Thinking' : 'Send';
-    }
-
-    /* ---- SSE over POST: EventSource is GET only, so the stream is parsed here ---- */
-    async function streamTurn(message){
-      var turn = newTurn(), thought = null, reply = null, cursor = null;
-      var res;
-      try {
-        res = await fetch(API + '/ask', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({session_id:sessionId, message:message})
-        });
-      } catch (err){ fallback(message); return false; }
-
-      if (res.status === 429){ note('That is a lot of questions in a short window. Give it a few minutes.'); return false; }
-      if (res.status === 404){ sessionId = null; note('The session expired. Ask again to start a new one.'); return false; }
-      if (!res.ok || !res.body){ fallback(message); return false; }
-
-      var reader = res.body.getReader(), dec = new TextDecoder(), buf = '', ok = true;
+  async function send(text){
+    text = (text || '').trim(); if (!text || busy || finished) return;
+    busy = true; convoSend.disabled = true; say('');
+    bubble('you', text); options.innerHTML = '';
+    var mySeq = seq + 1;
+    try {
+      var res = await fetch(API + '/chat/turn', {method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({session_id: sessionId, message: text, turn_seq: mySeq})});
+      if (res.status === 429){ say('A moment. Several conversations are running.', 'bad'); busy = false; convoSend.disabled = false; return; }
+      if (!res.ok) throw new Error('turn ' + res.status);
+      var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
       while (true){
-        var chunk = await reader.read();
-        if (chunk.done) break;
+        var chunk = await reader.read(); if (chunk.done) break;
         buf += dec.decode(chunk.value, {stream:true});
-        var parts = buf.split('\n\n'); buf = parts.pop();
-        for (var i = 0; i < parts.length; i++){
-          var line = parts[i].trim();
-          if (line.indexOf('data: ') !== 0) continue;
-          var ev;
-          try { ev = JSON.parse(line.slice(6)); } catch (e){ continue; }
-
-          if (ev.type === 'thought_start'){ thought = step(turn,'thought','THOUGHT'); }
-          else if (ev.type === 'thought_delta' && thought){ thought.textContent += ev.text; scrollThread(); }
-          else if (ev.type === 'action'){
-            step(turn,'action','ACTION').textContent =
-              ev.tool + '(' + JSON.stringify(ev.args || {}) + ')';
+        var lines = buf.split('\n'); buf = lines.pop();
+        for (var i = 0; i < lines.length; i++){
+          var line = lines[i]; if (line.indexOf('data: ') !== 0) continue;
+          var ev; try { ev = JSON.parse(line.slice(6)); } catch (e){ continue; }
+          if (ev.type === 'evidence'){ heardItems.push(ev); renderHeard(); }
+          else if (ev.type === 'hypotheses'){
+            renderHyps(ev.ranked || [], ev.leader);
+            renderList(against, ev.against_leader, function(a){ return esc(a.label); });
+            renderList(would, ev.would_change, function(w){ return esc(w.prompt); });
           }
-          else if (ev.type === 'observation'){ step(turn,'observe','OBSERVE').textContent = ev.text; }
-          else if (ev.type === 'reply_start'){
-            reply = turn.body;
-            cursor = el('span','cursor'); reply.appendChild(cursor);
-          }
-          else if (ev.type === 'reply_delta'){
-            if (!reply){ reply = turn.body; }
-            reply.insertBefore(document.createTextNode(ev.text), cursor || null);
-            scrollThread();
-          }
-          else if (ev.type === 'reply_end'){ if (cursor){ cursor.remove(); cursor = null; } }
-          else if (ev.type === 'coverage'){ renderCoverage(ev.data); }
-          else if (ev.type === 'error'){
-            ok = false;
-            if (ev.message === 'busy'){
-              note('The studio model is answering someone else right now. Try again in a moment.');
-            } else if (ev.message === 'model_unavailable'){
-              fallback(message, 'The studio model is offline.');
-            } else {
-              fallback(message);
-            }
-          }
-          else if (ev.type === 'done'){
-            if (ev.coverage) renderCoverage(ev.coverage);
-          }
+          else if (ev.type === 'question'){ renderOptions(ev); count.textContent = 'Question ' + (ev.asked + 1) + ' of at most ' + (ev.budget || budget); }
+          else if (ev.type === 'reply'){ bubble('rd', ev.text); }
+          else if (ev.type === 'verdict'){ renderVerdict(ev); }
+          else if (ev.type === 'error'){ say('Something failed on the way. <a href="' + mailto() + '">Write to a person</a>.', 'bad'); }
+          else if (ev.type === 'done'){ seq = mySeq; if (ev.finished){ finished = true; count.textContent = 'Complete'; convoForm.hidden = true; options.innerHTML = ''; } }
         }
       }
-      if (cursor) cursor.remove();
-      if (!turn.body.textContent.trim()) turn.body.remove();
-      return ok;
+    } catch (e){
+      say('The connection dropped. Send that again, or <a href="' + mailto() + '">write to a person</a>.', 'bad');
     }
+    busy = false; convoSend.disabled = false; if (!finished) convoAsk.focus();
+  }
 
-    async function sendTurn(message){
-      convo.hidden = false;
-      askFine.textContent = 'Answer in your own words. Everything it records is your words, '
-        + 'and what you do not answer is listed as an open question.';
-      addVisitor(message);
-      setBusy(true);
-      try {
-        if (!sessionId){
-          var r = await fetch(API + '/session', {method:'POST'});
-          if (r.status === 429){ note('Too many sessions from here just now. Try again shortly.'); setBusy(false); return; }
-          if (!r.ok) throw new Error('no session');
-          sessionId = (await r.json()).session_id;
-        }
-        await streamTurn(message);
-      } catch (err){
-        fallback(message);
-      }
-      setBusy(false);
-      convoAsk.focus();
-    }
-
-    askForm.addEventListener('submit', function(e){
-      e.preventDefault();
-        var q = ask.value.trim();
-      if (!q || busy){ ask.focus(); return; }
-      ask.value = '';
-      sendTurn(q);
-    });
-
-    convoForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      var q = convoAsk.value.trim();
-      if (!q || busy) return;
-      convoAsk.value = '';
-      note('');
-      sendTurn(q);
-    });
-
-    $('chips').addEventListener('click', function(e){
-      var c = e.target.closest('.chip');
-      if (!c) return;
-      ask.value = c.textContent.trim();
-      ask.focus();
-    });
-
-    /* ---- the brief ---- */
-    function renderBrief(md, emailStatus){
-      briefOut.innerHTML = '';
-      var box = el('div','brief');
-      md.split('\n').forEach(function(raw){
-        var t = raw.trim();
-        if (!t) return;
-        if (t.indexOf('# ') === 0){ box.appendChild(el('h1', null, t.slice(2))); return; }
-        if (t.indexOf('## ') === 0){ box.appendChild(el('h2', null, t.slice(3))); return; }
-        var p = el('p');
-        if (t.indexOf('*') === 0 && t.lastIndexOf('*') === t.length - 1){
-          p.appendChild(el('em', null, t.replace(/^\*|\*$/g,'')));
-        } else if (t.indexOf('**') === 0){
-          var cut = t.indexOf('**', 2);
-          p.appendChild(el('strong', null, t.slice(2, cut)));
-          p.appendChild(document.createTextNode(t.slice(cut + 2)));
-        } else {
-          p.textContent = t;
-        }
-        box.appendChild(p);
-      });
-
-      var row = el('div','mailrow');
-      var input = document.createElement('input');
-      input.type = 'email'; input.placeholder = 'you@company.com'; input.id = 'briefEmail';
-      var lbl = el('label');
-      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'briefConsent';
-      lbl.appendChild(cb);
-      lbl.appendChild(document.createTextNode('Email me this brief and keep my answers on file'));
-      var send = el('button','btn-brief','Email it to me');
-      send.type = 'button';
-      row.appendChild(input); row.appendChild(lbl); row.appendChild(send);
-      box.appendChild(row);
-
-      var status = el('p'); status.style.fontSize = '12.5px'; status.style.color = '#616161';
-      box.appendChild(status);
-      if (emailStatus === 'sent') status.textContent = 'Sent.';
-
-      send.addEventListener('click', async function(){
-        if (!input.value.trim()){ input.focus(); return; }
-        if (!cb.checked){ status.textContent = 'Tick the box and it goes out.'; return; }
-        send.disabled = true; status.textContent = 'Sending.';
-        try {
-          var r = await fetch(API + '/brief', {
-            method:'POST', headers:{'Content-Type':'application/json'},
-            body: JSON.stringify({session_id:sessionId, email:input.value.trim(), consent:true})
-          });
-          var j = await r.json();
-          status.textContent = (r.ok && j.email_status === 'sent')
-            ? 'Sent. Check your inbox.'
-            : 'It did not send. The brief is on this page, and ' + STUDIO_EMAIL + ' reaches a person.';
-        } catch (err){
-          status.textContent = 'It did not send. The brief is on this page, and '
-            + STUDIO_EMAIL + ' reaches a person.';
-        }
-        send.disabled = false;
-      });
-
-      briefOut.appendChild(box);
-      box.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block:'start'});
-    }
-
-    briefBtn.addEventListener('click', async function(){
-      if (!sessionId || busy) return;
-      briefBtn.disabled = true;
-      note('Assembling.');
-      try {
-        var r = await fetch(API + '/brief', {
-          method:'POST', headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({session_id:sessionId})
-        });
-        if (r.status === 409){ note('Nothing has been captured yet. Answer a question first.'); briefBtn.disabled = false; return; }
-        if (!r.ok) throw new Error('brief failed');
-        var j = await r.json();
-        note('');
-        renderBrief(j.markdown, j.email_status);
-      } catch (err){
-        note('The brief could not be assembled. '
-           + '<a href="' + mailtoFor('') + '">Ask a person</a>.');
-      }
-      briefBtn.disabled = false;
-    });
+  askForm.addEventListener('submit', function(e){ e.preventDefault(); var t = askInput.value.trim(); if (!t) return; askInput.value = ''; start(t); });
+  chips.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ start(c.textContent); }); });
+  convoForm.addEventListener('submit', function(e){ e.preventDefault(); var t = convoAsk.value.trim(); if (!t) return; convoAsk.value = ''; send(t); });
   })();
 })();
 
