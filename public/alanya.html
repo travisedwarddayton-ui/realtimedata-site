@@ -178,8 +178,9 @@ section{padding:52px 0 8px}
 .phase p{margin:0;font-size:14px}
 .phase .dw{margin-top:10px;font-size:13.5px;color:var(--blue-link);font-weight:600}
 
-.arch{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start;margin-top:8px}
-.arch img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.arch{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start;margin-top:8px}
+/* The portrait is the same circle as the homepage: 300px, 50% radius, face at 22%. */
+.arch img{width:300px;height:300px;border-radius:50%;display:block;object-fit:cover;object-position:center 22%;background:var(--panel);box-shadow:0 6.4px 14.4px rgba(0,0,0,.11),0 1.2px 3.6px rgba(0,0,0,.07)}
 .arch h3{font-size:22px;font-weight:600;margin-bottom:2px}
 .arch .role{color:var(--muted);margin:0 0 12px;font-size:15px}
 .arch p{margin:0 0 12px;max-width:70ch}
@@ -255,8 +256,9 @@ footer li{margin-bottom:4px;line-height:1.45}
   .sector .pic{min-height:220px}
   .sector .pic img{position:static;height:220px}
   .phases{grid-template-columns:1fr}
-  .arch{grid-template-columns:1fr}
-  .arch img{max-width:260px}
+  .arch{grid-template-columns:1fr;gap:24px}
+  .arch img{width:168px;height:168px;margin:0 auto}
+  .arch h3,.arch .role{text-align:center}
   .free3{grid-template-columns:1fr}
   .contact .two{grid-template-columns:1fr}
   .lead .pair{grid-template-columns:1fr}
